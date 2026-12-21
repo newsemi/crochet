@@ -2,6 +2,10 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fbf5e9"><title>코바늘 메이트 Pro</title>
+<!-- 홈 화면 아이콘: 모서리·여백 없이 꽉 차는 풀블리드 아이콘. ?v=1은 캐시 무효화용 -->
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=1">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1">
 <style>
 :root{--bg:#fbf6ed;--paper:#fffefa;--ink:#29251f;--muted:#82796d;--line:#eadfce;--amber:#bd741c;--amber-dark:#805018;--amber-soft:#f8ead3;--green:#27836c;--green-soft:#e4f3ed;--red:#b94c4c;--shadow:0 5px 18px rgba(72,49,19,.07);--radius:20px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -92,11 +96,71 @@ h1{margin:0;font-size:19px;letter-spacing:-.5px;color:var(--amber-dark)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:600px){.app{padding-left:22px;padding-right:22px}.desktop-two{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}}
 @media(max-width:360px){.app{padding-left:10px;padding-right:10px}.pill{padding:8px 9px;font-size:11px}}
+/* ============================================================
+   새 기능 스타일
+   1) 여러 작업 보관함 바   2) 단별 실 색깔 점
+   3) 도형 도안 만들기 모달 · 차트   4) 기호 사전 모달
+   기존 크림/앰버/그린 색감(--bg, --paper, --amber, --green ...)을 그대로 씁니다.
+   ============================================================ */
+header{flex-wrap:wrap}
+.header-actions{flex-wrap:wrap;justify-content:flex-end}
+/* --- 여러 작업 보관함 --- */
+.project-bar{display:flex;gap:7px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.project-select{flex:1;min-width:110px;min-height:40px;border:1px solid var(--line);border-radius:11px;background:#fff;padding:7px 9px;color:var(--ink);font-size:12px;font-weight:750}
+.mini-btn{border:1px solid var(--line);border-radius:11px;background:var(--amber-soft);color:var(--amber-dark);padding:7px 10px;min-height:40px;font-size:12px;font-weight:800;white-space:nowrap}
+.mini-btn:active{transform:scale(.97)}
+.mini-btn.danger{background:#f9e7e5;color:var(--red);border-color:#efd0cd}
+/* --- 단별 실 색깔 점 --- */
+.color-dot-btn{width:30px;height:30px;border-radius:50%;border:1.5px solid #d9cbb6;background:#fff;flex:none;padding:0;display:grid;place-items:center;font-size:13px;line-height:1;color:#b0a390}
+.color-dot-btn.empty{border-style:dashed;background:#fffdf8}
+.color-dot-btn:active{transform:scale(.94)}
+.color-palette{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:9px;background:#fffdf8;border:1px dashed var(--line);border-radius:12px}
+.swatch{width:30px;height:30px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d9cbb6;padding:0;flex:none}
+.swatch.active{box-shadow:0 0 0 2px var(--amber)}
+.swatch-custom{width:36px;height:30px;border:0;padding:0;background:none;border-radius:8px;flex:none}
+.swatch-none{border:1px solid var(--line);border-radius:999px;min-height:30px;padding:4px 10px;font-size:11px;font-weight:800;background:#fff;color:#75695a}
+.pattern-item.has-color{border-left:4px solid var(--row-color,#ccc)}
+.cur-color-line{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:12px;font-weight:800;color:#5b5145;flex-wrap:wrap}
+.color-dot{width:18px;height:18px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #b9a98f;display:inline-block;flex:none}
+.next-color-badge{display:inline-flex;align-items:center;gap:5px;margin-top:7px;background:#fff5dc;border:1px solid #ebce93;color:#7a5112;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:800}
+/* --- 모달 시트(도형 생성기·기호 사전 공용) --- */
+.modal.sheet-modal{place-items:start center;overflow-y:auto;padding:10px;z-index:30}
+.sheet{width:100%;max-width:600px;background:var(--paper);border-radius:20px;box-shadow:var(--shadow);padding:14px;display:grid;gap:12px;margin:10px auto 40px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-14px;margin:-14px -14px 0;padding:14px 14px 10px;background:var(--paper);border-bottom:1px solid var(--line);border-radius:20px 20px 0 0;z-index:3}
+.sheet-head strong{font-size:15px;color:var(--amber-dark)}
+.shape-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.shape-tab{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 11px;font-size:12px;font-weight:800;color:#6f6253;min-height:38px;white-space:nowrap}
+.shape-tab.active{background:var(--amber);border-color:var(--amber);color:#fff}
+.seg-btns{display:flex;gap:6px;flex-wrap:wrap}
+.seg-btn{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 8px;font-size:12px;font-weight:800;color:#6f6253;min-height:38px}
+.seg-btn.active{background:var(--green-soft);border-color:var(--green);color:#1f6b58}
+.param-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.param-grid .setting{min-width:0}
+.chart-box{background:#fffdf9;border:1px solid var(--line);border-radius:16px;padding:8px;display:grid;place-items:center;min-height:120px}
+.chart-box svg{width:100%;height:auto;max-width:440px;display:block}
+.chart-msg{font-size:12px;color:var(--muted);text-align:center;padding:16px 10px;line-height:1.6}
+.chart-legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-height:62px;overflow:auto}
+.gen-chip{font-size:11px;font-weight:750;background:#f8f2e7;border-radius:999px;padding:4px 8px;color:#6f6253;white-space:nowrap}
+.gen-list{display:grid;gap:6px;max-height:230px;overflow:auto}
+.gen-row{display:flex;gap:8px;align-items:baseline;padding:7px 9px;border-radius:10px;background:#faf8f3;border:1px solid var(--line);font-size:12px;line-height:1.5}
+.gen-num{color:var(--amber-dark);font-weight:900;white-space:nowrap}
+.gen-total{margin-left:auto;color:var(--green);font-weight:900;white-space:nowrap}
+/* --- 기호 사전 --- */
+.dict-grid{display:grid;gap:12px}
+.dict-card{background:#fffdf9;border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:9px}
+.dict-head{display:flex;gap:10px;align-items:center}
+.dict-symbol{width:52px;height:52px;flex:none;background:#fbf4e6;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center}
+.dict-symbol svg{width:42px;height:42px}
+.dict-name{font-size:14px;font-weight:850;color:var(--ink)}
+.dict-alias{font-size:11px;color:var(--amber-dark);font-weight:750;margin-left:5px}
+.dict-tip{font-size:12px;color:#5f564a;line-height:1.55;margin:3px 0 0}
+.dict-steps svg{width:100%;height:auto;display:block}
+.modal .box input{margin-bottom:14px}
 </style></head>
 <body><div class="app">
 <header>
  <div class="brand"><div class="logo">🧶</div><div><h1>코바늘 메이트 Pro</h1><div class="sub">뜨개질에 집중하세요. 기록은 제가 할게요.</div></div></div>
- <div class="header-actions"><button class="pill" id="voiceBtn" type="button">🎙️ 음성 OFF</button><button class="pill" id="wakeBtn" type="button">☀️ 화면유지</button></div>
+ <div class="header-actions"><button class="pill" id="voiceBtn" type="button">🎙️ 음성 OFF</button><button class="pill" id="wakeBtn" type="button">☀️ 화면유지</button><button class="pill" id="dictBtn" type="button">📖 기호 사전</button></div>
 </header>
 <nav class="tabs">
  <button class="tab active" id="counterTabBtn" type="button">🔢 카운터</button>
@@ -106,14 +170,23 @@ h1{margin:0;font-size:19px;letter-spacing:-.5px;color:var(--amber-dark)}
 <main>
 <section id="counterPanel" class="panel">
  <div class="card"><div class="eyebrow">현재 작업 중</div>
-  <div class="project-row"><input id="projectTitle" class="project-input" aria-label="작업 이름"><button class="icon-btn" id="resetBtn" type="button" title="카운터 초기화">↻</button></div></div>
+  <div class="project-row"><input id="projectTitle" class="project-input" aria-label="작업 이름"><button class="icon-btn" id="resetBtn" type="button" title="카운터 초기화">↻</button></div>
+  <div class="project-bar">
+   <select id="projectSelect" class="project-select" aria-label="작업 전환"></select>
+   <button class="mini-btn" id="newProjectBtn" type="button">＋ 새 작업</button>
+   <button class="mini-btn" id="dupProjectBtn" type="button">복제</button>
+   <button class="mini-btn danger" id="delProjectBtn" type="button">삭제</button>
+  </div></div>
  <div class="stats">
   <article class="card counter"><div class="counter-label">단수 · ROW</div><div class="count row" id="rowCount">1</div>
    <div class="controls"><button class="btn minus" id="rowMinus" type="button">−1</button><button class="btn plus" id="rowPlus" type="button">+1 단</button></div></article>
   <article class="card counter"><div class="counter-label">콧수 · STITCH</div><div class="count stitch" id="stitchCount">0</div><div class="hint" id="stitchTarget" style="margin:-6px 0 8px;min-height:16px"></div>
    <div class="controls"><button class="btn minus" id="stitchMinus" type="button">−1</button><button class="btn plus green" id="stitchPlus" type="button">+1 코</button></div></article>
  </div>
- <div class="card cur-pattern hidden" id="curPatternCard"><div class="eyebrow" id="curPatternTitle">현재 단 도안</div><div class="txt" id="curPatternText"></div></div>
+ <div class="card cur-pattern hidden" id="curPatternCard"><div class="eyebrow" id="curPatternTitle">현재 단 도안</div>
+  <div class="cur-color-line hidden" id="curColorInfo"><span class="color-dot" id="curColorDot"></span><span id="curColorName"></span></div>
+  <div class="next-color-badge hidden" id="nextColorBadge"></div>
+  <div class="txt" id="curPatternText"></div></div>
  <button class="quick" id="quickRow" type="button"><span class="hand">👆</span><strong>터치하여 1단 올리기</strong><span>크게 눌러 편하게 카운트하세요</span></button>
  <div class="desktop-two">
   <div class="card"><div class="row-between"><div><div class="eyebrow">WORK TIMER</div><div class="timer-big" id="timerDisplay">00:00:00</div></div><span style="font-size:25px">⏱️</span></div>
@@ -142,6 +215,10 @@ h1{margin:0;font-size:19px;letter-spacing:-.5px;color:var(--amber-dark)}
   <input id="patternName" class="field" placeholder="예: 태극기 룸슈즈, 액막이 명태" maxlength="40">
  </div>
  <div class="card">
+  <div class="row-between"><div><h2 class="section-title">📐 도형 도안 만들기</h2><div class="hint">원형·구, 타원, 그래니 스퀘어, 직사각·정사각, 기본 꽃을 크기만 정하면 단별 도안과 기호 차트를 만들어 드려요.</div></div></div>
+  <button class="btn green" id="openShapeBtn" type="button" style="width:100%;margin-top:10px">📐 도형 도안 만들기 · 차트 미리보기</button>
+ </div>
+ <div class="card">
   <h2 class="section-title">📋 도안 글 붙여넣기</h2>
   <p class="hint">인터넷이나 책에서 본 도안 글을 붙여넣으면 단별로 나눠 드립니다. “1단: …”, “2~4단 …”, “Rnd 3: …”, “5. …” 같은 표기를 인식하고, 범위(2~4단)는 단별로 펼칩니다.</p>
   <textarea id="pasteText" rows="5" placeholder="여기에 도안 글을 붙여넣으세요." style="margin-top:8px;resize:vertical"></textarea>
@@ -156,6 +233,8 @@ h1{margin:0;font-size:19px;letter-spacing:-.5px;color:var(--amber-dark)}
   <div class="pattern-list" id="patternList" style="margin-top:12px"></div>
   <button class="btn soft" id="addPattern" type="button" style="width:100%;margin-top:10px">＋ 단 추가 (직전 단 내용 복사)</button>
   <div class="pattern-actions" style="margin-top:10px">
+   <button class="btn soft" id="checkAll" type="button">전체 체크</button>
+   <button class="btn soft" id="checkUpto" type="button">지난 단까지 체크</button>
    <button class="btn minus" id="clearChecks" type="button">체크 해제</button>
    <button class="btn minus" id="exportBtn" type="button">도안 내보내기</button>
    <button class="btn minus" id="importBtn" type="button">도안 가져오기</button>
@@ -194,18 +273,154 @@ h1{margin:0;font-size:19px;letter-spacing:-.5px;color:var(--amber-dark)}
 </div>
 <div class="undo hidden" id="undoBar"><span id="undoText"></span><button type="button" id="undoBtn">되돌리기</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
+<!-- 📐 도형 도안 만들기 모달 -->
+<div class="modal sheet-modal hidden" id="shapeModal" role="dialog" aria-modal="true" aria-label="도형 도안 만들기">
+ <div class="sheet">
+  <div class="sheet-head"><strong>📐 도형 도안 만들기</strong><button class="icon-btn" id="shapeClose" type="button" aria-label="닫기">✕</button></div>
+  <div class="shape-tabs" id="shapeTabs">
+   <button type="button" class="shape-tab active" data-shape="circle">⭕ 원형·구</button>
+   <button type="button" class="shape-tab" data-shape="oval">🥚 타원형</button>
+   <button type="button" class="shape-tab" data-shape="granny">🔲 그래니 스퀘어</button>
+   <button type="button" class="shape-tab" data-shape="rect">▭ 직사각·정사각</button>
+   <button type="button" class="shape-tab" data-shape="flower">🌸 기본 꽃</button>
+  </div>
+  <div id="shapeParams" style="display:grid;gap:10px"></div>
+  <div class="seg-btns" id="chartModeBtns">
+   <button type="button" class="seg-btn active" id="previewGenBtn">생성 도안 차트</button>
+   <button type="button" class="seg-btn" id="previewCurBtn">현재 도안을 차트로</button>
+  </div>
+  <div class="chart-box" id="shapeChart"></div>
+  <div class="chart-legend" id="shapeLegend"></div>
+  <div class="gen-list" id="shapeRows"></div>
+  <div class="pattern-actions">
+   <button class="btn green" id="shapeApplyReplace" type="button">도안 탭에 넣기 (교체)</button>
+   <button class="btn soft" id="shapeApplyAppend" type="button">뒤에 추가</button>
+  </div>
+  <p class="hint">💡 생성된 도안은 도안 탭에 들어간 뒤 각 단을 자유롭게 고칠 수 있어요. 기호가 헷갈리면 <b>📖 기호 사전</b>을 눌러 그림으로 확인하세요.</p>
+ </div>
+</div>
+<!-- 📖 기호 사전 모달 -->
+<div class="modal sheet-modal hidden" id="dictModal" role="dialog" aria-modal="true" aria-label="코바늘 기호 사전">
+ <div class="sheet">
+  <div class="sheet-head"><strong>📖 코바늘 기호 사전</strong><button class="icon-btn" id="dictClose" type="button" aria-label="닫기">✕</button></div>
+  <p class="hint" style="margin:0">초보 때 자주 보는 기호와 기법이에요. 각 카드의 그림은 바늘을 어디에 넣고 실을 어떻게 빼는지 3단계로 보여 줍니다.</p>
+  <div class="dict-grid" id="dictGrid"></div>
+ </div>
+</div>
 <script>
 (()=>{"use strict";
+/* ============================================================
+   기본 설정과 저장 구조
+   ------------------------------------------------------------
+   예전 버전(코바늘 메이트 Pro v3)은 작업 1개만 `crochet_mate_pro_v3`에
+   저장했습니다. 이제는 "여러 작업 보관함"을 위해 두 키를 씁니다.
+
+   - STORE_KEY (v4): { version:4, currentId:"작업id", projects:[작업, 작업, ...] }
+   - KEY (v3, 옛 키): 예전에 저장해 둔 작업 1개. v4가 없으면 이 값을
+     첫 번째 작업으로 자동 이관(migration)해서 하나도 잃지 않습니다.
+
+   작업(project) 하나의 모양 = 예전의 state와 거의 같고,
+   단별 도안(pattern)마다 color(실 색깔, #rrggbb 또는 null)가 하나 더 붙습니다.
+   ============================================================ */
 const DEF={row:1,stitch:0,repeatInterval:2,alertEnabled:true,repeatSound:"voice",title:"새 작업 🧶",memo:"",timerElapsed:0,timerStartedAt:null,alertedMax:0,linkPattern:true,autoAdvance:true,readPattern:false,
 patterns:[],patternName:""};
-const KEY="crochet_mate_pro_v3";
+const KEY="crochet_mate_pro_v3";        // (옛) 작업 1개 저장 키 — 이관용으로만 읽습니다
+const STORE_KEY="crochet_mate_pro_v4";  // (새) 여러 작업 보관함 저장 키
 const $=id=>document.getElementById(id);
-const clone=o=>structuredClone(o);
-let state=load(),rec=null,listening=false,wakeLock=null,toastT=null,lastVoice=0,dot=null,dotImg=null;
+// structuredClone이 없는 아주 오래된 브라우저(또는 테스트용 jsdom)까지 고려한 안전한 복사
+const clone=o=>typeof structuredClone==="function"?structuredClone(o):JSON.parse(JSON.stringify(o));
+let rec=null,listening=false,wakeLock=null,toastT=null,lastVoice=0,dot=null,dotImg=null;
 
-function load(){try{const r=localStorage.getItem(KEY);if(!r)return clone(DEF);const s=JSON.parse(r);return{...clone(DEF),...s,patterns:Array.isArray(s.patterns)?s.patterns:clone(DEF.patterns)}}catch(e){return clone(DEF)}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){toast("저장 공간이 부족합니다. 백업을 확인해 주세요.")}}
+// 작업 id 만들기: 겹치지 않게 시간+순번+랜덤 문자열을 붙입니다.
+let uidSeq=0;
+function uid(){uidSeq=(uidSeq+1)%100000;return "p"+Date.now().toString(36)+uidSeq.toString(36)+Math.random().toString(36).slice(2,6)}
+
+// 도안 1단 정리: 예전 데이터에 color가 없어도 null로 채워 안전하게 만듭니다.
+function normalizePattern(p,i){
+ return {
+  rowNum:i+1,
+  text:String(p&&p.text!=null?p.text:""),
+  checked:!!(p&&p.checked),
+  target:(p&&p.target>0)?+p.target:null,
+  color:(p&&typeof p.color==="string"&&/^#[0-9a-fA-F]{6}$/.test(p.color))?p.color.toLowerCase():null
+ };
+}
+
+// 작업 1개 정리(예전 state, 백업 JSON, 새 저장값 모두 이 함수로 표준화)
+function normalizeProject(p,fallbackTitle){
+ const src=(p&&typeof p==="object")?p:{};
+ const out={...clone(DEF),...src};
+ out.id=(typeof src.id==="string"&&src.id)?src.id:uid();
+ out.title=(typeof out.title==="string"&&out.title.trim())?out.title:(fallbackTitle||"새 작업 🧶");
+ out.memo=typeof out.memo==="string"?out.memo:"";
+ out.patternName=typeof out.patternName==="string"?out.patternName:"";
+ out.patterns=Array.isArray(src.patterns)?src.patterns.map(normalizePattern):[];
+ out.row=Math.max(1,parseInt(out.row,10)||1);
+ out.stitch=Math.max(0,parseInt(out.stitch,10)||0);
+ const ri=parseInt(out.repeatInterval,10); out.repeatInterval=isFinite(ri)?Math.max(0,Math.min(999,ri)):DEF.repeatInterval;
+ out.repeatSound=out.repeatSound==="silent"?"silent":"voice";
+ out.timerElapsed=Math.max(0,Number(out.timerElapsed)||0);
+ out.timerStartedAt=(typeof out.timerStartedAt==="number"&&out.timerStartedAt>0)?out.timerStartedAt:null;
+ out.alertedMax=Math.max(0,parseInt(out.alertedMax,10)||0);
+ out.alertEnabled=out.alertEnabled!==false; out.linkPattern=out.linkPattern!==false; out.autoAdvance=out.autoAdvance!==false; out.readPattern=!!out.readPattern;
+ out.createdAt=Number(out.createdAt)||Date.now(); out.updatedAt=Number(out.updatedAt)||Date.now();
+ return out;
+}
+
+// 새 빈 작업을 만듭니다. base 작업이 있으면 알림·도안 연동 설정만 물려받습니다.
+function blankProject(title,base){
+ const b=base||DEF;
+ return {...clone(DEF),id:uid(),title:(title||"새 작업 🧶"),
+  repeatInterval:b.repeatInterval,alertEnabled:b.alertEnabled,repeatSound:b.repeatSound,
+  linkPattern:b.linkPattern,autoAdvance:b.autoAdvance,readPattern:b.readPattern,
+  patterns:[],patternName:"",memo:"",row:1,stitch:0,alertedMax:0,timerElapsed:0,timerStartedAt:null,
+  createdAt:Date.now(),updatedAt:Date.now()};
+}
+
+// 저장소에서 보관함을 읽습니다.
+//   1) 새 키(v4)에 보관함이 있으면 그대로 사용
+//   2) 없으면 옛 키(v3)의 작업 1개를 첫 작업으로 이관해 v4에 저장
+//   3) 둘 다 없으면 새 작업 1개로 시작
+function loadStore(){
+ try{
+  const raw4=localStorage.getItem(STORE_KEY);
+  if(raw4){
+   const d=JSON.parse(raw4);
+   if(d&&Array.isArray(d.projects)&&d.projects.length){
+    const projects=d.projects.map(p=>normalizeProject(p));
+    const currentId=projects.some(p=>p.id===d.currentId)?d.currentId:projects[0].id;
+    return {version:4,currentId,projects};
+   }
+  }
+ }catch(e){}
+ // migrateLegacy: 예전 버전 데이터를 잃지 않고 첫 작업으로 가져옵니다.
+ try{
+  const raw3=localStorage.getItem(KEY);
+  if(raw3){
+   const legacy=JSON.parse(raw3);
+   if(legacy&&typeof legacy==="object"){
+    const p=normalizeProject(legacy);
+    const s={version:4,currentId:p.id,projects:[p]};
+    localStorage.setItem(STORE_KEY,JSON.stringify(s)); // 옛 키는 만일을 대비해 지우지 않습니다
+    return s;
+   }
+  }
+ }catch(e){}
+ const p=blankProject("새 작업 🧶",DEF);
+ return {version:4,currentId:p.id,projects:[p]};
+}
+let store=loadStore();
+// state는 "지금 고른 작업" 객체를 가리킵니다. store.projects 안의 같은 객체라서
+// state.xxx=... 로 고치면 보관함에도 그대로 반영됩니다.
+let state=activeProject();
+function activeProject(){return store.projects.find(p=>p.id===store.currentId)||store.projects[0]}
+
+function save(){
+ try{
+  const cur=activeProject(); if(cur)cur.updatedAt=Date.now();
+  localStorage.setItem(STORE_KEY,JSON.stringify(store));
+ }catch(e){toast("저장 공간이 부족합니다. 백업을 확인해 주세요.")}
+}
 function ask(msg){return new Promise(res=>{
  const o=document.createElement("div");o.className="modal";
  o.innerHTML='<div class="box"><p></p><div class="controls"><button class="btn minus" type="button">취소</button><button class="btn plus" type="button">확인</button></div></div>';
@@ -214,13 +429,29 @@ function ask(msg){return new Promise(res=>{
  o.addEventListener("click",e=>{if(e.target===o)done(false)});document.body.append(o);b2.focus();
 })}
 function toast(m){const el=$("toast");el.textContent=m;el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),2200)}
+// 글자를 입력받는 확인창(새 작업 이름 정하기 등). 취소하면 null을 돌려줍니다.
+function askText(msg,def=""){
+ return new Promise(res=>{
+  const o=document.createElement("div");o.className="modal";
+  o.innerHTML='<div class="box"><p></p><input class="field" type="text" maxlength="40"><div class="controls" style="display:flex;gap:8px"><button class="btn minus" type="button">취소</button><button class="btn plus" type="button">확인</button></div></div>';
+  o.querySelector("p").textContent=msg;const inp=o.querySelector("input");inp.value=def;
+  const[b1,b2]=o.querySelectorAll("button");
+  const done=v=>{o.remove();res(v)};
+  b1.onclick=()=>done(null);b2.onclick=()=>done(inp.value.trim()||def);
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();b2.click()}});
+  o.addEventListener("click",e=>{if(e.target===o)done(null)});
+  document.body.append(o);inp.focus();inp.select();
+ });
+}
 const num=v=>Math.max(0,Number(v)||0);
+// HTML에 넣을 글자를 안전하게 바꿉니다.
+function escHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 function refresh(){
  $("rowCount").textContent=state.row;$("stitchCount").textContent=state.stitch;
  $("projectTitle").value=state.title;$("repeatInterval").value=state.repeatInterval;
  $("alertEnabled").checked=state.alertEnabled;$("linkPattern").checked=state.linkPattern;$("autoAdvance").checked=state.autoAdvance;$("readPattern").checked=state.readPattern;$("repeatSound").value=state.repeatSound;
- $("workMemo").value=state.memo;$("patternName").value=state.patternName||"";timerShow();curPattern();
+ $("workMemo").value=state.memo;$("patternName").value=state.patternName||"";timerShow();curPattern();renderProjectBar();
 }
 // 카운터 화면에 현재 단의 도안을 보여줍니다.
 function targetOf(i){const p=state.patterns[i];if(!p)return null;return(p.target>0)?+p.target:patternStitches(p.text)}
@@ -235,15 +466,189 @@ function undoAdvance(){
 }
 function curPattern(){updateTarget();
  const p=state.patterns[state.row-1],c=$("curPatternCard");
- if(!p||!p.text.trim()){c.classList.add("hidden");return}
- c.classList.remove("hidden");$("curPatternTitle").textContent=`${state.row}단 도안`;$("curPatternText").textContent=p.text;
+ const hasText=!!(p&&p.text&&p.text.trim());const hasColor=!!(p&&p.color);
+ if(!p||(!hasText&&!hasColor)){c.classList.add("hidden");return}
+ c.classList.remove("hidden");$("curPatternTitle").textContent=`${state.row}단 도안`;$("curPatternText").textContent=p.text||"";
+ // 현재 단의 실 색깔 점
+ const info=$("curColorInfo");
+ if(hasColor){info.classList.remove("hidden");$("curColorDot").style.background=p.color;$("curColorName").textContent=`${colorLabel(p.color)} 실`;}
+ else info.classList.add("hidden");
+ // 다음 단에서 실 색이 바뀌면 미리 알려 주는 배지
+ const next=state.patterns[state.row];
+ const badge=$("nextColorBadge");
+ if(next&&next.color&&next.color!==(p.color||null)){
+  badge.classList.remove("hidden");badge.style.borderColor=next.color;
+  badge.innerHTML=`🔔 다음 ${state.row+1}단에서 <span class="color-dot" style="width:14px;height:14px;background:${next.color}"></span> ${escHtml(colorLabel(next.color))} 실로 바꿔요`;
+ }else badge.classList.add("hidden");
 }
-// 도안 문장에서 그 단의 코수를 읽어냅니다. 확실한 경우만 값을 돌려주고, 아니면 null 입니다.
+/* ============================================================
+   도안 글에서 "이번 단의 코수"를 읽어내는 함수 (patternStitches)
+   ------------------------------------------------------------
+   예전에는 "총 18코"처럼 합계가 적혀 있거나 숫자+코가 하나뿐일 때만
+   읽어서 (2X, V) × 6 같은 반복식은 계산하지 못했습니다.
+   이제는 아래를 차례로 시도합니다.
+
+   1) [총 N코] / 총 N코 → 적힌 합계를 가장 믿습니다.
+   2) 도트 도안(A3 B5 ...) → 글자별 숫자를 모두 더합니다.
+   3) 반복식 계산:
+        (2X, V) × 6                     → (2*1 + 2) * 6 = 24
+        (짧은뜨기 2코, 코늘림 1코) × 6회 → 24
+        X, V, (2X, V)×5, X              → 1 + 2 + 20 + 1 = 24
+        6V                              → 6 * 2 = 12
+        V 6회                           → 6 * 2 = 12
+        X 10코 / 짧은뜨기 2코           → 10 / 2
+      * 기호 뜻: X·sc·짧은뜨기=1코, V·inc·코늘림=2코, A·dec·코줄임=1코(코 두 개를 하나로),
+        T·hdc·긴뜨기=1, F·dc·한길긴뜨기=1, W=3, M=1
+      * 사슬(ch)·기둥코·빼뜨기(sl st)·매직링은 "세는 코"에서 0으로 봅니다.
+   4) "3~5단", "반복"(횟수 없이) 처럼 애매한 말이 있으면 null.
+   → 확실하지 않으면 null을 돌려줘서 엉뚱한 목표를 만들지 않습니다.
+   ============================================================ */
+const STITCH_TOKEN_DEFS=[
+ {sym:"X",val:1,names:["짧은뜨기","single crochet","short crochet","sc","X"]},
+ {sym:"V",val:2,names:["코늘림","늘림","increase","inc","V"]},
+ {sym:"A",val:1,names:["코줄임","줄임","decrease","sc2tog","dec","A"]},
+ {sym:"T",val:1,names:["긴뜨기","half double crochet","hdc","T"]},
+ {sym:"F",val:1,names:["한길긴뜨기","double crochet","dc","F"]},
+ {sym:"W",val:3,names:["W"]},
+ {sym:"M",val:1,names:["M"]}
+];
+const SORTED_STITCH_NAMES=[];
+for(const def of STITCH_TOKEN_DEFS)for(const name of def.names){
+ SORTED_STITCH_NAMES.push({name,def,ascii:/^[A-Za-z0-9 ]+$/.test(name),single:name.length===1});
+}
+// 긴 이름을 먼저 비교해야 "한길긴뜨기"가 "긴뜨기"보다, "sc2tog"가 "sc"보다 먼저 잡힙니다.
+SORTED_STITCH_NAMES.sort((a,b)=>b.name.length-a.name.length);
+// 어떤 위치에서 시작하는 코 기호/이름을 찾습니다.
+function matchStitchTokenAt(s,i){
+ for(const item of SORTED_STITCH_NAMES){
+  const L=item.name.length,part=s.substr(i,L);
+  const ok=item.single?part===item.name:(item.ascii?part.toLowerCase()===item.name.toLowerCase():part===item.name);
+  if(!ok)continue;
+  if(item.ascii){
+   const before=i>0?s[i-1]:"",after=s[i+L]||"";
+   if(/[A-Za-z]/.test(before)||/[A-Za-z]/.test(after))continue; // 영문 단어 중간에서 잘못 잡지 않기
+  }
+  return item;
+ }
+ return null;
+}
+// 코수/토큰을 너무 많이 펼치지 않도록 제한합니다(차트용).
+function repeatTokenList(tokens,n){
+ if(!tokens)return null;
+ const total=tokens.length*n; if(total>2000)return null;
+ const out=[];for(let k=0;k<n;k++)out.push(...tokens);return out;
+}
+/* 도안 한 줄을 읽어서 {count:코수, tokens:[X,V,A...기호 차트용 배열]}을 돌려줍니다.
+   읽을 수 없으면 {count:null, tokens:null}. */
+function parseStitchRow(text){
+ if(!text||typeof text!=="string")return {count:null,tokens:null};
+ // [총 N코] 같은 대괄호 메모는 빼고, 곱하기 기호를 *로 통일
+ let s=text.replace(/\[[^\]]*\]/g," ").replace(/×/g,"*");
+ s=s.replace(/\)\s*x\s*(?=\d)/gi,")*");   // "(2X, V) x 6"의 소문자 x
+ s=s.replace(/회\s*x\s*(?=\d)/g,"회*");
+ const items=[];let i=0;
+ const push=it=>items.push(it);
+ const skipWs=()=>{while(i<s.length&&/\s/.test(s[i]))i++};
+ const lastSig=()=>{for(let k=items.length-1;k>=0;k--)if(items[k].type!=="SEP")return items[k];return null};
+ const readDigits=()=>{let j=i;while(j<s.length&&/\d/.test(s[j]))j++;if(j===i)return null;const n=+s.slice(i,j);i=j;return n};
+ const eatUnit=()=>{skipWs();const m=s.slice(i).match(/^(?:코|회|번|개)/);if(m){i+=m[0].length;return m[0]}return ""};
+ const skipParenNote=()=>{ // "(첫 한길긴뜨기)" 같은 보충 설명 괄호는 통째로 건너뜁니다
+  if(s[i]!=="(")return;let depth=0;
+  while(i<s.length){if(s[i]==="(")depth++;else if(s[i]===")"){depth--;if(depth===0){i++;return}}i++}
+ };
+ while(i<s.length){
+  skipWs();if(i>=s.length)break;
+  const ch=s[i];
+  if(ch==="("){push({type:"LP"});i++;continue}
+  if(ch===")"){push({type:"RP"});i++;continue}
+  if(",·;:/＋+".includes(ch)){push({type:"SEP"});i++;continue}
+  if(ch==="*"){i++;skipWs();const n=readDigits();if(n!=null){eatUnit();push({type:"MUL",count:n})}else push({type:"SEP"});continue}
+  // 사슬·기둥코·빼뜨기·매직링은 세는 코에서 0으로 취급(SKIP)
+  const rest=s.slice(i);
+  const skipMatch=rest.match(/^(?:사슬|기둥코|chain|ch|sl\s*st|빼뜨기|매직링|magic\s*ring|MR)(?:에|로|로써|을|를|은|는)?/i);
+  if(skipMatch){
+   const mm=skipMatch[0];const after=s[i+mm.length]||"";
+   const asciiStart=/^[A-Za-z]/.test(mm);
+   if(!asciiStart||! /[A-Za-z]/.test(after)){
+    i+=mm.length;skipWs();
+    if(readDigits()!=null)eatUnit();
+    skipWs();skipParenNote();
+    push({type:"SKIP"});continue;
+   }
+  }
+  // 코 기호/이름이 먼저면: "짧은뜨기 2코", "X", "V 6회"
+  const tk=matchStitchTokenAt(s,i);
+  if(tk){
+   i+=tk.name.length;skipWs();
+   let n=1;
+   const mark=i;
+   if(s[i]==="*"){i++;skipWs()}
+   const d=readDigits();
+   if(d!=null){n=d;eatUnit()}else i=mark;
+   push({type:"SYM",sym:tk.def.sym,val:tk.def.val,count:n});
+   continue;
+  }
+  // 숫자로 시작: "2X", "6V", "10코", "6회"
+  if(/\d/.test(ch)){
+   const n=readDigits();skipWs();
+   const tk2=matchStitchTokenAt(s,i);
+   if(tk2){i+=tk2.name.length;eatUnit();push({type:"SYM",sym:tk2.def.sym,val:tk2.def.val,count:n});continue}
+   const before=lastSig();
+   if(before&&before.type==="RP"){ // "(그룹) 6회"도 반복으로 봅니다
+    eatUnit();push({type:"MUL",count:n});continue;
+   }
+   const u=eatUnit();
+   if(u==="코"){push({type:"NUM",value:n});continue}
+   push({type:"SEP"});continue;
+  }
+  i++; // 그 밖의 설명 글자는 건너뜁니다
+ }
+ // 토큰 목록을 계산: 쉼표/설명은 더하기, 괄호 뒤 ×N은 곱하기
+ let pos=0;
+ const peek=()=>{while(pos<items.length&&items[pos].type==="SEP")pos++;return items[pos]||null};
+ const next=()=>{const it=peek();if(it)pos++;return it};
+ function parseExpr(stopAtRP){
+  let val=0,any=false;let tokens=[];
+  while(true){
+   const it=peek();if(!it)break;if(stopAtRP&&it.type==="RP")break;
+   if(it.type==="MUL"){pos++;continue}
+   if(it.type==="LP"||it.type==="SYM"||it.type==="NUM"){
+    const f=parseFactor();if(!f)break;any=true;val+=f.val;
+    if(tokens&&f.tokens)tokens.push(...f.tokens);else tokens=null;
+   }else pos++;
+  }
+  return any?{val,tokens}:null;
+ }
+ function parseFactor(){
+  const it=next();if(!it)return null;
+  if(it.type==="LP"){
+   const f=parseExpr(true);
+   const r=peek();if(r&&r.type==="RP")pos++;
+   if(!f)return null;
+   const nx=peek();
+   if(nx&&nx.type==="MUL"){pos++;return {val:f.val*nx.count,tokens:repeatTokenList(f.tokens,nx.count)}}
+   return f;
+  }
+  if(it.type==="SYM")return {val:it.count*it.val,tokens:repeatTokenList([it.sym],it.count)};
+  if(it.type==="NUM")return {val:it.value,tokens:repeatTokenList(["X"],it.value)};
+  return null;
+ }
+ const res=parseExpr(false);
+ if(!res||!res.val||res.val<=0)return {count:null,tokens:null};
+ return {count:res.val,tokens:res.tokens&&res.tokens.length?res.tokens:null};
+}
 function patternStitches(text){
- if(!text)return null;let m=text.match(/총\s*(\d+)\s*코/);if(m)return +m[1];
- if(/^\s*([A-L]\d+\s*)+$/.test(text))return[...text.matchAll(/[A-L](\d+)/g)].reduce((a,b)=>a+ +b[1],0);
- if(/[(×x*]/i.test(text))return null;
- const all=[...text.matchAll(/(\d+)\s*코/g)];return all.length===1?+all[0][1]:null;
+ if(!text||typeof text!=="string")return null;
+ // 1) 명시적 합계가 있으면 그것이 최우선
+ const m=text.match(/총\s*(\d+)\s*코/);if(m)return +m[1];
+ // 2) 도트 도안(A3 B5 ...)
+ if(/^\s*([A-L]\d+\s*)+$/.test(text))return [...text.matchAll(/[A-L](\d+)/g)].reduce((a,b)=>a+ +b[1],0);
+ // 3) 애매한 범위·반복 표현은 거르기 (엉뚱한 목표를 만들지 않기 위해)
+ if(/(\d+\s*[~～\-–]\s*\d+|\d+\s*[~～]\s*\d+)\s*(단|줄|코)/.test(text))return null;
+ if(/반복/.test(text))return null;
+ // 4) 반복식 계산
+ const res=parseStitchRow(text);
+ return res.count!=null?res.count:null;
 }
 function rowChange(d){
  hideUndo();
@@ -265,6 +670,7 @@ function rowChange(d){
    else if(!(state.alertEnabled&&state.repeatInterval>0&&state.row%state.repeatInterval===0))toast(`${state.row}단: ${cur.text.slice(0,24)}`);
   }
  }
+ renderProjectBar(); // 보관함 드롭다운의 "현재단" 표시도 같이 갱신
  save();if(!$("patternPanel").classList.contains("hidden"))drawPatterns();
 }
 function stitchChange(d){
@@ -311,14 +717,35 @@ function drawPatterns(){
  markCurrent();
 }
 function makeItem(item,i){
- const card=document.createElement("div");card.className="pattern-item"+(item.checked?" done":"");
+ const card=document.createElement("div");card.className="pattern-item"+(item.checked?" done":"")+(item.color?" has-color":"");
+ if(item.color)card.style.setProperty("--row-color",item.color);
  const head=document.createElement("div");head.className="pattern-head";
+ /* 🎨 단별 실 색깔 점: 누르면 아래에 색 팔레트가 펼쳐집니다.
+    색을 고르면 item.color에 #rrggbb로 저장되어 카운터 화면에도 표시됩니다. */
+ const colorBtn=document.createElement("button");colorBtn.type="button";
+ colorBtn.className="color-dot-btn"+(item.color?"":" empty");
+ colorBtn.title=`${item.rowNum}단 실 색깔`;colorBtn.setAttribute("aria-label",`${item.rowNum}단 실 색깔 선택`);
+ if(item.color){colorBtn.style.background=item.color}else{colorBtn.textContent="+"}
+ const pal=document.createElement("div");pal.className="color-palette hidden";
+ YARN_PALETTE.forEach(c=>{
+  const sw=document.createElement("button");sw.type="button";sw.className="swatch"+(item.color===c.hex?" active":"");
+  sw.style.background=c.hex;sw.title=c.name;sw.dataset.color=c.hex;sw.setAttribute("aria-label",`${c.name} 실`);
+  sw.addEventListener("click",()=>{applyRowColor(item,c.hex,colorBtn,pal,card);pal.classList.add("hidden")});
+  pal.append(sw);
+ });
+ const custom=document.createElement("input");custom.type="color";custom.className="swatch-custom";custom.value=item.color||"#c94b4b";custom.title="직접 색 고르기";custom.setAttribute("aria-label","직접 색 고르기");
+ custom.addEventListener("input",()=>applyRowColor(item,custom.value,colorBtn,pal,card));
+ pal.append(custom);
+ const none=document.createElement("button");none.type="button";none.className="swatch-none";none.textContent="없음";
+ none.addEventListener("click",()=>{applyRowColor(item,null,colorBtn,pal,card);pal.classList.add("hidden")});
+ pal.append(none);
+ colorBtn.addEventListener("click",()=>pal.classList.toggle("hidden"));
  const chk=document.createElement("input");chk.type="checkbox";chk.checked=!!item.checked;chk.setAttribute("aria-label",`${item.rowNum}단 완료`);
  // 목록을 다시 그리지 않고 상태만 바꿔서 스크롤 위치가 튀지 않게 합니다.
  chk.addEventListener("change",()=>{item.checked=chk.checked;card.classList.toggle("done",chk.checked);save();progress()});
  const n=document.createElement("span");n.className="pattern-num";n.textContent=`${item.rowNum}단`;
  const mk=(t,title,fn,cls,dis)=>{const b=document.createElement("button");b.type="button";b.className="pattern-action"+(cls?" "+cls:"");b.textContent=t;b.title=title;b.disabled=!!dis;b.addEventListener("click",fn);return b};
- head.append(chk,n,
+ head.append(colorBtn,chk,n,
   mk("▲","위로",()=>move(i,-1),"",i===0),
   mk("▼","아래로",()=>move(i,1),"",i===state.patterns.length-1),
   mk("복제","아래에 복제",()=>dup(i)),
@@ -332,7 +759,7 @@ function makeItem(item,i){
  function auto(){const a=patternStitches(item.text);ti.placeholder=a!=null?`자동 ${a}`:"직접 입력"}auto();
  ti.value=item.target>0?item.target:"";
  ti.addEventListener("input",()=>{const v=parseInt(ti.value,10);item.target=v>0?v:null;save();updateTarget()});
- tr.append(lb,ti);card.append(head,t,tr);return card;
+ tr.append(lb,ti);card.append(head,pal,t,tr);return card;
 }
 function del(i){
  if(i<0||i>=state.patterns.length)return;
@@ -343,12 +770,12 @@ function move(i,d){
  [state.patterns[i],state.patterns[t]]=[state.patterns[t],state.patterns[i]];renumber();save();drawPatterns();curPattern();
 }
 function dup(i){
- const s=state.patterns[i];state.patterns.splice(i+1,0,{rowNum:0,text:s.text,checked:false,target:s.target>0?s.target:null});renumber();save();drawPatterns();curPattern();
+ const s=state.patterns[i];state.patterns.splice(i+1,0,{rowNum:0,text:s.text,checked:false,target:s.target>0?s.target:null,color:s.color||null});renumber();save();drawPatterns();curPattern();
 }
 // 새 단은 직전 단 내용을 복사해서 추가하고, 화면은 움직이지 않습니다.
 function addPattern(){
  const last=state.patterns[state.patterns.length-1];
- state.patterns.push({rowNum:state.patterns.length+1,text:last?last.text:"",checked:false,target:last&&last.target>0?last.target:null});
+ state.patterns.push({rowNum:state.patterns.length+1,text:last?last.text:"",checked:false,target:last&&last.target>0?last.target:null,color:last?(last.color||null):null});
  save();
  const list=$("patternList");
  if(state.patterns.length===1)drawPatterns();
@@ -360,29 +787,52 @@ function addPattern(){
 async function template(){
  if(!await ask("명태 도안 예시를 불러올까요? 현재 도안 목록은 교체됩니다."))return;
  const t=["매직링 짧은뜨기 6코 시작","(짧은뜨기 2코, 코늘림 1코) × 2회 [총 8코]","평단 짧은뜨기 8코","(짧은뜨기 1코, 코늘림 1코) × 4회 [총 12코]","평단 짧은뜨기 12코","(짧은뜨기 2코, 코늘림 1코) × 4회 [총 16코]","몸통 평단 3~5단 떠서 길이 유지","꼬리: (2코, 줄임 1코) 반복 후 납작하게 오므리기"];
- state.patterns=t.map((x,i)=>({rowNum:i+1,text:x,checked:false}));state.patternName="액막이 명태";$("patternName").value=state.patternName;state.row=1;state.stitch=0;state.alertedMax=0;save();refresh();drawPatterns();curPattern();toast("명태 도안을 불러왔습니다.");
+ state.patterns=t.map((x,i)=>({rowNum:i+1,text:x,checked:false,color:null}));state.patternName="액막이 명태";$("patternName").value=state.patternName;state.row=1;state.stitch=0;state.alertedMax=0;save();refresh();drawPatterns();curPattern();toast("명태 도안을 불러왔습니다.");
 }
 function download(data,name){
- const b=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");
+ const b=new Blob(["\uFEFF"+JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");
  a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
 }
 function readFile(file,mode){
  if(!file)return;const r=new FileReader();
- r.onload=()=>{try{
-  const d=JSON.parse(r.result);
-  if(mode==="pattern"){
-   if(!Array.isArray(d))throw 0;
-   state.patterns=d.map((p,i)=>({rowNum:i+1,text:String(p&&p.text!=null?p.text:""),checked:!!(p&&p.checked),target:(p&&p.target>0)?+p.target:null}));
-  }else{
-   if(!d||typeof d!=="object"||!("row" in d))throw 0;
-   state={...clone(DEF),...d};
-   if(!Array.isArray(state.patterns))state.patterns=[];
-   state.patterns=state.patterns.map((p,i)=>({rowNum:i+1,text:String(p&&p.text!=null?p.text:""),checked:!!(p&&p.checked),target:(p&&p.target>0)?+p.target:null}));
-   if(typeof state.patternName!=="string")state.patternName="";refresh();
-  }
-  save();drawPatterns();curPattern();toast("파일을 불러왔습니다.");
- }catch(e){toast("파일을 읽지 못했습니다. 올바른 파일인지 확인해 주세요.")}};
+ r.onload=async()=>{
+  try{
+   const d=JSON.parse(String(r.result).replace(/^\uFEFF/,""));
+   if(mode==="pattern"){
+    if(!Array.isArray(d))throw 0;
+    state.patterns=d.map(normalizePattern);
+   }else{
+    // 백업 복원: 새 형식(작업 여러 개)과 옛 형식(작업 1개)을 모두 받습니다.
+    const ok=await restoreBackupData(d);
+    if(!ok)return;
+   }
+   save();drawPatterns();curPattern();toast("파일을 불러왔습니다.");
+  }catch(e){toast("파일을 읽지 못했습니다. 올바른 파일인지 확인해 주세요.")}
+ };
  r.readAsText(file);
+}
+/* 백업 JSON(이미 파싱한 객체)을 보관함에 반영합니다. 성공하면 true. */
+async function restoreBackupData(d){
+ if(d&&typeof d==="object"&&Array.isArray(d.projects)){
+  const list=d.projects.map(p=>normalizeProject(p));
+  if(!list.length)return false;
+  if(!await ask(`백업의 작업 ${list.length}개로 지금 작업 ${store.projects.length}개를 바꿀까요?`))return false;
+  const cid=list.some(p=>p.id===d.currentId)?d.currentId:list[0].id;
+  store={version:4,currentId:cid,projects:list};
+  state=activeProject();save();refresh();return true;
+ }
+ // 옛 버전 백업: { row, stitch, patterns, ... } 작업 1개 → 새 작업으로 추가
+ if(d&&typeof d==="object"&&("row" in d||"patterns" in d)){
+  const nm=((typeof d.title==="string"&&d.title.trim())?d.title.trim()+" (복원)":"복원된 작업");
+  if(!await ask(`예전 형식 백업을 새 작업 「${nm}」으로 불러올까요?`))return false;
+  const p=normalizeProject({...clone(d),id:uid(),title:nm});
+  store.projects.push(p);store.currentId=p.id;state=p;save();refresh();return true;
+ }
+ return false;
+}
+// 전체 백업: 모든 작업을 하나의 JSON으로 저장합니다.
+function backupPayload(){
+ return {app:"코바늘 메이트 Pro",version:4,exportedAt:new Date().toISOString(),currentId:store.currentId,projects:clone(store.projects)};
 }
 
 // ---------- 도안 글 붙여넣기 ----------
@@ -412,13 +862,241 @@ async function pasteApply(append){
  const r=parsePattern(raw);
  if(!r.rows.length){toast("단을 찾지 못했습니다.");return}
  if(!append&&state.patterns.length&&!await ask(`현재 도안 ${state.patterns.length}단을 지우고 ${r.rows.length}단으로 교체할까요?`))return;
- const add=r.rows.map(t=>({rowNum:0,text:t,checked:false}));
+ const add=r.rows.map(t=>({rowNum:0,text:t,checked:false,color:null}));
  if(append)state.patterns=state.patterns.concat(add);
  else{state.patterns=add;state.row=1;state.alertedMax=0;if(r.title&&!state.patternName){state.patternName=r.title;$("patternName").value=r.title}}
  renumber();
  if(!append)state.stitch=0;
  save();refresh();drawPatterns();$("pasteText").value="";
  toast(r.fallback?`단 표시가 없어 줄마다 1단으로 만들었습니다 (${r.rows.length}단)`:`${r.rows.length}단으로 변환했습니다.`);
+}
+
+// ---------- 🎨 단별 실 색깔 점 ----------
+// 자주 쓰는 실 색 12가지(이름과 함께 보여 줍니다) + 직접 고르는 색상 선택기
+const YARN_PALETTE=[
+ {name:"빨강",hex:"#c94b4b"},{name:"주황",hex:"#dd7f2f"},{name:"노랑",hex:"#e0b83a"},
+ {name:"초록",hex:"#3f8f5b"},{name:"하늘",hex:"#3f8fb8"},{name:"남색",hex:"#3c5a99"},
+ {name:"보라",hex:"#7b5aa6"},{name:"분홍",hex:"#d9739a"},{name:"갈색",hex:"#8a6240"},
+ {name:"검정",hex:"#3a3631"},{name:"흰색",hex:"#f4efe4"},{name:"회색",hex:"#9a958d"}
+];
+function colorLabel(hex){
+ if(!hex)return "없음";
+ const f=YARN_PALETTE.find(c=>c.hex.toLowerCase()===String(hex).toLowerCase());
+ return f?f.name:String(hex);
+}
+// 도안 단 카드에서 색을 골랐을 때: item.color 저장 + 버튼/카드 모양 + 카운터 미리보기 갱신
+function applyRowColor(item,hex,colorBtn,pal,card){
+ item.color=hex?String(hex).toLowerCase():null;
+ if(item.color){colorBtn.classList.remove("empty");colorBtn.style.background=item.color;colorBtn.textContent=""}
+ else{colorBtn.classList.add("empty");colorBtn.style.background="";colorBtn.textContent="+"}
+ if(pal)pal.querySelectorAll(".swatch").forEach(sw=>sw.classList.toggle("active",item.color===sw.dataset.color));
+ if(item.color){card.classList.add("has-color");card.style.setProperty("--row-color",item.color)}
+ else{card.classList.remove("has-color");card.style.removeProperty("--row-color")}
+ save();curPattern();renderProjectBar();
+}
+
+// ---------- 🗂 여러 작업 보관함 ----------
+// 상단 카드의 드롭다운에 모든 작업을 "이름 · 현재단/도안단"으로 보여 줍니다.
+function renderProjectBar(){
+ const sel=$("projectSelect");if(!sel)return;
+ sel.replaceChildren();
+ store.projects.forEach(p=>{
+  const o=document.createElement("option");o.value=p.id;
+  const nm=(p.title||"").trim()||"이름 없는 작업";
+  o.textContent=`${nm} · ${p.row}단${p.patterns.length?`/${p.patterns.length}단`:""}`;
+  if(p.id===store.currentId)o.selected=true;
+  sel.append(o);
+ });
+}
+function createProject(name){
+ const p=blankProject(name||"새 작업",state);
+ store.projects.push(p);store.currentId=p.id;state=p;
+ save();refresh();
+ if(!$("patternPanel").classList.contains("hidden"))drawPatterns();
+ return p;
+}
+function switchProject(id){
+ if(id===store.currentId)return;
+ const p=store.projects.find(x=>x.id===id);if(!p)return;
+ store.currentId=id;state=p;save();refresh();
+ if(!$("patternPanel").classList.contains("hidden"))drawPatterns();
+ toast(`「${(p.title||"작업").trim()||"작업"}」으로 전환했습니다.`);
+}
+function duplicateProject(){
+ const src=activeProject();
+ const copy=normalizeProject(clone(src));
+ copy.id=uid();copy.createdAt=Date.now();copy.updatedAt=Date.now();
+ const base=(src.title||"작업").trim()||"작업";
+ let nm=base+" 복사본",n=2;
+ while(store.projects.some(p=>(p.title||"").trim()===nm)){nm=base+" 복사본 "+(n++)}
+ copy.title=nm;
+ copy.patterns=copy.patterns.map(p=>({...p,checked:false})); // 복제한 작업은 완료 체크를 비워 새로 시작
+ const idx=store.projects.findIndex(p=>p.id===src.id);
+ store.projects.splice(idx+1,0,copy);
+ store.currentId=copy.id;state=copy;save();refresh();
+ if(!$("patternPanel").classList.contains("hidden"))drawPatterns();
+ toast(`「${nm}」 작업을 복제했습니다.`);
+ return copy;
+}
+// 실제로 작업 하나를 지웁니다. (버튼에서는 미리 ask()로 물어본 뒤 호출)
+function removeProject(id){
+ if(store.projects.length<=1)return false;
+ const i=store.projects.findIndex(p=>p.id===id);if(i<0)return false;
+ const wasCurrent=store.currentId===id;
+ store.projects.splice(i,1);
+ if(wasCurrent){store.currentId=store.projects[Math.min(i,store.projects.length-1)].id;state=activeProject()}
+ save();refresh();
+ if(!$("patternPanel").classList.contains("hidden"))drawPatterns();
+ return true;
+}
+
+// ---------- 📐 도형 도안 생성기: 계산 부분 ----------
+/* 뜨개 도형은 단마다 코가 늘어나는 수학 규칙이 정해져 있습니다.
+   각 생성기는 {shape, name, rows:[{text,total,tokens}], meta}를 돌려줍니다.
+   - text: 도안 탭에 그대로 들어갈 문장(끝에 [총 N코])
+   - total: 그 단의 코수
+   - tokens: 기호 차트를 그릴 때 쓸 기호 배열 (X=짧은뜨기, V=코늘림, A=코줄임 ...) */
+// 원형 한 단의 기호 배열. r단 = 시작 코수(m) × r 코.
+// 짝수 단 분산(Staggered): (2X,V)×6 → X, V, (2X,V)×5, X 처럼 첫 반복을 반으로 쪼갭니다.
+function circleRoundTokens(r,m,stagger){
+ if(r===1)return Array(m).fill("X");
+ if(r===2)return Array(m).fill("V");
+ const plain=r-2,out=[];
+ if(stagger&&r%2===0){
+  const half=plain/2;
+  for(let i=0;i<half;i++)out.push("X");
+  out.push("V");
+  for(let g=0;g<m-1;g++){for(let i=0;i<plain;i++)out.push("X");out.push("V")}
+  for(let i=0;i<half;i++)out.push("X");
+ }else{
+  for(let g=0;g<m;g++){for(let i=0;i<plain;i++)out.push("X");out.push("V")}
+ }
+ return out;
+}
+function circleDecTokens(d,m){ // 줄임 단: (X d코, A)×m → 기호 [X..X, A] 반복
+ const out=[];for(let g=0;g<m;g++){for(let i=0;i<d;i++)out.push("X");out.push("A")}return out;
+}
+function genCircle(o){
+ o=o||{};
+ const m=o.start===8?8:6;
+ const R=Math.max(2,Math.min(20,parseInt(o.rounds,10)||6));
+ const stagger=!!o.stagger;
+ const cyl=(o.cyl==="spiral"||o.cyl==="blo")?o.cyl:"flat";
+ const H=Math.max(1,Math.min(40,parseInt(o.height,10)||5));
+ const sphere=(cyl==="flat")&&!!o.sphere;
+ const rows=[];
+ for(let r=1;r<=R;r++){
+  const total=m*r;let text;
+  if(r===1)text=`매직링에 짧은뜨기 ${m}코 [총 ${total}코]`;
+  else if(r===2)text=`코늘림 ${m}회 [총 ${total}코]`;
+  else if(stagger&&r%2===0){
+   const half=(r-2)/2;
+   text=`짧은뜨기 ${half}코, 코늘림 1코, (짧은뜨기 ${r-2}코, 코늘림 1코) × ${m-1}회, 짧은뜨기 ${half}코 [총 ${total}코]`;
+  }else{
+   text=`(짧은뜨기 ${r-2}코, 코늘림 1코) × ${m}회 [총 ${total}코]`;
+  }
+  rows.push({text,total,tokens:circleRoundTokens(r,m,stagger)});
+ }
+ const max=m*R;
+ let name=`원형 도안 (${m}코 시작 · ${R}단${stagger?" · 분산 늘림":""})`;
+ if(cyl==="spiral"){
+  // 나선형 원통: 빼뜨기 없이 단수 마커만 꽂고 빙글빙글 이어 뜨는 평단
+  name=`원통 도안 · 나선형 (${m}코 시작 · 바닥 ${R}단 + 벽 ${H}단)`;
+  for(let k=1;k<=H;k++){
+   const note=k===1?"나선형 시작: 빼뜨기 없이 첫 코에 단수 마커":"나선형: 단수 마커를 새 단 첫 코로 이동";
+   rows.push({text:`평단 짧은뜨기 ${max}코 — ${note} [총 ${max}코]`,total:max,tokens:Array(max).fill("X"),note});
+  }
+ }else if(cyl==="blo"){
+  // 빼뜨기+기둥코 원통: 바닥→벽으로 꺾이는 첫 단만 이랑뜨기(BLO)로 떠서 각을 살립니다
+  name=`원통 도안 · 이랑뜨기 전환 (${m}코 시작 · 바닥 ${R}단 + 벽 ${H}단)`;
+  rows.push({text:`이랑뜨기(BLO) ${max}코 — 빼뜨기로 연결, 기둥코 1코, 바닥에서 벽으로 꺾는 전환 단 [총 ${max}코]`,total:max,tokens:Array(max).fill("X"),note:"BLO 전환"});
+  for(let k=2;k<=H;k++)rows.push({text:`평단 짧은뜨기 ${max}코 — 빼뜨기로 연결, 기둥코 1코 [총 ${max}코]`,total:max,tokens:Array(max).fill("X")});
+ }else if(sphere){
+  // 구 마무리: 늘림 단을 거꾸로 되돌리는 줄임 단을 붙입니다
+  name=`구 도안 (${m}코 시작 · 늘림 ${R}단 + 줄임 ${R-1}단)`;
+  for(let d=R-2;d>=0;d--){
+   const total=m*(d+1);
+   rows.push({text:d===0?`코줄임 ${m}회 [총 ${total}코]`:`(짧은뜨기 ${d}코, 코줄임 1코) × ${m}회 [총 ${total}코]`,total,tokens:d===0?Array(m).fill("A"):circleDecTokens(d,m)});
+  }
+  rows.push({text:`마무리: 남은 ${m}코에 돗바늘로 실을 꿰어 고리를 조이고 끝내기 [총 ${m}코]`,total:m,tokens:null,note:"마무리"});
+ }
+ return {shape:"circle",name,rows,meta:{start:m,rounds:R,max,cyl,height:H,sphere,stagger}};
+}
+// 타원형(가방 바닥): 사슬 C코 둘레로 시작. 1단 = 2C코, 매 단 양 끝에서 3코씩(총 6코) 늘림
+function ovalEndTokens(r){
+ if(r===1)return ["X","X","X"]; // 양 끝 코 하나에 3코씩
+ const out=[];for(let g=0;g<3;g++){for(let i=0;i<r-2;i++)out.push("X");out.push("V")}return out;
+}
+function genOval(o){
+ o=o||{};
+ const C=Math.max(4,Math.min(40,parseInt(o.chain,10)||13));
+ const R=Math.max(1,Math.min(16,parseInt(o.rounds,10)||4));
+ const s=C-3; // 사슬의 직선 구간 코수
+ const rows=[];
+ for(let r=1;r<=R;r++){
+  const total=2*C+6*(r-1);let text;
+  if(r===1){
+   text=`사슬 ${C}코로 시작. 고리 2번째 사슬에 짧은뜨기 1코, 이어서 짧은뜨기 ${s}코, 마지막 사슬에 3코 몰아넣기, 반대쪽 사슬 따라 짧은뜨기 ${s}코, 첫 사슬에 2코 [총 ${total}코]`;
+  }else if(r===2){
+   text=`코늘림 1코, 짧은뜨기 ${s}코, 코늘림 3회, 짧은뜨기 ${s}코, 코늘림 2회 [총 ${total}코]`;
+  }else{
+   text=`짧은뜨기 ${r-2}코, 코늘림 1코, 짧은뜨기 ${s}코, (짧은뜨기 ${r-2}코, 코늘림 1코) × 3회, 짧은뜨기 ${s}코, (짧은뜨기 ${r-2}코, 코늘림 1코) × 2회 [총 ${total}코]`;
+  }
+  const end=ovalEndTokens(r),side=Array(s).fill("X");
+  // 차트용 기호 순서: 왼쪽 끝 → 위 직선 → 오른쪽 끝 → 아래 직선
+  rows.push({text,total,tokens:[...end,...side,...end,...side]});
+ }
+ return {shape:"oval",name:`타원형 도안 (사슬 ${C}코 · ${R}단 · 최대 ${2*C+6*(R-1)}코)`,rows,meta:{chain:C,rounds:R,side:s}};
+}
+// 그래니 스퀘어: 모서리마다 한길긴뜨기 3코 묶음을 두 번, 변에도 3코 묶음 — 매 단 12코씩 늘어남
+function genGranny(o){
+ o=o||{};
+ const R=Math.max(2,Math.min(12,parseInt(o.rounds,10)||4));
+ const rows=[];
+ for(let r=1;r<=R;r++){
+  const total=12*r;let text;
+  if(r===1){
+   text=`사슬 4코로 고리 만들기(또는 매직링). 기둥코 3코(첫 한길긴뜨기), 고리에 한길긴뜨기 2코, 사슬 2코, (한길긴뜨기 3코, 사슬 2코) × 3회, 빼뜨기로 연결 [총 12코]`;
+  }else if(r===2){
+   text=`모서리 사슬 2코 공간까지 빼뜨기로 이동. 기둥코 3코(첫 한길긴뜨기), 같은 모서리에 한길긴뜨기 2코, 사슬 2코, 한길긴뜨기 3코, (사슬 1코, 다음 모서리에 한길긴뜨기 3코, 사슬 2코, 한길긴뜨기 3코) × 3회, 사슬 1코, 빼뜨기로 연결 [총 24코]`;
+  }else{
+   const side=`(다음 사슬 공간에 한길긴뜨기 3코, 사슬 1코) × ${r-2}회`;
+   text=`모서리 사슬 2코 공간까지 빼뜨기로 이동. 기둥코 3코(첫 한길긴뜨기), 같은 모서리에 한길긴뜨기 2코, 사슬 2코, 한길긴뜨기 3코, (사슬 1코, ${side}, 다음 모서리에 한길긴뜨기 3코, 사슬 2코, 한길긴뜨기 3코) × 3회, 사슬 1코, ${side}, 빼뜨기로 연결 [총 ${total}코]`;
+  }
+  rows.push({text,total});
+ }
+ return {shape:"granny",name:`그래니 스퀘어 도안 (${R}단)`,rows,meta:{rounds:R}};
+}
+// 직사각/정사각: 한 단씩 뒤집어 뜨는 평면 편물
+function genRect(o){
+ o=o||{};
+ const W=Math.max(2,Math.min(100,parseInt(o.w,10)||20));
+ const H=Math.max(1,Math.min(80,parseInt(o.h,10)||15));
+ const rows=[];
+ for(let r=1;r<=H;r++){
+  const text=r===1?`사슬 ${W+1}코로 시작. 고리 2번째 사슬부터 짧은뜨기 ${W}코 [총 ${W}코]`:`뒤집어서 기둥코 1코, 짧은뜨기 ${W}코 [총 ${W}코]`;
+  rows.push({text,total:W,tokens:Array(W).fill("X")});
+ }
+ return {shape:"rect",name:(W===H?`정사각 도안`:`직사각 도안`)+` (${W}코 × ${H}단)`,rows,meta:{w:W,h:H}};
+}
+// 기본 꽃: 중심 고리(매직링 또는 사슬 고리)에 꽃잎 수만큼 코를 만들고 고리마다 꽃잎 하나
+function genFlower(o){
+ o=o||{};
+ const P=[5,6,8].includes(+o.petals)?+o.petals:6;
+ const center=o.center==="chain"?"chain":"magic";
+ const rows=[];
+ rows.push({text:center==="magic"?`매직링에 짧은뜨기 ${P}코, 빼뜨기로 연결 [총 ${P}코]`:`사슬 5코로 고리 만들기. 고리 안에 짧은뜨기 ${P}코, 빼뜨기로 연결 [총 ${P}코]`,total:P,tokens:Array(P).fill("X")});
+ rows.push({text:`꽃잎 ${P}개: 중심 고리의 각 코에 (사슬 2코, 같은 코에 한길긴뜨기 2코, 사슬 2코, 빼뜨기로 고정) × ${P}회 [총 ${P*2}코]`,total:P*2,tokens:Array(P*2).fill("F")});
+ return {shape:"flower",name:`기본 꽃 도안 (꽃잎 ${P}개${center==="chain"?" · 사슬 고리":""})`,rows,meta:{petals:P,center}};
+}
+function generateShape(shape,opts){
+ switch(shape){
+  case "oval":return genOval(opts||{});
+  case "granny":return genGranny(opts||{});
+  case "rect":return genRect(opts||{});
+  case "flower":return genFlower(opts||{});
+  default:return genCircle(opts||{});
+ }
 }
 
 // ---------- 이미지 → 도트 ----------
@@ -469,17 +1147,530 @@ async function dotToPattern(){
   for(let i=1;i<=w;i++)if(i===w||r[i]!==r[s]){parts.push(`${LET[r[s]]}${i-s}`);s=i}
   rows.push(parts.join(" "));
  }
- state.patterns=rows.map((t,i)=>({rowNum:i+1,text:t,checked:false}));
+ state.patterns=rows.map((t,i)=>({rowNum:i+1,text:t,checked:false,color:null}));
  state.memo=(state.memo?state.memo+"\n":"")+"색상표: "+pal.map((c,i)=>`${LET[i]}=${c}`).join(", ")+` (${w}코 × ${h}단)`;
  state.row=1;state.stitch=0;state.alertedMax=0;state.patternName="도트 도안";
  save();refresh();tab("pattern");toast("도안으로 보냈습니다.");
+}
+
+// ---------- 🖼 SVG 기호 차트 (서술형 도안 → 그림) ----------
+// 기호 하나를 x,y 중심에 size 크기로 그리고 rot도만큼 돌립니다.
+// 좌표 기준: 기호의 "위쪽(바늘 끝·코 윗면)"이 -y 방향이고, 바깥쪽을 향하게 회전합니다.
+function symbolMarkup(sym,x,y,size,rot,color){
+ const colors={X:"#7a5a35",V:"#27836c",A:"#b94c4c",T:"#8a5a9c",F:"#3c5a99",W:"#27836c",M:"#b94c4c",O:"#bd741c"};
+ const c=color||colors[sym]||"#7a5a35";
+ const sc=size/20;let inner;
+ switch(sym){
+  case "V":inner=`<path d="M0,6 L-6,-6 M0,6 L6,-6" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>`;break;
+  case "A":inner=`<path d="M-6,-6 L0,6 L6,-6" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>`;break;
+  case "T":inner=`<path d="M-6,-5 L6,-5 M0,-5 L0,7" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`;break;
+  case "F":inner=`<path d="M-6,-7 L6,-7 M0,-7 L0,8 M-4,1 L4,-2" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round"/>`;break;
+  case "W":inner=`<path d="M-7,-6 L-3.5,6 L0,-1 L3.5,6 L7,-6" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;break;
+  case "M":inner=`<path d="M-7,6 L-3.5,-6 L0,1 L3.5,-6 L7,6" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;break;
+  case "O":inner=`<ellipse rx="6.5" ry="3.6" fill="none" stroke="${c}" stroke-width="2.8"/>`;break;
+  case "dot":inner=`<circle r="3.2" fill="${c}"/>`;break;
+  default:inner=`<path d="M-6,-6 L6,6 M6,-6 L-6,6" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>`;
+ }
+ return `<g class="sym" data-sym="${sym}" transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${rot.toFixed(1)}) scale(${sc.toFixed(3)})">${inner}</g>`;
+}
+// 동그란 원형 차트: 단마다 동심원을 그리고 그 둘레에 기호를 방사형으로 놉습니다.
+// rounds: [{tokens:[기호...] | null, total:코수}]
+function ringChartSVG(rounds,opts){
+ const W=340,H=344,cx=170,cy=172,maxR=146,r0=30;
+ const n=rounds.length;
+ const step=n>1?Math.min(30,(maxR-r0)/(n-1)):0;
+ const parts=[];
+ for(let i=0;i<n;i++){
+  const rd=rounds[i],r=r0+i*step;
+  const toks=rd.tokens&&rd.tokens.length?rd.tokens:null;
+  const total=rd.total||0;
+  const count=toks?toks.length:(total?Math.min(72,total):0);
+  const spacing=count?2*Math.PI*r/count:99;
+  const size=Math.max(4.2,Math.min(n>1?Math.min(13,step*0.62):13,spacing*0.78));
+  parts.push(`<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="none" stroke="#eadfce" stroke-width="1.2"/>`);
+  parts.push(`<g class="chart-ring" data-round="${i+1}" data-total="${total}">`);
+  for(let k=0;k<count;k++){
+   const th=-Math.PI/2+k*2*Math.PI/count; // 12시 방향에서 시계방향
+   const x=cx+r*Math.cos(th),y=cy+r*Math.sin(th);
+   parts.push(symbolMarkup(toks?toks[k]:"X",x,y,size,th*180/Math.PI+90));
+  }
+  parts.push(`</g>`);
+  // 단 번호(오른쪽 위 대각선 방향, 흰 테두리로 가독성 확보)
+  const la=-Math.PI/4;
+  const lx=cx+(r+size*0.15)*Math.cos(la)+3,ly=cy+(r+size*0.15)*Math.sin(la)-2;
+  parts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="#805018" stroke="#fffefa" stroke-width="2.6" paint-order="stroke">${i+1}</text>`);
+ }
+ // 가운데 시작 고리
+ parts.push(`<circle cx="${cx}" cy="${cy}" r="10" fill="#f8ead3" stroke="#bd741c" stroke-width="1.6"/>`);
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escHtml((opts&&opts.label)||"도안 차트")}">${parts.join("")}</svg>`;
+}
+// 평면 차트: 가로 코수 × 세로 단수를 격자처럼 그리고, 1단을 맨 아래에 놉니다.
+function gridChartSVG(rows,opts){
+ const H=rows.length;
+ const widths=rows.map(r=>r.tokens?r.tokens.length:(r.total||0));
+ const maxW=Math.max(1,...widths);
+ const padL=24,padR=10,padT=12,padB=12;
+ const cell=Math.max(4,Math.min(16,300/maxW,400/Math.max(1,H)));
+ const W=padL+maxW*cell+padR,Ht=padT+H*cell+padB;
+ const parts=[];
+ for(let i=0;i<H;i++){
+  const row=rows[i];
+  const y=padT+(H-1-i)*cell+cell/2; // i=0(1단)이 맨 아래
+  parts.push(`<g class="chart-row" data-row="${i+1}">`);
+  parts.push(`<text x="${padL-6}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="${Math.min(8,Math.max(5,cell*0.55)).toFixed(1)}" font-weight="700" fill="#805018">${i+1}</text>`);
+  const count=row.tokens?row.tokens.length:(row.total||0);
+  const size=Math.min(cell*0.72,14);
+  for(let k=0;k<count;k++){
+   const x=padL+k*cell+cell/2;
+   parts.push(symbolMarkup(row.tokens?row.tokens[k]:"X",x,y,size,0));
+  }
+  parts.push(`</g>`);
+ }
+ return `<svg viewBox="0 0 ${W.toFixed(1)} ${Ht.toFixed(1)}" role="img" aria-label="${escHtml((opts&&opts.label)||"도안 차트")}">${parts.join("")}</svg>`;
+}
+// 타원형 차트: 경기장(직선 두 변 + 양 끝 반원) 모양 둘레에 단마다 기호를 배치합니다.
+function ovalChartSVG(gen){
+ const {rounds:R,side:s}=gen.meta;
+ const geom=sp=>{
+  const rows=gen.rows.map((row,i)=>{const r=i+1;const e=i===0?3:3*(r-1);const rho=Math.max(7,e*sp/Math.PI);return {r,e,rho,row}});
+  const a=s*sp/2;const maxRho=Math.max(...rows.map(x=>x.rho));
+  return {rows,a,maxRho,W:2*a+2*maxRho+2*sp,H:2*maxRho+2*sp};
+ };
+ let sp=12;let g=geom(sp);
+ const k=Math.min(1,320/g.W,215/g.H);
+ sp*=k;g=geom(sp);
+ const {rows,a,W,H}=g;
+ const size=Math.max(4.5,Math.min(11,sp*0.78));
+ const parts=[];
+ rows.forEach((it,idx)=>{
+  const r=it.r,rho=it.rho,row=it.row,toks=row.tokens||[];
+  const eLen=idx===0?3:3*(r-1);
+  const leftEnd=toks.slice(0,eLen);
+  const topSide=toks.slice(eLen,eLen+s);
+  const rightEnd=toks.slice(eLen+s,eLen+s+eLen);
+  const bottomSide=toks.slice(eLen+s+eLen);
+  parts.push(`<path d="M${(-a).toFixed(1)},${(-rho).toFixed(1)} L${a.toFixed(1)},${(-rho).toFixed(1)} A${rho.toFixed(1)},${rho.toFixed(1)} 0 0 1 ${a.toFixed(1)},${rho.toFixed(1)} L${(-a).toFixed(1)},${rho.toFixed(1)} A${rho.toFixed(1)},${rho.toFixed(1)} 0 0 1 ${(-a).toFixed(1)},${(-rho).toFixed(1)} Z" fill="none" stroke="#eadfce" stroke-width="1.1"/>`);
+  parts.push(`<g class="chart-ring" data-round="${r}" data-total="${row.total}">`);
+  // 왼쪽 끝 반원 (아래 → 위)
+  for(let j=0;j<leftEnd.length;j++){
+   const phi=Math.PI/2+(j+0.5)*Math.PI/leftEnd.length;
+   parts.push(symbolMarkup(leftEnd[j],-a+rho*Math.cos(phi),rho*Math.sin(phi),size,phi*180/Math.PI+90));
+  }
+  // 위 직선 (왼 → 오)
+  for(let j=0;j<topSide.length;j++){
+   const x=topSide.length===1?0:-a+(j+0.5)*(2*a/topSide.length);
+   parts.push(symbolMarkup(topSide[j],x,-rho,size,0));
+  }
+  // 오른쪽 끝 반원 (위 → 아래)
+  for(let j=0;j<rightEnd.length;j++){
+   const phi=-Math.PI/2+(j+0.5)*Math.PI/rightEnd.length;
+   parts.push(symbolMarkup(rightEnd[j],a+rho*Math.cos(phi),rho*Math.sin(phi),size,phi*180/Math.PI+90));
+  }
+  // 아래 직선 (오 → 왼)
+  for(let j=0;j<bottomSide.length;j++){
+   const x=bottomSide.length===1?0:a-(j+0.5)*(2*a/bottomSide.length);
+   parts.push(symbolMarkup(bottomSide[j],x,rho,size,180));
+  }
+  parts.push(`</g>`);
+  parts.push(`<text x="${(-a-rho*0.72).toFixed(1)}" y="${(-rho-9).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="800" fill="#805018" stroke="#fffefa" stroke-width="2.6" paint-order="stroke">${r}</text>`);
+ });
+ const pad=14;
+ return `<svg viewBox="${(-W/2-pad).toFixed(1)} ${(-H/2-pad).toFixed(1)} ${(W+2*pad).toFixed(1)} ${(H+2*pad+8).toFixed(1)}" role="img" aria-label="${escHtml(gen.name)}"><g transform="translate(0 4)">${parts.join("")}</g></svg>`;
+}
+// 그래니 스퀘어 차트: 둥근 사각 테두리를 단마다 키우며 모서리·변에 한길긴뜨기 3코 묶음을 그립니다.
+function grannyChartSVG(gen){
+ const R=gen.meta.rounds;
+ const W=340,H=340,cx=170,cy=169;
+ const h0=32,maxH=134;
+ const step=R>1?Math.min(36,(maxH-h0)/(R-1)):0;
+ const parts=[];
+ const tickBase=Math.max(4.2,Math.min(8.5,step*0.30));
+ const cluster=(px,py,deg)=>{ // 한길긴뜨기 3코 묶음: 바깥 방향으로 나란한 기둥 3개
+  const rad=deg*Math.PI/180,dx=Math.cos(rad),dy=Math.sin(rad),tx=-dy,ty=dx;
+  let g2=`<g class="cluster">`;
+  for(let kk=-1;kk<=1;kk++){
+   const ox=tx*kk*tickBase*0.58,oy=ty*kk*tickBase*0.58;
+   g2+=`<line x1="${(px+ox-dx*tickBase*0.6).toFixed(1)}" y1="${(py+oy-dy*tickBase*0.6).toFixed(1)}" x2="${(px+ox+dx*tickBase*0.6).toFixed(1)}" y2="${(py+oy+dy*tickBase*0.6).toFixed(1)}" stroke="#3c5a99" stroke-width="${Math.max(1.1,tickBase*0.24).toFixed(1)}" stroke-linecap="round"/>`;
+  }
+  return g2+`</g>`;
+ };
+ const chainOval=(px,py,deg)=>`<g class="chain"><ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${(tickBase*0.52).toFixed(1)}" ry="${(tickBase*0.30).toFixed(1)}" transform="rotate(${(deg+90).toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)})" fill="none" stroke="#bd741c" stroke-width="${Math.max(1,tickBase*0.2).toFixed(1)}"/></g>`;
+ for(let r=1;r<=R;r++){
+  parts.push(`<g class="chart-round" data-round="${r}">`);
+  if(r===1){
+   const rr=24;
+   parts.push(`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="#eadfce" stroke-width="1.2"/>`);
+   for(let q=0;q<4;q++){
+    const a=(-135+q*90)*Math.PI/180;
+    parts.push(cluster(cx+rr*Math.cos(a),cy+rr*Math.sin(a),a*180/Math.PI+90));
+    const a2=(-90+q*90)*Math.PI/180;
+    parts.push(chainOval(cx+(rr-2)*Math.cos(a2),cy+(rr-2)*Math.sin(a2),a2*180/Math.PI));
+   }
+   parts.push(`<circle cx="${cx}" cy="${cy}" r="5" fill="#f8ead3" stroke="#bd741c" stroke-width="1.3"/>`);
+  }else{
+   const h=h0+(r-1)*step;
+   const inset=Math.min(h*0.3,step*0.9);
+   parts.push(`<rect x="${(cx-h).toFixed(1)}" y="${(cy-h).toFixed(1)}" width="${(h*2).toFixed(1)}" height="${(h*2).toFixed(1)}" fill="none" stroke="#eadfce" stroke-width="1.2" rx="3"/>`);
+   const sides=[
+    {x1:cx-h,y1:cy-h,x2:cx+h,y2:cy-h,deg:-90},
+    {x1:cx+h,y1:cy-h,x2:cx+h,y2:cy+h,deg:0},
+    {x1:cx+h,y1:cy+h,x2:cx-h,y2:cy+h,deg:90},
+    {x1:cx-h,y1:cy+h,x2:cx-h,y2:cy-h,deg:180}
+   ];
+   sides.forEach(sd=>{
+    const dx=sd.x2-sd.x1,dy=sd.y2-sd.y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    const cnt=r-2;
+    const posList=[inset];
+    for(let j=1;j<=cnt;j++)posList.push(inset+(L-2*inset)*j/(cnt+1));
+    posList.push(L-inset);
+    posList.forEach(t=>parts.push(cluster(sd.x1+ux*t,sd.y1+uy*t,sd.deg)));
+    for(let k2=0;k2<posList.length-1;k2++){
+     const tm=(posList[k2]+posList[k2+1])/2;
+     parts.push(chainOval(sd.x1+ux*tm,sd.y1+uy*tm,sd.deg));
+    }
+   });
+   [[cx+h,cy-h,-45],[cx+h,cy+h,45],[cx-h,cy+h,135],[cx-h,cy-h,225]].forEach(([px,py,dg])=>parts.push(chainOval(px,py,dg)));
+  }
+  parts.push(`</g>`);
+  const hh=r===1?24:h0+(r-1)*step;
+  parts.push(`<text x="${(cx-hh-10).toFixed(1)}" y="${(cy-hh-4).toFixed(1)}" text-anchor="end" font-size="9" font-weight="800" fill="#805018" stroke="#fffefa" stroke-width="2.6" paint-order="stroke">${r}</text>`);
+ }
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escHtml(gen.name)}">${parts.join("")}</svg>`;
+}
+// 기본 꽃 차트: 중심 고리 둘레에 꽃잎을 방사형으로 그립니다.
+function flowerChartSVG(gen){
+ const P=gen.meta.petals;
+ const W=320,H=320,cx=160,cy=160;
+ const parts=[];
+ for(let k=0;k<P;k++){
+  const deg=-90+360*k/P,rad=deg*Math.PI/180;
+  const px=cx+Math.cos(rad)*78,py=cy+Math.sin(rad)*78;
+  parts.push(`<g class="chart-petal" data-petal="${k+1}" transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${deg.toFixed(1)})">`);
+  parts.push(`<ellipse cx="0" cy="0" rx="42" ry="19" fill="#fdf3df" stroke="#bd741c" stroke-width="1.8"/>`);
+  parts.push(`<line x1="-18" y1="-5" x2="18" y2="-5" stroke="#3c5a99" stroke-width="2.2" stroke-linecap="round"/>`);
+  parts.push(`<line x1="-18" y1="6" x2="18" y2="6" stroke="#3c5a99" stroke-width="2.2" stroke-linecap="round"/>`);
+  parts.push(`</g>`);
+ }
+ parts.push(`<circle cx="${cx}" cy="${cy}" r="30" fill="#fffaf0" stroke="#bd741c" stroke-width="1.8"/>`);
+ parts.push(`<circle cx="${cx}" cy="${cy}" r="20" fill="#f8ead3" stroke="#eadfce" stroke-width="1"/>`);
+ for(let k=0;k<P;k++){
+  const a=-Math.PI/2+2*Math.PI*k/P;
+  parts.push(symbolMarkup("X",cx+Math.cos(a)*26,cy+Math.sin(a)*26,9,a*180/Math.PI+90));
+ }
+ return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escHtml(gen.name)}">${parts.join("")}</svg>`;
+}
+// 생성기 결과(gen)에 맞는 차트를 골라 SVG 문자열로 돌려줍니다.
+function buildShapeChart(gen){
+ if(!gen||!gen.rows||!gen.rows.length)return `<div class="chart-msg">만들 수 있는 단이 없습니다.</div>`;
+ if(gen.shape==="oval")return ovalChartSVG(gen);
+ if(gen.shape==="granny")return grannyChartSVG(gen);
+ if(gen.shape==="flower")return flowerChartSVG(gen);
+ if(gen.shape==="rect")return gridChartSVG(gen.rows,{label:gen.name});
+ const rounds=gen.rows.filter(r=>r.tokens).map(r=>({tokens:r.tokens,total:r.total}));
+ return ringChartSVG(rounds,{label:gen.name});
+}
+// 현재 도안 탭의 단별 글을 차트로 미리 그려 봅니다(호환되는 원형/평면 도안).
+function patternToChart(patterns){
+ const arr=(patterns||[]).filter(p=>p&&String(p.text||"").trim());
+ if(!arr.length)return {svg:"",message:"도안 탭에 글이 없어요. 먼저 도안을 만들어 주세요."};
+ if(arr.every(p=>/^\s*([A-L]\d+\s*)+$/.test(p.text)))return {svg:"",message:"도트 도안(A3 B5 …)은 기호 차트 대신 도트 탭에서 볼 수 있어요."};
+ const rows=[];let stoppedAt=null;
+ for(let i=0;i<arr.length;i++){
+  const text=arr[i].text;
+  const total=patternStitches(text);
+  if(total==null){stoppedAt=i+1;break}
+  const pr=parseStitchRow(text);
+  // 글에서 뽑은 기호 수와 총 코수가 맞으면 실제 기호를, 아니면 전체 코수만큼 X를 그립니다
+  const tokens=(pr&&pr.count===total&&pr.tokens&&pr.tokens.length)?pr.tokens:null;
+  rows.push({total,tokens,num:i+1});
+ }
+ if(!rows.length)return {svg:"",message:"이 도안 글에서는 코수를 읽을 수 없어 차트로 그리지 못했어요."};
+ const message=stoppedAt?`${stoppedAt}단부터는 코수를 읽을 수 없어 ${rows.length}단까지만 그렸어요.`:"";
+ if(rows.length>60)return {svg:"",message:"단수가 너무 많아 차트로 그리기 어려워요.",count:rows.length};
+ const hasIncDec=rows.some(r=>r.tokens&&r.tokens.some(t=>t==="V"||t==="A"||t==="W"||t==="M"));
+ const allSame=rows.length>1&&rows.every(r=>r.total===rows[0].total);
+ // 코수가 매 단 같고 늘림·줄임이 없으면 평면(행) 차트, 아니면 원형 차트
+ if(allSame&&!hasIncDec)return {svg:gridChartSVG(rows,{label:"현재 도안"}),message,mode:"grid",count:rows.length};
+ return {svg:ringChartSVG(rows,{label:"현재 도안"}),message,mode:"ring",count:rows.length};
+}
+
+// ---------- 📖 기호 사전 (기호 SVG + 3단계 기법 그림) ----------
+// 사전 그림에 쓰는 작은 코바늘/코 모양 도우미들 (panel 안 논리 좌표)입니다.
+function dictHook(tx,ty,deg,len,loops){
+ let g=`<g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${deg})">`;
+ g+=`<line x1="0" y1="0" x2="0" y2="${len}" stroke="#4f5b66" stroke-width="3.8" stroke-linecap="round"/>`;
+ g+=`<line x1="0" y1="${len-15}" x2="0" y2="${len}" stroke="#c9852d" stroke-width="6" stroke-linecap="round"/>`;
+ g+=`<path d="M0,0 C-7,0 -8.5,7 -1.5,8" fill="none" stroke="#4f5b66" stroke-width="3.4" stroke-linecap="round"/>`;
+ for(let k=0;k<(loops||0);k++){
+  const cy=12+k*9;
+  g+=`<ellipse cx="0" cy="${cy}" rx="8.6" ry="4.3" fill="rgba(255,254,250,.82)" stroke="#27836c" stroke-width="2.3"/>`;
+ }
+ return g+`</g>`;
+}
+function dictV(cx,cy,scale,color,dash){
+ const w=13*scale,h=15*scale;
+ return `<path d="M${(cx-w).toFixed(1)},${(cy-h).toFixed(1)} L${cx},${(cy+h).toFixed(1)} L${(cx+w).toFixed(1)},${(cy-h).toFixed(1)}" fill="none" stroke="${color||"#9b7a52"}" stroke-width="${(3.6*scale).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"${dash?' stroke-dasharray="4 3"':''}/>`;
+}
+// 초보용 9가지 기호·기법 데이터
+const STITCH_DICT=[
+ {id:"ch",name:"사슬뜨기",aliases:"ch · chain · 〇",tip:"실을 감아 고리에서 빼내는 사슬 모양 한 코. 시작 사슬과 기둥코로 씁니다."},
+ {id:"sc",name:"짧은뜨기",aliases:"sc · X · +",tip:"가장 촘촘한 기본 코. 바늘을 넣고 실을 걸어 뽑은 뒤, 다시 감아 두 고리를 한 번에 빼요."},
+ {id:"hdc",name:"긴뜨기",aliases:"hdc · T",tip:"실을 한 번 감고 들어가서, 바늘에 걸린 세 고리를 한 번에 빼요. 짧은뜨기보다 살짝 길어요."},
+ {id:"dc",name:"한길긴뜨기",aliases:"dc · F",tip:"실을 한 번 감고 들어가서, 두 고리씩 두 번 나눠 빼요. 키가 커서 꽃잎·그래니 스퀘어에 자주 써요."},
+ {id:"inc",name:"코늘림",aliases:"inc · V",tip:"한 코에 짧은뜨기를 두 번 넣어 코를 하나 늘리는 기법(V). 원형 도안에서 매 단 6번씩 늘려요."},
+ {id:"dec",name:"코줄임",aliases:"dec · A",tip:"이웃한 두 코를 하나로 합치는 기법(A). 남은 코가 적을 때 모양을 오므릴 때 써요."},
+ {id:"slst",name:"빼뜨기",aliases:"sl st · ●",tip:"바늘에 걸린 고리까지 한 번에 빠져나오는 아주 낮은 코. 단을 이어 연결하거나 옮길 때 씁니다."},
+ {id:"mr",name:"매직링",aliases:"MR · magic ring",tip:"실을 둘러 고리를 만들어 고리 안에 첫 단을 뜨는 시작법. 꼬리를 당기면 구멍이 꽉 조여져요."},
+ {id:"blo",name:"이랑뜨기",aliases:"BLO · back loop only",tip:"코 윗면 V의 뒷고리(먼 가닥)에만 바늘을 넣는 기법. 바닥에서 벽으로 꺾을 때 쓰면 각이 살아나요."}
+];
+// 사전 카드 위 작은 기호 SVG (48x48)
+function dictSymbolSVG(id){
+ const m={
+  ch:`<ellipse cx="24" cy="25" rx="14" ry="8" transform="rotate(-18 24 25)" fill="none" stroke="#bd741c" stroke-width="3"/>`,
+  sc:`<path d="M12,12 L36,36 M36,12 L12,36" stroke="#7a5a35" stroke-width="4" stroke-linecap="round" fill="none"/>`,
+  hdc:`<path d="M10,17 L38,17 M24,17 L24,40" stroke="#8a5a9c" stroke-width="4" stroke-linecap="round" fill="none"/>`,
+  dc:`<path d="M10,15 L38,15 M24,15 L24,41 M15,30 L33,24" stroke="#3c5a99" stroke-width="3.6" stroke-linecap="round" fill="none"/>`,
+  inc:`<path d="M24,40 L11,13 M24,40 L37,13" stroke="#27836c" stroke-width="4" stroke-linecap="round" fill="none"/>`,
+  dec:`<path d="M11,13 L24,40 L37,13" stroke="#b94c4c" stroke-width="4" stroke-linecap="round" fill="none"/>`,
+  slst:`<circle cx="24" cy="24" r="7.5" fill="#3a3631"/>`,
+  mr:`<circle cx="22" cy="23" r="13" fill="none" stroke="#bd741c" stroke-width="3.4"/><path d="M35,28 q8,5 2,13" fill="none" stroke="#bd741c" stroke-width="3" stroke-linecap="round"/>`,
+  blo:`<path d="M13,26 L24,37 L35,26" fill="none" stroke="#27836c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13,16 L24,7 M35,16 L24,7" fill="none" stroke="#7a5a35" stroke-width="3" stroke-linecap="round"/>`
+ };
+ return `<svg viewBox="0 0 48 48" role="img">${m[id]||m.sc}</svg>`;
+}
+// 기법별 3단계 그림 데이터. panel 좌표는 114x148 영역이고 그림은 위쪽, 설명 글은 아래쪽에 놉니다.
+function dictSteps(id){
+ const A=`arr-${id}`;
+ const arrow=d=>`<path d="${d}" fill="none" stroke="#a96313" stroke-width="2.2" stroke-linecap="round" marker-end="url(#${A})"/>`;
+ switch(id){
+  case "ch":return [
+   {lines:["실을 바늘에 한 번","감아요 (실 감기)"],inner:dictHook(56,36,0,48,1)+`<path d="M100,68 Q82,50 68,49" fill="none" stroke="#27836c" stroke-width="2.8" stroke-linecap="round"/>`+arrow("M96,72 Q80,76 69,63")+`<text x="85" y="42" font-size="8" fill="#27836c" font-weight="700">실</text>`},
+   {lines:["고리 안으로 실을","당겨 새 고리를 뽑아요"],inner:dictHook(52,34,0,46,1)+`<ellipse cx="52" cy="60" rx="9" ry="5" fill="none" stroke="#27836c" stroke-width="2.6"/>`+arrow("M94,52 Q78,58 66,62")},
+   {lines:["동그란 사슬 고리가","하나 완성! (ch 〇)"],inner:dictHook(86,30,0,44,1)+`<ellipse cx="68" cy="58" rx="10" ry="5.5" transform="rotate(-25 68 58)" fill="none" stroke="#bd741c" stroke-width="3"/>`+`<ellipse cx="50" cy="70" rx="10" ry="5.5" transform="rotate(-25 50 70)" fill="none" stroke="#bd741c" stroke-width="3"/>`+`<ellipse cx="32" cy="82" rx="10" ry="5.5" transform="rotate(-25 32 82)" fill="none" stroke="#bd741c" stroke-width="3"/>`}
+  ];
+  case "sc":return [
+   {lines:["코 윗면 V 속으로","바늘을 넣어요"],inner:dictV(42,62,1.15,"#9b7a52")+dictHook(40,58,-90,40,0)+arrow("M94,34 Q76,40 62,48")},
+   {lines:["실을 걸어 고리 하나를","뽑아요 (고리 2개)"],inner:dictV(38,64,1.15,"#9b7a52")+dictHook(36,58,-90,42,2)+arrow("M96,30 Q74,36 60,46")+`<text x="80" y="82" text-anchor="middle" font-size="8" font-weight="700" fill="#27836c">고리 2개</text>`},
+   {lines:["다시 감아 두 고리를","한 번에 빼면 완성!"],inner:dictV(70,78,1.0,"#9b7a52")+`<path d="M64,38 L76,50 M76,38 L64,50" stroke="#7a5a35" stroke-width="3.4" stroke-linecap="round" fill="none"/>`+dictHook(28,58,-90,38,1)+arrow("M48,30 Q58,42 60,50")}
+  ];
+  case "hdc":return [
+   {lines:["실을 한 번 감고","코에 바늘을 넣어요"],inner:dictV(50,64,1.1,"#9b7a52")+dictHook(48,58,-90,42,1)+arrow("M94,32 Q72,38 58,46")},
+   {lines:["실을 걸어 뽑으면","바늘에 고리가 3개"],inner:dictV(34,64,1.0,"#9b7a52")+dictHook(32,58,-90,44,3)+arrow("M96,28 Q74,32 60,42")+`<text x="76" y="84" text-anchor="middle" font-size="8" font-weight="700" fill="#8a5a9c">고리 3개</text>`},
+   {lines:["다시 감아 세 고리를","한 번에 빼요 (T)"],inner:dictHook(28,66,-90,38,1)+arrow("M52,30 Q64,44 64,54")+`<path d="M70,34 L96,34 M83,34 L83,58" stroke="#8a5a9c" stroke-width="3.4" stroke-linecap="round" fill="none"/>`+`<text x="82" y="78" text-anchor="middle" font-size="8" font-weight="700" fill="#8a5a9c">긴뜨기 T</text>`}
+  ];
+  case "dc":return [
+   {lines:["실을 한 번 감고","코에 바늘을 넣어요"],inner:dictV(50,64,1.1,"#9b7a52")+dictHook(48,58,-90,42,1)+arrow("M94,32 Q72,38 58,46")},
+   {lines:["뽑고 실 걸어 두 고리를","빼면 고리가 2개 남아요"],inner:dictV(32,64,1.0,"#9b7a52")+dictHook(30,58,-90,44,2)+arrow("M96,28 Q74,32 60,42")+`<text x="76" y="84" text-anchor="middle" font-size="8" font-weight="700" fill="#3c5a99">고리 2개</text>`},
+   {lines:["다시 감아 남은 두 고리","마무리! (F)"],inner:dictHook(26,66,-90,36,1)+arrow("M50,30 Q62,44 62,54")+`<path d="M66,32 L96,32 M81,32 L81,58 M73,49 L89,43" stroke="#3c5a99" stroke-width="3.1" stroke-linecap="round" fill="none"/>`+`<text x="81" y="78" text-anchor="middle" font-size="8" font-weight="700" fill="#3c5a99">한길긴뜨기 F</text>`}
+  ];
+  case "inc":return [
+   {lines:["한 코에 짧은뜨기를","하나 떠요"],inner:dictV(46,66,1.25,"#9b7a52")+`<path d="M40,38 L52,50 M52,38 L40,50" stroke="#7a5a35" stroke-width="3.4" stroke-linecap="round" fill="none"/>`+dictHook(44,62,-90,38,1)},
+   {lines:["같은 코 V에","바늘을 한 번 더 넣어요"],inner:dictV(46,68,1.2,"#9b7a52")+`<path d="M40,32 L52,44 M52,32 L40,44" stroke="#7a5a35" stroke-width="3.4" stroke-linecap="round" fill="none"/>`+dictHook(44,64,-90,38,1)+arrow("M94,28 Q72,34 58,48")},
+   {lines:["같은 코에 두 개가 되면","V 모양 (코늘림)"],inner:`<path d="M48,98 L26,36 M48,98 L70,36" fill="none" stroke="#27836c" stroke-width="5.2" stroke-linecap="round"/>`+`<text x="48" y="58" text-anchor="middle" font-size="9" font-weight="800" fill="#27836c">V</text>`}
+  ];
+  case "dec":return [
+   {lines:["이웃한 두 코 앞고리에","차례로 걸어요"],inner:dictV(32,58,0.95,"#9b7a52")+dictV(74,58,0.95,"#9b7a52")+`<path d="M24,64 Q53,86 82,64" fill="none" stroke="#27836c" stroke-width="2.6" stroke-linecap="round"/>`+dictHook(52,72,-90,32,1)},
+   {lines:["실을 걸어 두 고리를","한 번에 빼요"],inner:dictV(32,60,0.95,"#9b7a52")+dictV(74,60,0.95,"#9b7a52")+dictHook(44,62,-90,40,2)+arrow("M96,28 Q74,34 60,46")},
+   {lines:["다시 감아 빼면 두 코가","하나로! (코줄임 A)"],inner:`<path d="M26,36 L48,98 L70,36" fill="none" stroke="#b94c4c" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>`+`<text x="48" y="60" text-anchor="middle" font-size="9" font-weight="800" fill="#b94c4c">A</text>`}
+  ];
+  case "slst":return [
+   {lines:["코에 바늘을 넣어요"],inner:dictV(42,64,1.15,"#9b7a52")+dictHook(40,58,-90,42,1)+arrow("M94,34 Q76,40 62,48")},
+   {lines:["실을 한 번 감아요"],inner:dictV(40,64,1.15,"#9b7a52")+dictHook(38,58,-90,42,2)+arrow("M96,30 Q74,36 60,46")},
+   {lines:["고리와 코를 한 번에 쏙!","납작한 점 모양 (●)"],inner:dictHook(28,58,-90,38,1)+arrow("M50,32 Q60,42 60,52")+`<circle cx="82" cy="50" r="8" fill="#3a3631"/>`+`<text x="82" y="76" text-anchor="middle" font-size="8" font-weight="700" fill="#3a3631">빼뜨기</text>`}
+  ];
+  case "mr":return [
+   {lines:["손가락에 실을 두 번","감아 고리를 만들어요"],inner:`<circle cx="54" cy="66" r="24" fill="none" stroke="#bd741c" stroke-width="3.2"/><circle cx="54" cy="66" r="17" fill="none" stroke="#d99a55" stroke-width="2.6"/><path d="M30,78 Q20,94 34,104" fill="none" stroke="#bd741c" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="66" r="2.5" fill="#bd741c"/>`},
+   {lines:["고리 안으로 실을 뽑아","기둥코 1코를 세워요"],inner:`<circle cx="42" cy="70" r="22" fill="none" stroke="#bd741c" stroke-width="3.2"/>`+dictHook(56,62,-35,36,1)+`<ellipse cx="80" cy="42" rx="8" ry="4.5" transform="rotate(-20 80 42)" fill="none" stroke="#27836c" stroke-width="2.6"/>`},
+   {lines:["고리에 X 6코 뜬 뒤","꼬리를 당겨 조여요"],inner:`<circle cx="57" cy="66" r="17" fill="none" stroke="#bd741c" stroke-width="3.2"/>`+[0,1,2,3,4,5].map(k=>{const a=-Math.PI/2+2*Math.PI*k/6,x=57+Math.cos(a)*25,y=66+Math.sin(a)*25;return `<path d="M${(x-4).toFixed(1)},${(y-4).toFixed(1)} L${(x+4).toFixed(1)},${(y+4).toFixed(1)} M${(x+4).toFixed(1)},${(y-4).toFixed(1)} L${(x-4).toFixed(1)},${(y+4).toFixed(1)}" stroke="#7a5a35" stroke-width="2.4" stroke-linecap="round" fill="none"/>`}).join("")+arrow("M29,106 Q19,96 27,88")}
+  ];
+  case "blo":return [
+   {lines:["코 윗면 V엔 앞고리와","뒷고리 두 가닥!"],inner:`<path d="M24,46 L52,62 L80,46" fill="none" stroke="#27836c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`+`<path d="M24,64 L52,80 L80,64" fill="none" stroke="#bd741c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`+`<text x="80" y="40" font-size="7.2" font-weight="700" fill="#27836c">뒷고리</text>`+`<text x="80" y="88" font-size="7.2" font-weight="700" fill="#bd741c">앞고리</text>`},
+   {lines:["앞고리는 건너뛰고","뒷고리에만 넣어요"],inner:`<path d="M24,46 L52,62 L80,46" fill="none" stroke="#27836c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>`+`<path d="M24,64 L52,80 L80,64" fill="none" stroke="#d8c7ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>`+dictHook(52,62,-90,38,1)+arrow("M92,26 Q70,32 58,44")},
+   {lines:["뒷고리만 떠서 완성!","밑동에 이랑이 생겨요"],inner:`<path d="M18,72 Q52,98 86,72" fill="none" stroke="#d8c7ae" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 3"/>`+`<path d="M22,60 Q52,84 82,60" fill="none" stroke="#27836c" stroke-width="4" stroke-linecap="round"/>`+`<path d="M45,26 L63,44 M63,26 L45,44" stroke="#7a5a35" stroke-width="3.6" stroke-linecap="round" fill="none"/>`}
+  ];
+ }
+ return [];
+}
+// 3단계 그림을 한 장의 SVG로 묶습니다 (356x150, 패널 3개).
+function stepSVG(id,label,panels){
+ const defs=`<defs><marker id="arr-${id}" viewBox="0 0 8 8" refX="6.4" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a96313"/></marker></defs>`;
+ const body=panels.map((p,idx)=>{
+  const x0=1+idx*118;
+  return `<g transform="translate(${x0} 0)">`+
+   `<rect x="0" y="0" width="114" height="148" rx="14" fill="#fbf7ee" stroke="#eadfce" stroke-width="1.2"/>`+
+   `<circle cx="17" cy="17" r="10" fill="#bd741c"/><text x="17" y="20.8" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${idx+1}</text>`+
+   p.inner+
+   `<text x="57" y="128" text-anchor="middle" font-size="8.2" font-weight="700" fill="#5f554a">${escHtml(p.lines[0]||"")}</text>`+
+   `<text x="57" y="140" text-anchor="middle" font-size="8.2" font-weight="700" fill="#5f554a">${escHtml(p.lines[1]||"")}</text>`+
+   `</g>`;
+ }).join("");
+ return `<svg viewBox="0 0 356 150" role="img" aria-label="${escHtml(label)} 기법 3단계 그림">${defs}${body}</svg>`;
+}
+function buildDictGrid(){
+ const grid=$("dictGrid");if(!grid||grid.dataset.built==="1")return;
+ grid.innerHTML=STITCH_DICT.map(e=>`<article class="dict-card" data-dict="${e.id}">
+  <div class="dict-head"><div class="dict-symbol">${dictSymbolSVG(e.id)}</div>
+   <div><div class="dict-name">${escHtml(e.name)}<span class="dict-alias">${escHtml(e.aliases)}</span></div><p class="dict-tip">${escHtml(e.tip)}</p></div></div>
+  <div class="dict-steps">${stepSVG(e.id,e.name,dictSteps(e.id))}</div>
+ </article>`).join("");
+ grid.dataset.built="1";
+}
+function openDictModal(){buildDictGrid();$("dictModal").classList.remove("hidden");document.body.style.overflow="hidden"}
+function closeDictModal(){$("dictModal").classList.add("hidden");document.body.style.overflow=""}
+
+// ---------- 📐 도형 도안 생성기 UI ----------
+const shapeUI={
+ shape:"circle",
+ circle:{start:6,rounds:6,stagger:true,cyl:"flat",height:5,sphere:false},
+ oval:{chain:13,rounds:4},
+ granny:{rounds:4},
+ rect:{w:20,h:15},
+ flower:{petals:6,center:"magic"},
+ preview:"gen"
+};
+let lastGen=null;
+function openShapeModal(){
+ shapeUI.preview="gen";
+ $("shapeModal").classList.remove("hidden");document.body.style.overflow="hidden";
+ syncShapeTabs();syncPreviewBtns();renderShapeParams();updateShapePreview();
+}
+function closeShapeModal(){$("shapeModal").classList.add("hidden");document.body.style.overflow=""}
+function syncShapeTabs(){document.querySelectorAll("#shapeTabs .shape-tab").forEach(b=>b.classList.toggle("active",b.dataset.shape===shapeUI.shape))}
+function syncPreviewBtns(){
+ $("previewGenBtn").classList.toggle("active",shapeUI.preview==="gen");
+ $("previewCurBtn").classList.toggle("active",shapeUI.preview==="cur");
+}
+// 조건이 바뀔 때마다 "생성 도안 차트"로 돌아오면서 미리보기를 새로 그립니다.
+function onShapeParamChange(){shapeUI.preview="gen";syncPreviewBtns();updateShapePreview()}
+function renderShapeParams(){
+ const p=$("shapeParams"),s=shapeUI.shape;
+ if(s==="circle"){
+  const o=shapeUI.circle;
+  p.innerHTML=`
+   <div class="setting"><label>시작 코수</label><div class="seg-btns" id="spCircleStart">
+    <button type="button" class="seg-btn ${o.start===6?"active":""}" data-val="6">6코 (매직링)</button>
+    <button type="button" class="seg-btn ${o.start===8?"active":""}" data-val="8">8코</button></div></div>
+   <div class="setting"><label for="spCircleRounds">늘림 단수: <b id="spCircleRoundsV">${o.rounds}</b>단 · 최대 <b id="spCircleMaxV">${o.start*o.rounds}</b>코</label><input id="spCircleRounds" type="range" min="2" max="15" value="${o.rounds}"></div>
+   <label class="toggle-line"><div><strong style="font-size:13px">짝수 단 각짐 방지 분산</strong><div class="hint">짝수 단의 늘림 위치를 반으로 나눠 모서리가 생기지 않게 해요. (예: X, V, (2X, V)×5, X)</div></div><input class="switch" type="checkbox" id="spStagger" ${o.stagger?"checked":""}></label>
+   <div class="setting"><label for="spCyl">원통 기둥 전환</label><select id="spCyl" class="field">
+     <option value="flat" ${o.cyl==="flat"?"selected":""}>평면 원형만</option>
+     <option value="spiral" ${o.cyl==="spiral"?"selected":""}>나선형 (빼뜨기 없이 단수 마커)</option>
+     <option value="blo" ${o.cyl==="blo"?"selected":""}>빼뜨기+기둥코 (이랑뜨기 BLO 전환 1단 자동)</option>
+   </select></div>
+   <div class="setting ${o.cyl==="flat"?"hidden":""}" id="spHeightWrap"><label for="spHeight">원통 벽 높이: <b id="spHeightV">${o.height}</b>단 (첫 단이 전환 단)</label><input id="spHeight" type="range" min="1" max="30" value="${o.height}"></div>
+   <label class="toggle-line ${o.cyl==="flat"?"":"hidden"}" id="spSphereWrap"><div><strong style="font-size:13px">구 모양 마무리 (줄임 단 추가)</strong><div class="hint">늘림이 끝난 뒤 줄임 단을 거꾸로 붙여 둥근 구로 마무리해요.</div></div><input class="switch" type="checkbox" id="spSphere" ${o.sphere?"checked":""}></label>`;
+  p.querySelector("#spCircleStart").addEventListener("click",e=>{const b=e.target.closest("[data-val]");if(!b)return;o.start=+b.dataset.val;p.querySelectorAll("#spCircleStart .seg-btn").forEach(x=>x.classList.toggle("active",x===b));p.querySelector("#spCircleMaxV").textContent=o.start*o.rounds;onShapeParamChange()});
+  const rr=p.querySelector("#spCircleRounds");rr.addEventListener("input",()=>{o.rounds=+rr.value;p.querySelector("#spCircleRoundsV").textContent=o.rounds;p.querySelector("#spCircleMaxV").textContent=o.start*o.rounds;onShapeParamChange()});
+  p.querySelector("#spStagger").addEventListener("change",e=>{o.stagger=e.target.checked;onShapeParamChange()});
+  p.querySelector("#spCyl").addEventListener("change",e=>{o.cyl=e.target.value;renderShapeParams();onShapeParamChange()});
+  const hh=p.querySelector("#spHeight");if(hh)hh.addEventListener("input",()=>{o.height=+hh.value;p.querySelector("#spHeightV").textContent=o.height;onShapeParamChange()});
+  const sp=p.querySelector("#spSphere");if(sp)sp.addEventListener("change",e=>{o.sphere=e.target.checked;onShapeParamChange()});
+ }else if(s==="oval"){
+  const o=shapeUI.oval;
+  p.innerHTML=`
+   <div class="param-grid">
+    <div class="setting"><label for="spOvalChain">시작 사슬 수: <b id="spOvalChainV">${o.chain}</b>코</label><input id="spOvalChain" type="range" min="4" max="30" value="${o.chain}"></div>
+    <div class="setting"><label for="spOvalRounds">늘림 단수: <b id="spOvalRoundsV">${o.rounds}</b>단</label><input id="spOvalRounds" type="range" min="1" max="12" value="${o.rounds}"></div>
+   </div>
+   <div class="hint">사슬 둘레를 따라 양쪽에서 뜨고, 양 끝에서 한 단에 3코씩(총 6코) 늘려요. 가방 바닥·러그에 좋아요.</div>`;
+  const c=p.querySelector("#spOvalChain");c.addEventListener("input",()=>{o.chain=+c.value;p.querySelector("#spOvalChainV").textContent=o.chain;onShapeParamChange()});
+  const r=p.querySelector("#spOvalRounds");r.addEventListener("input",()=>{o.rounds=+r.value;p.querySelector("#spOvalRoundsV").textContent=o.rounds;onShapeParamChange()});
+ }else if(s==="granny"){
+  const o=shapeUI.granny;
+  p.innerHTML=`
+   <div class="setting"><label for="spGrannyRounds">그래니 스퀘어 단수: <b id="spGrannyRoundsV">${o.rounds}</b>단</label><input id="spGrannyRounds" type="range" min="2" max="10" value="${o.rounds}"></div>
+   <div class="hint">모서리마다 한길긴뜨기 3코 묶음을 두 번씩 넣어 사각형을 키워요. 마지막 단은 ${12*o.rounds}코가 돼요.</div>`;
+  const r=p.querySelector("#spGrannyRounds");r.addEventListener("input",()=>{o.rounds=+r.value;p.querySelector("#spGrannyRoundsV").textContent=o.rounds;onShapeParamChange()});
+ }else if(s==="rect"){
+  const o=shapeUI.rect;
+  p.innerHTML=`
+   <div class="param-grid">
+    <div class="setting"><label for="spRectW">가로 코수: <b id="spRectWV">${o.w}</b>코</label><input id="spRectW" type="range" min="5" max="60" value="${o.w}"></div>
+    <div class="setting"><label for="spRectH">세로 단수: <b id="spRectHV">${o.h}</b>단</label><input id="spRectH" type="range" min="1" max="50" value="${o.h}"></div>
+   </div>
+   <div class="hint">한 단씩 뜨고 뒤집어서 되돌아오는 평면 편물이에요. 가로=세로면 정사각 수세미·매트가 돼요.</div>`;
+  const w=p.querySelector("#spRectW");w.addEventListener("input",()=>{o.w=+w.value;p.querySelector("#spRectWV").textContent=o.w;onShapeParamChange()});
+  const h=p.querySelector("#spRectH");h.addEventListener("input",()=>{o.h=+h.value;p.querySelector("#spRectHV").textContent=o.h;onShapeParamChange()});
+ }else if(s==="flower"){
+  const o=shapeUI.flower;
+  p.innerHTML=`
+   <div class="setting"><label>꽃잎 수</label><div class="seg-btns" id="spFlowerPetals">
+    ${[5,6,8].map(n=>`<button type="button" class="seg-btn ${o.petals===n?"active":""}" data-val="${n}">${n}장</button>`).join("")}</div></div>
+   <div class="setting"><label for="spFlowerCenter">중심 고리</label><select id="spFlowerCenter" class="field">
+    <option value="magic" ${o.center==="magic"?"selected":""}>매직링 (꼬리로 조임)</option>
+    <option value="chain" ${o.center==="chain"?"selected":""}>사슬 5코 고리</option></select></div>
+   <div class="hint">중심 고리에 꽃잎 수만큼 짧은뜨기를 뜨고, 코마다 꽃잎 하나를 한길긴뜨기로 만들어요.</div>`;
+  p.querySelector("#spFlowerPetals").addEventListener("click",e=>{const b=e.target.closest("[data-val]");if(!b)return;o.petals=+b.dataset.val;p.querySelectorAll("#spFlowerPetals .seg-btn").forEach(x=>x.classList.toggle("active",x===b));onShapeParamChange()});
+  p.querySelector("#spFlowerCenter").addEventListener("change",e=>{o.center=e.target.value;onShapeParamChange()});
+ }
+}
+function updateShapePreview(){
+ const box=$("shapeChart"),legend=$("shapeLegend"),list=$("shapeRows");
+ if(shapeUI.preview==="cur"){
+  const res=patternToChart(state.patterns);
+  if(res.svg){box.innerHTML=res.svg;legend.innerHTML=`<span class="gen-chip">📋 현재 도안 ${res.count}단 · ${res.mode==="grid"?"평면 단별 차트":"원형 기호 차트"}</span>`}
+  else{box.innerHTML=`<div class="chart-msg">${escHtml(res.message||"차트로 그릴 수 없어요.")}</div>`;legend.innerHTML=""}
+  list.innerHTML=`<div class="chart-msg" style="padding:8px">${escHtml(res.message||"도안 탭의 단별 글을 차트로 미리 그려 봤어요.")}</div>`;
+  return;
+ }
+ const gen=generateShape(shapeUI.shape,shapeUI[shapeUI.shape]);
+ lastGen=gen;
+ box.innerHTML=buildShapeChart(gen);
+ legend.innerHTML=gen.rows.map((r,i)=>`<span class="gen-chip">${i+1}단 ${r.total}코</span>`).join("");
+ list.innerHTML=gen.rows.map((r,i)=>`<div class="gen-row"><span class="gen-num">${i+1}단</span><span>${escHtml(r.text)}</span><span class="gen-total">${r.total}코</span></div>`).join("");
+}
+async function applyGenerated(append){
+ if(!lastGen||!lastGen.rows.length){toast("먼저 도형 도안을 만들어 주세요.");return}
+ const items=lastGen.rows.map(r=>({rowNum:0,text:r.text,checked:false,target:null,color:null}));
+ if(append){
+  state.patterns=state.patterns.concat(items);renumber();save();drawPatterns();curPattern();
+  toast(`${items.length}단을 도안 뒤에 추가했습니다.`);
+ }else{
+  if(state.patterns.length&&!await ask(`현재 도안 ${state.patterns.length}단을 지우고 ${items.length}단으로 교체할까요?`))return;
+  state.patterns=items;renumber();
+  state.patternName=lastGen.name.slice(0,40);
+  state.row=1;state.stitch=0;state.alertedMax=0;
+  save();refresh();drawPatterns();curPattern();
+  toast(`${items.length}단 도안을 넣었습니다. 이제 다듬어서 떠 보세요!`);
+ }
+ closeShapeModal();tab("pattern");
 }
 
 // ---------- 이벤트 ----------
 $("counterTabBtn").onclick=()=>tab("counter");$("patternTabBtn").onclick=()=>tab("pattern");$("dotTabBtn").onclick=()=>tab("dot");
 $("rowMinus").onclick=()=>rowChange(-1);$("rowPlus").onclick=()=>rowChange(1);$("quickRow").onclick=()=>rowChange(1);
 $("stitchMinus").onclick=()=>stitchChange(-1);$("stitchPlus").onclick=()=>stitchChange(1);
-$("projectTitle").oninput=e=>{state.title=e.target.value;save()};
+$("projectTitle").oninput=e=>{state.title=e.target.value;save();renderProjectBar()};
+// 여러 작업 보관함: 드롭다운으로 전환, 새 작업/복제/삭제
+$("projectSelect").onchange=e=>switchProject(e.target.value);
+$("newProjectBtn").onclick=async()=>{
+ const nm=await askText("새 작업 이름을 정해 주세요.","새 작업");
+ if(nm===null)return;
+ createProject((nm||"").trim()||"새 작업");
+ $("projectTitle").focus();$("projectTitle").select();
+ toast("새 작업을 만들었습니다. 이름을 바꿔 보세요.");
+};
+$("dupProjectBtn").onclick=duplicateProject;
+$("delProjectBtn").onclick=async()=>{
+ if(store.projects.length<=1){toast("작업이 하나뿐이면 삭제할 수 없어요. '＋ 새 작업'을 먼저 만들어 주세요.");return}
+ const cur=activeProject();const nm=(cur.title||"").trim()||"이 작업";
+ if(!await ask(`「${nm}」 작업을 삭제할까요?\n이 작업의 도안·메모·기록이 모두 사라집니다.`))return;
+ if(removeProject(cur.id))toast(`「${nm}」 작업을 삭제했습니다.`);
+};
+// 📐 도형 도안 만들기 모달
+$("openShapeBtn").onclick=openShapeModal;
+$("shapeClose").onclick=closeShapeModal;
+$("shapeModal").addEventListener("click",e=>{if(e.target===$("shapeModal"))closeShapeModal()});
+$("shapeTabs").addEventListener("click",e=>{const b=e.target.closest(".shape-tab");if(!b)return;shapeUI.shape=b.dataset.shape;shapeUI.preview="gen";syncShapeTabs();syncPreviewBtns();renderShapeParams();updateShapePreview()});
+$("previewGenBtn").onclick=()=>{shapeUI.preview="gen";syncPreviewBtns();updateShapePreview()};
+$("previewCurBtn").onclick=()=>{shapeUI.preview="cur";syncPreviewBtns();updateShapePreview()};
+$("shapeApplyReplace").onclick=()=>applyGenerated(false);
+$("shapeApplyAppend").onclick=()=>applyGenerated(true);
+// 📖 기호 사전 모달
+$("dictBtn").onclick=openDictModal;
+$("dictClose").onclick=closeDictModal;
+$("dictModal").addEventListener("click",e=>{if(e.target===$("dictModal"))closeDictModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeShapeModal();closeDictModal()}});
 $("workMemo").oninput=e=>{state.memo=e.target.value;save()};
 $("repeatInterval").onchange=e=>{state.repeatInterval=Math.min(999,num(e.target.value));e.target.value=state.repeatInterval;save()};
 $("autoAdvance").onchange=e=>{state.autoAdvance=e.target.checked;save()};
@@ -492,14 +1683,22 @@ $("resetBtn").onclick=async()=>{if(!await ask("단수와 콧수를 처음 값(1�
 $("addPattern").onclick=addPattern;$("loadTemplate").onclick=template;
 $("patternName").oninput=e=>{state.patternName=e.target.value;save();heading()};
 $("pasteReplace").onclick=()=>pasteApply(false);$("pasteAppend").onclick=()=>pasteApply(true);
+$("checkAll").onclick=()=>{if(!state.patterns.length)return;state.patterns.forEach(p=>p.checked=true);save();drawPatterns();toast("전체 단을 완료 체크했습니다.")};
+$("checkUpto").onclick=()=>{const n=Math.min(state.row-1,state.patterns.length);if(n<1){toast("현재 1단이라 체크할 지난 단이 없습니다.");return}state.patterns.forEach((p,i)=>p.checked=i<n);save();drawPatterns();toast(`1~${n}단을 완료 체크했습니다.`)};
 $("clearChecks").onclick=()=>{state.patterns.forEach(p=>p.checked=false);save();drawPatterns()};
 $("exportBtn").onclick=()=>download(state.patterns,"crochet-pattern.json");
 $("importBtn").onclick=()=>$("importFile").click();
 $("importFile").onchange=e=>{readFile(e.target.files[0],"pattern");e.target.value=""};
-$("backupBtn").onclick=()=>download(state,"crochet-mate-backup.json");
+$("backupBtn").onclick=()=>download(backupPayload(),"crochet-mate-backup.json");
 $("restoreBtn").onclick=()=>$("backupFile").click();
 $("backupFile").onchange=e=>{readFile(e.target.files[0],"backup");e.target.value=""};
-$("clearAllBtn").onclick=async()=>{if(!await ask("카운터, 도안, 메모, 타이머를 모두 초기화할까요? 먼저 백업하는 것을 권장합니다."))return;state=clone(DEF);save();refresh();drawPatterns();toast("전체 데이터를 초기화했습니다.")};
+$("clearAllBtn").onclick=async()=>{
+ if(!await ask("모든 작업의 카운터, 도안, 메모, 타이머를 모두 초기화할까요? 먼저 백업하는 것을 권장합니다."))return;
+ const p=blankProject("새 작업 🧶",state);
+ store={version:4,currentId:p.id,projects:[p]};state=p;
+ try{localStorage.removeItem(KEY)}catch(e){} // 옛 키까지 지워야 다시 이관되지 않습니다
+ save();refresh();drawPatterns();curPattern();toast("전체 데이터를 초기화했습니다.");
+};
 
 $("dotPick").onclick=()=>$("dotFile").click();
 $("dotFile").onchange=e=>{
@@ -557,5 +1756,22 @@ document.addEventListener("visibilitychange",async()=>{
 });
 
 setInterval(timerShow,500);refresh();
+
+// 테스트(jsdom)와 콘솔 디버깅용으로 내부 함수를 window.CrochetMate에겔신해 둡니다.
+// 실제 화면 동작에는 쓰이지 않습니다.
+window.CrochetMate={
+ patternStitches,parseStitchRow,generateShape,genCircle,genOval,genGranny,genRect,genFlower,
+ buildShapeChart,patternToChart,symbolMarkup,ringChartSVG,gridChartSVG,
+ STITCH_DICT,dictSteps,stepSVG,dictSymbolSVG,buildDictGrid,colorLabel,YARN_PALETTE,
+ getStore:()=>store,getState:()=>state,activeProject,loadStore,normalizeProject,normalizePattern,
+ createProject,switchProject,duplicateProject,removeProject,backupPayload,restoreBackupData,
+ save,refresh,drawPatterns,curPattern,applyRowColor,
+ applyGenerated,
+ hasStaggeredIncrease:(r,m)=>{const t=circleRoundTokens(r,m,true);return t.filter(x=>x==="V").length===m},
+ _loadStoreFrom:(raw4,raw3)=>{ // 저장소 이관 테스트용 순수 함수(실제 localStorage 대신 값으로 확인)
+  const old={4:localStorage.getItem(STORE_KEY),3:localStorage.getItem(KEY)};
+  try{localStorage.removeItem(STORE_KEY);localStorage.removeItem(KEY);if(raw4!=null)localStorage.setItem(STORE_KEY,raw4);if(raw3!=null)localStorage.setItem(KEY,raw3);return loadStore()}finally{localStorage.removeItem(STORE_KEY);localStorage.removeItem(KEY);if(old[4]!=null)localStorage.setItem(STORE_KEY,old[4]);if(old[3]!=null)localStorage.setItem(KEY,old[3])}
+ }
+};
 })();
 </script></body></html>
