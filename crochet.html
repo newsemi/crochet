@@ -156,6 +156,27 @@ header{flex-wrap:wrap}
 .dict-alias{font-size:11px;color:var(--amber-dark);font-weight:750;margin-left:5px}
 .dict-tip{font-size:12px;color:#5f564a;line-height:1.55;margin:3px 0 0}
 .dict-steps svg{width:100%;height:auto;display:block}
+/* --- 기호 사전 확장: 검색·분류 칩·난이도 배지 --- */
+.dict-tools{display:grid;gap:8px}
+.dict-search{min-height:42px;font-size:13px}
+.dict-cats{display:flex;gap:6px;flex-wrap:wrap}
+.cat-chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;color:#6f6253;min-height:36px;white-space:nowrap}
+.cat-chip.active{background:var(--green);border-color:var(--green);color:#fff}
+.cat-chip:active{transform:scale(.97)}
+.dict-badges{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.dict-level{font-size:10.5px;font-weight:850;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.dict-level.lv1{background:#e4f3ed;color:#1f6b58}
+.dict-level.lv2{background:#f8ead3;color:#805018}
+.dict-level.lv3{background:#efe7f7;color:#653b8c}
+.dict-cat-tag{font-size:10.5px;font-weight:750;color:#7a6d5d;background:#f8f5ef;border-radius:999px;padding:2px 7px;white-space:nowrap}
+.dict-count{font-size:11px;color:var(--muted);margin:0}
+/* --- 도형 생성기: 뜨기 기법 선택 --- */
+.seg-btns.tech-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px}
+.tech-btns .seg-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.25;padding:6px 6px}
+.tech-btns .seg-sub{font-size:10px;font-weight:700;opacity:.72}
+.tech-hint{margin-top:7px !important}
+.gen-chip svg{vertical-align:-2px;margin-right:2px}
+.legend-tech{background:#f1edfb;color:#4a3a78}
 .modal .box input{margin-bottom:14px}
 </style></head>
 <body><div class="app">
@@ -216,7 +237,7 @@ header{flex-wrap:wrap}
   <input id="patternName" class="field" placeholder="예: 태극기 룸슈즈, 액막이 명태" maxlength="40">
  </div>
  <div class="card">
-  <div class="row-between"><div><h2 class="section-title">📐 도형 도안 만들기</h2><div class="hint">원형·구, 타원, 그래니 스퀘어, 직사각·정사각, 기본 꽃을 크기만 정하면 단별 도안과 기호 차트를 만들어 드려요.</div></div></div>
+  <div class="row-between"><div><h2 class="section-title">📐 도형 도안 만들기</h2><div class="hint">원형·구, 타원, 그래니 스퀘어, 직사각·정사각, 기본 꽃을 크기만 정하면 단별 도안과 기호 차트를 만들어 드려요. 원형·타원·직사각은 뜨기 기법(짧은뜨기·긴뜨기·한길긴뜨기·두길긴뜨기)도 고를 수 있어요.</div></div></div>
   <button class="btn green" id="openShapeBtn" type="button" style="width:100%;margin-top:10px">📐 도형 도안 만들기 · 차트 미리보기</button>
  </div>
  <div class="card">
@@ -297,15 +318,21 @@ header{flex-wrap:wrap}
    <button class="btn green" id="shapeApplyReplace" type="button">도안 탭에 넣기 (교체)</button>
    <button class="btn soft" id="shapeApplyAppend" type="button">뒤에 추가</button>
   </div>
-  <p class="hint">💡 생성된 도안은 도안 탭에 들어간 뒤 각 단을 자유롭게 고칠 수 있어요. 기호가 헷갈리면 <b>📖 기호 사전</b>을 눌러 그림으로 확인하세요.</p>
+  <p class="hint">💡 생성된 도안은 도안 탭에 들어간 뒤 각 단을 자유롭게 고칠 수 있어요. 원형·타원·직사각은 <b>뜨기 기법</b>을 바꾸면 기호(X·T·F·E)와 기둥코 안내도 함께 바뀌어요. 기호가 헷갈리면 <b>📖 기호 사전</b>을 눌러 그림으로 확인하세요.</p>
  </div>
 </div>
 <!-- 📖 기호 사전 모달 -->
 <div class="modal sheet-modal hidden" id="dictModal" role="dialog" aria-modal="true" aria-label="코바늘 기호 사전">
  <div class="sheet">
   <div class="sheet-head"><strong>📖 코바늘 기호 사전</strong><button class="icon-btn" id="dictClose" type="button" aria-label="닫기">✕</button></div>
-  <p class="hint" style="margin:0">초보 때 자주 보는 기호와 기법이에요. 각 카드의 그림은 바늘을 어디에 넣고 실을 어떻게 빼는지 3단계로 보여 줍니다.</p>
+  <p class="hint" style="margin:0">초보 때 자주 보는 기호와 기법 15가지예요. 검색하거나 분류 칩으로 골라 보세요. 각 카드의 그림은 바늘을 어디에 넣고 실을 어떻게 빼는지 3단계로 보여 줍니다.</p>
+  <div class="dict-tools">
+   <input id="dictSearch" class="field dict-search" type="search" placeholder="🔎 긴뜨기 · hdc · 고무단 · BLO … 검색" aria-label="기호 검색" autocomplete="off">
+   <div class="dict-cats" id="dictCats" role="tablist" aria-label="기호 분류"></div>
+  </div>
+  <p class="dict-count" id="dictCount"></p>
   <div class="dict-grid" id="dictGrid"></div>
+  <div class="chart-msg hidden" id="dictEmpty">검색하거나 고른 분류에 맞는 기호가 없어요.<br>다른 낱말이나 <b>전체</b> 분류로 찾아보세요.</div>
  </div>
 </div>
 <script>
@@ -506,10 +533,16 @@ function curPattern(){updateTarget();
    ============================================================ */
 const STITCH_TOKEN_DEFS=[
  {sym:"X",val:1,names:["짧은뜨기","single crochet","short crochet","sc","X"]},
- {sym:"V",val:2,names:["코늘림","늘림","increase","inc","V"]},
- {sym:"A",val:1,names:["코줄임","줄임","decrease","sc2tog","dec","A"]},
+ // 코늘림·코줄임: "긴뜨기 코늘림"처럼 기법 이름이 붙어도 한 덩어리(V/A)로 읽도록 긴 이름을 함께 넣습니다
+ {sym:"V",val:2,names:["짧은뜨기 코늘림","긴뜨기 코늘림","한길긴뜨기 코늘림","두길긴뜨기 코늘림","코늘림","늘림","increase","inc","V"]},
+ {sym:"A",val:1,names:["짧은뜨기 코줄임","긴뜨기 코줄임","한길긴뜨기 코줄임","두길긴뜨기 코줄임","코줄임","줄임","decrease","sc2tog","dec","A"]},
  {sym:"T",val:1,names:["긴뜨기","half double crochet","hdc","T"]},
  {sym:"F",val:1,names:["한길긴뜨기","double crochet","dc","F"]},
+ {sym:"E",val:1,names:["두길긴뜨기","treble crochet","treble","tr","E"]},
+ {sym:"F",val:1,names:["앞걸어 한길긴뜨기","앞걸어 한길","앞걸어뜨기","앞걸어","front post double crochet","fpdc"]},
+ {sym:"F",val:1,names:["뒤걸어 한길긴뜨기","뒤걸어 한길","뒤걸어뜨기","뒤걸어","back post double crochet","bpdc"]},
+ {sym:"X",val:1,names:["앞고리뜨기","앞고리만","앞고리","front loop only","flo"]},
+ {sym:"O",val:1,names:["구슬뜨기","팝콘뜨기","puff stitch","popcorn stitch","puff","popcorn"]},
  {sym:"W",val:3,names:["W"]},
  {sym:"M",val:1,names:["M"]}
 ];
@@ -561,18 +594,24 @@ function parseStitchRow(text){
   skipWs();if(i>=s.length)break;
   const ch=s[i];
   if(ch==="("){push({type:"LP"});i++;continue}
-  if(ch===")"){push({type:"RP"});i++;continue}
+  if(ch===")"){ // 안에 셀 수 있는 코가 없는 설명 괄호 "(BLO)", "(기둥코 2코 포함)"는 통째로 버립니다
+   let lp=items.length-1;while(lp>=0&&items[lp].type!=="LP")lp--;
+   const hasCount=lp>=0&&items.slice(lp+1).some(x=>x.type==="SYM"||x.type==="NUM"||x.type==="RP");
+   if(lp>=0&&!hasCount)items.length=lp;else push({type:"RP"});
+   i++;continue;
+  }
   if(",·;:/＋+".includes(ch)){push({type:"SEP"});i++;continue}
   if(ch==="*"){i++;skipWs();const n=readDigits();if(n!=null){eatUnit();push({type:"MUL",count:n})}else push({type:"SEP"});continue}
-  // 사슬·기둥코·빼뜨기·매직링은 세는 코에서 0으로 취급(SKIP)
+  // 사슬·기둥코·빼뜨기·매직링·피코는 세는 코에서 0으로 취급(SKIP)
   const rest=s.slice(i);
-  const skipMatch=rest.match(/^(?:사슬|기둥코|chain|ch|sl\s*st|빼뜨기|매직링|magic\s*ring|MR)(?:에|로|로써|을|를|은|는)?/i);
+  const skipMatch=rest.match(/^(?:사슬|기둥코|chain|ch|sl\s*st|빼뜨기|매직링|magic\s*ring|MR|피코뜨기|피코|picot)(?:에|로|로써|을|를|은|는)?/i);
   if(skipMatch){
    const mm=skipMatch[0];const after=s[i+mm.length]||"";
    const asciiStart=/^[A-Za-z]/.test(mm);
    if(!asciiStart||! /[A-Za-z]/.test(after)){
     i+=mm.length;skipWs();
-    if(readDigits()!=null)eatUnit();
+    // "사슬 13코"는 사슬 길이(0)로 보지만, "사슬에 3코 몰아넣기"의 3코는 세는 코라서 먹지 않습니다
+    if(!/에$/.test(mm)&&readDigits()!=null)eatUnit();
     skipWs();skipParenNote();
     push({type:"SKIP"});continue;
    }
@@ -614,7 +653,10 @@ function parseStitchRow(text){
    const it=peek();if(!it)break;if(stopAtRP&&it.type==="RP")break;
    if(it.type==="MUL"){pos++;continue}
    if(it.type==="LP"||it.type==="SYM"||it.type==="NUM"){
-    const f=parseFactor();if(!f)break;any=true;val+=f.val;
+    const f=parseFactor();
+    // "(BLO)", "(기둥코 2코 포함)"처럼 세는 코가 없는 설명 괄호는 건너뛰고 계속 읽습니다
+    if(!f){if(it.type==="LP")continue;break}
+    any=true;val+=f.val;
     if(tokens&&f.tokens)tokens.push(...f.tokens);else tokens=null;
    }else pos++;
   }
@@ -957,97 +999,131 @@ function removeProject(id){
    - text: 도안 탭에 그대로 들어갈 문장(끝에 [총 N코])
    - total: 그 단의 코수
    - tokens: 기호 차트를 그릴 때 쓸 기호 배열 (X=짧은뜨기, V=코늘림, A=코줄임 ...) */
+// ---------- 뜨기 기법 선택 (짧은뜨기 X · 긴뜨기 T · 한길긴뜨기 F · 두길긴뜨기 E) ----------
+// 도형 생성기(원형·타원·직사각)가 함께 쓰는 기법 표입니다.
+// - sym: 기호 차트에 그릴 기호(X/T/F/E)
+// - post: 단을 시작할 때 세우는 기둥코 수 (짧은 1, 긴 2, 한길 3, 두길 4)
+// - rec: 원형을 평평하게 만들 때 보통 쓰는 매직링 첫 단 코수 (짧은 6, 긴 8, 한길 12, 두길 16)
+const SHAPE_TECHS={
+ sc:{id:"sc",sym:"X",name:"짧은뜨기",post:1,rec:6,label:"짧은뜨기",sub:"X · sc"},
+ hdc:{id:"hdc",sym:"T",name:"긴뜨기",post:2,rec:8,label:"긴뜨기",sub:"T · hdc"},
+ dc:{id:"dc",sym:"F",name:"한길긴뜨기",post:3,rec:12,label:"한길긴뜨기",sub:"F · dc"},
+ tr:{id:"tr",sym:"E",name:"두길긴뜨기",post:4,rec:16,label:"두길긴뜨기",sub:"E · tr"}
+};
+const SHAPE_TECH_IDS=["sc","hdc","dc","tr"];
+function techOf(stitch){return SHAPE_TECHS[stitch]||SHAPE_TECHS.sc}
+// 늘림·줄임 문장: 짧은뜨기는 예전 문장("코늘림 1코")을 그대로 두고,
+// 다른 기법은 "긴뜨기 코늘림 1코"처럼 기법 이름을 앞에 붙입니다.
+function incWord(t){return t.id==="sc"?"코늘림":t.name+" 코늘림"}
+function decWord(t){return t.id==="sc"?"코줄임":t.name+" 코줄임"}
 // 원형 한 단의 기호 배열. r단 = 시작 코수(m) × r 코.
 // 짝수 단 분산(Staggered): (2X,V)×6 → X, V, (2X,V)×5, X 처럼 첫 반복을 반으로 쪼갭니다.
-function circleRoundTokens(r,m,stagger){
- if(r===1)return Array(m).fill("X");
+function circleRoundTokens(r,m,stagger,sym){
+ sym=sym||"X";
+ if(r===1)return Array(m).fill(sym);
  if(r===2)return Array(m).fill("V");
  const plain=r-2,out=[];
  if(stagger&&r%2===0){
   const half=plain/2;
-  for(let i=0;i<half;i++)out.push("X");
+  for(let i=0;i<half;i++)out.push(sym);
   out.push("V");
-  for(let g=0;g<m-1;g++){for(let i=0;i<plain;i++)out.push("X");out.push("V")}
-  for(let i=0;i<half;i++)out.push("X");
+  for(let g=0;g<m-1;g++){for(let i=0;i<plain;i++)out.push(sym);out.push("V")}
+  for(let i=0;i<half;i++)out.push(sym);
  }else{
-  for(let g=0;g<m;g++){for(let i=0;i<plain;i++)out.push("X");out.push("V")}
+  for(let g=0;g<m;g++){for(let i=0;i<plain;i++)out.push(sym);out.push("V")}
  }
  return out;
 }
-function circleDecTokens(d,m){ // 줄임 단: (X d코, A)×m → 기호 [X..X, A] 반복
- const out=[];for(let g=0;g<m;g++){for(let i=0;i<d;i++)out.push("X");out.push("A")}return out;
+function circleDecTokens(d,m,sym){ // 줄임 단: (X d코, A)×m → 기호 [X..X, A] 반복
+ sym=sym||"X";
+ const out=[];for(let g=0;g<m;g++){for(let i=0;i<d;i++)out.push(sym);out.push("A")}return out;
 }
 function genCircle(o){
  o=o||{};
- const m=o.start===8?8:6;
+ const t=techOf(o.stitch),sym=t.sym;
+ const m=[6,8,12,16].includes(+o.start)?+o.start:6;
  const R=Math.max(2,Math.min(20,parseInt(o.rounds,10)||6));
  const stagger=!!o.stagger;
  const cyl=(o.cyl==="spiral"||o.cyl==="blo")?o.cyl:"flat";
  const H=Math.max(1,Math.min(40,parseInt(o.height,10)||5));
  const sphere=(cyl==="flat")&&!!o.sphere;
+ const inc=incWord(t),dec=decWord(t);
+ const tag=t.id==="sc"?"":` · ${t.name}`;
  const rows=[];
  for(let r=1;r<=R;r++){
   const total=m*r;let text;
-  if(r===1)text=`매직링에 짧은뜨기 ${m}코 [총 ${total}코]`;
-  else if(r===2)text=`코늘림 ${m}회 [총 ${total}코]`;
+  if(r===1)text=`매직링에 ${t.name} ${m}코 [총 ${total}코]`;
+  else if(r===2)text=`${inc} ${m}회 [총 ${total}코]`;
   else if(stagger&&r%2===0){
    const half=(r-2)/2;
-   text=`짧은뜨기 ${half}코, 코늘림 1코, (짧은뜨기 ${r-2}코, 코늘림 1코) × ${m-1}회, 짧은뜨기 ${half}코 [총 ${total}코]`;
+   text=`${t.name} ${half}코, ${inc} 1코, (${t.name} ${r-2}코, ${inc} 1코) × ${m-1}회, ${t.name} ${half}코 [총 ${total}코]`;
   }else{
-   text=`(짧은뜨기 ${r-2}코, 코늘림 1코) × ${m}회 [총 ${total}코]`;
+   text=`(${t.name} ${r-2}코, ${inc} 1코) × ${m}회 [총 ${total}코]`;
   }
-  rows.push({text,total,tokens:circleRoundTokens(r,m,stagger)});
+  rows.push({text,total,tokens:circleRoundTokens(r,m,stagger,sym)});
  }
  const max=m*R;
- let name=`원형 도안 (${m}코 시작 · ${R}단${stagger?" · 분산 늘림":""})`;
+ let name=`원형 도안${tag} (${m}코 시작 · ${R}단${stagger?" · 분산 늘림":""})`;
  if(cyl==="spiral"){
   // 나선형 원통: 빼뜨기 없이 단수 마커만 꽂고 빙글빙글 이어 뜨는 평단
-  name=`원통 도안 · 나선형 (${m}코 시작 · 바닥 ${R}단 + 벽 ${H}단)`;
+  name=`원통 도안 · 나선형${tag} (${m}코 시작 · 바닥 ${R}단 + 벽 ${H}단)`;
   for(let k=1;k<=H;k++){
    const note=k===1?"나선형 시작: 빼뜨기 없이 첫 코에 단수 마커":"나선형: 단수 마커를 새 단 첫 코로 이동";
-   rows.push({text:`평단 짧은뜨기 ${max}코 — ${note} [총 ${max}코]`,total:max,tokens:Array(max).fill("X"),note});
+   rows.push({text:`평단 ${t.name} ${max}코 — ${note} [총 ${max}코]`,total:max,tokens:Array(max).fill(sym),note});
   }
  }else if(cyl==="blo"){
   // 빼뜨기+기둥코 원통: 바닥→벽으로 꺾이는 첫 단만 이랑뜨기(BLO)로 떠서 각을 살립니다
-  name=`원통 도안 · 이랑뜨기 전환 (${m}코 시작 · 바닥 ${R}단 + 벽 ${H}단)`;
-  rows.push({text:`이랑뜨기(BLO) ${max}코 — 빼뜨기로 연결, 기둥코 1코, 바닥에서 벽으로 꺾는 전환 단 [총 ${max}코]`,total:max,tokens:Array(max).fill("X"),note:"BLO 전환"});
-  for(let k=2;k<=H;k++)rows.push({text:`평단 짧은뜨기 ${max}코 — 빼뜨기로 연결, 기둥코 1코 [총 ${max}코]`,total:max,tokens:Array(max).fill("X")});
+  name=`원통 도안 · 이랑뜨기 전환${tag} (${m}코 시작 · 바닥 ${R}단 + 벽 ${H}단)`;
+  rows.push({text:`이랑뜨기(BLO) ${t.id==="sc"?"":t.name+" "}${max}코 — 빼뜨기로 연결, 기둥코 ${t.post}코, 바닥에서 벽으로 꺾는 전환 단 [총 ${max}코]`,total:max,tokens:Array(max).fill(sym),note:"BLO 전환"});
+  for(let k=2;k<=H;k++)rows.push({text:`평단 ${t.name} ${max}코 — 빼뜨기로 연결, 기둥코 ${t.post}코 [총 ${max}코]`,total:max,tokens:Array(max).fill(sym)});
  }else if(sphere){
   // 구 마무리: 늘림 단을 거꾸로 되돌리는 줄임 단을 붙입니다
-  name=`구 도안 (${m}코 시작 · 늘림 ${R}단 + 줄임 ${R-1}단)`;
+  name=`구 도안${tag} (${m}코 시작 · 늘림 ${R}단 + 줄임 ${R-1}단)`;
   for(let d=R-2;d>=0;d--){
    const total=m*(d+1);
-   rows.push({text:d===0?`코줄임 ${m}회 [총 ${total}코]`:`(짧은뜨기 ${d}코, 코줄임 1코) × ${m}회 [총 ${total}코]`,total,tokens:d===0?Array(m).fill("A"):circleDecTokens(d,m)});
+   rows.push({text:d===0?`${dec} ${m}회 [총 ${total}코]`:`(${t.name} ${d}코, ${dec} 1코) × ${m}회 [총 ${total}코]`,total,tokens:d===0?Array(m).fill("A"):circleDecTokens(d,m,sym)});
   }
   rows.push({text:`마무리: 남은 ${m}코에 돗바늘로 실을 꿰어 고리를 조이고 끝내기 [총 ${m}코]`,total:m,tokens:null,note:"마무리"});
  }
- return {shape:"circle",name,rows,meta:{start:m,rounds:R,max,cyl,height:H,sphere,stagger}};
+ return {shape:"circle",name,rows,meta:{start:m,rounds:R,max,cyl,height:H,sphere,stagger,stitch:t.id}};
 }
 // 타원형(가방 바닥): 사슬 C코 둘레로 시작. 1단 = 2C코, 매 단 양 끝에서 3코씩(총 6코) 늘림
-function ovalEndTokens(r){
- if(r===1)return ["X","X","X"]; // 양 끝 코 하나에 3코씩
- const out=[];for(let g=0;g<3;g++){for(let i=0;i<r-2;i++)out.push("X");out.push("V")}return out;
+function ovalEndTokens(r,sym){
+ sym=sym||"X";
+ if(r===1)return [sym,sym,sym]; // 양 끝 코 하나에 3코씩
+ const out=[];for(let g=0;g<3;g++){for(let i=0;i<r-2;i++)out.push(sym);out.push("V")}return out;
 }
 function genOval(o){
  o=o||{};
+ const t=techOf(o.stitch),sym=t.sym,isSc=t.id==="sc";
  const C=Math.max(4,Math.min(40,parseInt(o.chain,10)||13));
  const R=Math.max(1,Math.min(16,parseInt(o.rounds,10)||4));
  const s=C-3; // 사슬의 직선 구간 코수
+ const inc=incWord(t);
  const rows=[];
  for(let r=1;r<=R;r++){
   const total=2*C+6*(r-1);let text;
   if(r===1){
-   text=`사슬 ${C}코로 시작. 고리 2번째 사슬에 짧은뜨기 1코, 이어서 짧은뜨기 ${s}코, 마지막 사슬에 3코 몰아넣기, 반대쪽 사슬 따라 짧은뜨기 ${s}코, 첫 사슬에 2코 [총 ${total}코]`;
+   text=isSc
+    ? `사슬 ${C}코로 시작. 고리 2번째 사슬에 짧은뜨기 1코, 이어서 짧은뜨기 ${s}코, 마지막 사슬에 3코 몰아넣기, 반대쪽 사슬 따라 짧은뜨기 ${s}코, 첫 사슬에 2코 [총 ${total}코]`
+    : `사슬 ${C+t.post}코로 시작(기둥코 ${t.post}코 포함). 고리 ${t.post+1}번째 사슬에 ${t.name} 1코, 이어서 ${t.name} ${s}코, 마지막 사슬에 ${t.name} 3코 몰아넣기, 반대쪽 사슬 따라 ${t.name} ${s}코, 첫 사슬에 ${t.name} 2코, 빼뜨기로 연결 [총 ${total}코]`;
   }else if(r===2){
-   text=`코늘림 1코, 짧은뜨기 ${s}코, 코늘림 3회, 짧은뜨기 ${s}코, 코늘림 2회 [총 ${total}코]`;
+   text=isSc
+    ? `코늘림 1코, 짧은뜨기 ${s}코, 코늘림 3회, 짧은뜨기 ${s}코, 코늘림 2회 [총 ${total}코]`
+    : `기둥코 ${t.post}코, ${inc} 1코, ${t.name} ${s}코, ${inc} 3회, ${t.name} ${s}코, ${inc} 2회, 빼뜨기로 연결 [총 ${total}코]`;
   }else{
-   text=`짧은뜨기 ${r-2}코, 코늘림 1코, 짧은뜨기 ${s}코, (짧은뜨기 ${r-2}코, 코늘림 1코) × 3회, 짧은뜨기 ${s}코, (짧은뜨기 ${r-2}코, 코늘림 1코) × 2회 [총 ${total}코]`;
+   text=isSc
+    ? `짧은뜨기 ${r-2}코, 코늘림 1코, 짧은뜨기 ${s}코, (짧은뜨기 ${r-2}코, 코늘림 1코) × 3회, 짧은뜨기 ${s}코, (짧은뜨기 ${r-2}코, 코늘림 1코) × 2회 [총 ${total}코]`
+    : `기둥코 ${t.post}코, ${t.name} ${r-2}코, ${inc} 1코, ${t.name} ${s}코, (${t.name} ${r-2}코, ${inc} 1코) × 3회, ${t.name} ${s}코, (${t.name} ${r-2}코, ${inc} 1코) × 2회, 빼뜨기로 연결 [총 ${total}코]`;
   }
-  const end=ovalEndTokens(r),side=Array(s).fill("X");
+  const end=ovalEndTokens(r,sym),side=Array(s).fill(sym);
   // 차트용 기호 순서: 왼쪽 끝 → 위 직선 → 오른쪽 끝 → 아래 직선
   rows.push({text,total,tokens:[...end,...side,...end,...side]});
  }
- return {shape:"oval",name:`타원형 도안 (사슬 ${C}코 · ${R}단 · 최대 ${2*C+6*(R-1)}코)`,rows,meta:{chain:C,rounds:R,side:s}};
+ const name=isSc
+  ? `타원형 도안 (사슬 ${C}코 · ${R}단 · 최대 ${2*C+6*(R-1)}코)`
+  : `타원형 도안 · ${t.name} (사슬 ${C}코 + 기둥코 ${t.post}코 · ${R}단 · 최대 ${2*C+6*(R-1)}코)`;
+ return {shape:"oval",name,rows,meta:{chain:C,rounds:R,side:s,stitch:t.id}};
 }
 // 그래니 스퀘어: 모서리마다 한길긴뜨기 3코 묶음을 두 번, 변에도 3코 묶음 — 매 단 12코씩 늘어남
 function genGranny(o){
@@ -1066,19 +1142,25 @@ function genGranny(o){
   }
   rows.push({text,total});
  }
- return {shape:"granny",name:`그래니 스퀘어 도안 (${R}단)`,rows,meta:{rounds:R}};
+ return {shape:"granny",name:`그래니 스퀘어 도안 (${R}단)`,rows,meta:{rounds:R,stitch:"dc"}};
 }
 // 직사각/정사각: 한 단씩 뒤집어 뜨는 평면 편물
 function genRect(o){
  o=o||{};
+ const t=techOf(o.stitch),sym=t.sym,isSc=t.id==="sc";
  const W=Math.max(2,Math.min(100,parseInt(o.w,10)||20));
  const H=Math.max(1,Math.min(80,parseInt(o.h,10)||15));
  const rows=[];
  for(let r=1;r<=H;r++){
-  const text=r===1?`사슬 ${W+1}코로 시작. 고리 2번째 사슬부터 짧은뜨기 ${W}코 [총 ${W}코]`:`뒤집어서 기둥코 1코, 짧은뜨기 ${W}코 [총 ${W}코]`;
-  rows.push({text,total:W,tokens:Array(W).fill("X")});
+  const text=r===1
+   ? (isSc
+     ? `사슬 ${W+1}코로 시작. 고리 2번째 사슬부터 짧은뜨기 ${W}코 [총 ${W}코]`
+     : `사슬 ${W+t.post}코로 시작(기둥코 ${t.post}코 포함). 고리 ${t.post+1}번째 사슬부터 ${t.name} ${W}코 [총 ${W}코]`)
+   : `뒤집어서 기둥코 ${t.post}코, ${t.name} ${W}코 [총 ${W}코]`;
+  rows.push({text,total:W,tokens:Array(W).fill(sym)});
  }
- return {shape:"rect",name:(W===H?`정사각 도안`:`직사각 도안`)+` (${W}코 × ${H}단)`,rows,meta:{w:W,h:H}};
+ const tag=isSc?"":` · ${t.name}`;
+ return {shape:"rect",name:(W===H?`정사각 도안`:`직사각 도안`)+tag+` (${W}코 × ${H}단)`,rows,meta:{w:W,h:H,stitch:t.id}};
 }
 // 기본 꽃: 중심 고리(매직링 또는 사슬 고리)에 꽃잎 수만큼 코를 만들고 고리마다 꽃잎 하나
 function genFlower(o){
@@ -1158,14 +1240,15 @@ async function dotToPattern(){
 // 기호 하나를 x,y 중심에 size 크기로 그리고 rot도만큼 돌립니다.
 // 좌표 기준: 기호의 "위쪽(바늘 끝·코 윗면)"이 -y 방향이고, 바깥쪽을 향하게 회전합니다.
 function symbolMarkup(sym,x,y,size,rot,color){
- const colors={X:"#7a5a35",V:"#27836c",A:"#b94c4c",T:"#8a5a9c",F:"#3c5a99",W:"#27836c",M:"#b94c4c",O:"#bd741c"};
+ const colors={X:"#7a5a35",V:"#27836c",A:"#b94c4c",T:"#8a5a9c",F:"#3c5a99",E:"#1f7f8f",W:"#27836c",M:"#b94c4c",O:"#bd741c"};
  const c=color||colors[sym]||"#7a5a35";
  const sc=size/20;let inner;
  switch(sym){
   case "V":inner=`<path d="M0,6 L-6,-6 M0,6 L6,-6" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>`;break;
   case "A":inner=`<path d="M-6,-6 L0,6 L6,-6" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>`;break;
-  case "T":inner=`<path d="M-6,-5 L6,-5 M0,-5 L0,7" fill="none" stroke="${c}" stroke-width="3.2" stroke-linecap="round"/>`;break;
-  case "F":inner=`<path d="M-6,-7 L6,-7 M0,-7 L0,8 M-4,1 L4,-2" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round"/>`;break;
+  case "T":inner=`<path d="M-6.5,-5 L6.5,-5 M0,-5 L0,7.5" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>`;break;
+  case "F":inner=`<path d="M-6.5,-7 L6.5,-7 M0,-7 L0,8 M-4.5,1 L4.5,-2" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;break;
+  case "E":inner=`<path d="M-6.5,-7 L6.5,-7 M0,-7 L0,8 M-4.5,-0.5 L4.5,-3.5 M-4.5,4.5 L4.5,1.5" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round"/>`;break;
   case "W":inner=`<path d="M-7,-6 L-3.5,6 L0,-1 L3.5,6 L7,-6" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;break;
   case "M":inner=`<path d="M-7,6 L-3.5,-6 L0,1 L3.5,-6 L7,6" fill="none" stroke="${c}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>`;break;
   case "O":inner=`<ellipse rx="6.5" ry="3.6" fill="none" stroke="${c}" stroke-width="2.8"/>`;break;
@@ -1412,17 +1495,33 @@ function dictV(cx,cy,scale,color,dash){
  const w=13*scale,h=15*scale;
  return `<path d="M${(cx-w).toFixed(1)},${(cy-h).toFixed(1)} L${cx},${(cy+h).toFixed(1)} L${(cx+w).toFixed(1)},${(cy-h).toFixed(1)}" fill="none" stroke="${color||"#9b7a52"}" stroke-width="${(3.6*scale).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"${dash?' stroke-dasharray="4 3"':''}/>`;
 }
-// 초보용 9가지 기호·기법 데이터
+// 기호 사전 분류 칩과 난이도 배지
+const DICT_CATS=[
+ {id:"all",label:"전체"},
+ {id:"basic",label:"기본 코"},
+ {id:"incdec",label:"늘림·줄임"},
+ {id:"start",label:"시작·연결"},
+ {id:"deco",label:"입체·장식"}
+];
+const DICT_LEVELS={1:"★ 입문",2:"★★ 기본",3:"★★★ 응용"};
+// 초보용 15가지 기호·기법 데이터
+// cat: 분류 칩 id, level: 1 ★입문 / 2 ★★기본 / 3 ★★★응용
 const STITCH_DICT=[
- {id:"ch",name:"사슬뜨기",aliases:"ch · chain · 〇",tip:"실을 감아 고리에서 빼내는 사슬 모양 한 코. 시작 사슬과 기둥코로 씁니다."},
- {id:"sc",name:"짧은뜨기",aliases:"sc · X · +",tip:"가장 촘촘한 기본 코. 바늘을 넣고 실을 걸어 뽑은 뒤, 다시 감아 두 고리를 한 번에 빼요."},
- {id:"hdc",name:"긴뜨기",aliases:"hdc · T",tip:"실을 한 번 감고 들어가서, 바늘에 걸린 세 고리를 한 번에 빼요. 짧은뜨기보다 살짝 길어요."},
- {id:"dc",name:"한길긴뜨기",aliases:"dc · F",tip:"실을 한 번 감고 들어가서, 두 고리씩 두 번 나눠 빼요. 키가 커서 꽃잎·그래니 스퀘어에 자주 써요."},
- {id:"inc",name:"코늘림",aliases:"inc · V",tip:"한 코에 짧은뜨기를 두 번 넣어 코를 하나 늘리는 기법(V). 원형 도안에서 매 단 6번씩 늘려요."},
- {id:"dec",name:"코줄임",aliases:"dec · A",tip:"이웃한 두 코를 하나로 합치는 기법(A). 남은 코가 적을 때 모양을 오므릴 때 써요."},
- {id:"slst",name:"빼뜨기",aliases:"sl st · ●",tip:"바늘에 걸린 고리까지 한 번에 빠져나오는 아주 낮은 코. 단을 이어 연결하거나 옮길 때 씁니다."},
- {id:"mr",name:"매직링",aliases:"MR · magic ring",tip:"실을 둘러 고리를 만들어 고리 안에 첫 단을 뜨는 시작법. 꼬리를 당기면 구멍이 꽉 조여져요."},
- {id:"blo",name:"이랑뜨기",aliases:"BLO · back loop only",tip:"코 윗면 V의 뒷고리(먼 가닥)에만 바늘을 넣는 기법. 바닥에서 벽으로 꺾을 때 쓰면 각이 살아나요."}
+ {id:"ch",name:"사슬뜨기",aliases:"ch · chain · 〇",cat:"basic",level:1,tip:"실을 감아 고리에서 빼내는 사슬 모양 한 코. 시작 사슬과 기둥코로 씁니다."},
+ {id:"sc",name:"짧은뜨기",aliases:"sc · X · +",cat:"basic",level:1,tip:"가장 촘촘한 기본 코. 바늘을 넣고 실을 걸어 뽑은 뒤, 다시 감아 두 고리를 한 번에 빼요."},
+ {id:"hdc",name:"긴뜨기",aliases:"hdc · T",cat:"basic",level:2,tip:"실을 한 번 감고 들어가서, 바늘에 걸린 세 고리를 한 번에 빼요. 짧은뜨기보다 살짝 길어요."},
+ {id:"dc",name:"한길긴뜨기",aliases:"dc · F",cat:"basic",level:2,tip:"실을 한 번 감고 들어가서, 두 고리씩 두 번 나눠 빼요. 키가 커서 꽃잎·그래니 스퀘어에 자주 써요."},
+ {id:"tr",name:"두길긴뜨기",aliases:"tr · E",cat:"basic",level:2,tip:"실을 두 번 감고 들어가서 고리 둘씩 세 번 나눠 빼는 기다란 코. 기둥코는 4코이고, 꽃잎·레이스·여름 가방에 좋아요."},
+ {id:"inc",name:"코늘림",aliases:"inc · V",cat:"incdec",level:1,tip:"한 코에 짧은뜨기를 두 번 넣어 코를 하나 늘리는 기법(V). 원형 도안에서 매 단 6번씩 늘려요."},
+ {id:"dec",name:"코줄임",aliases:"dec · A",cat:"incdec",level:2,tip:"이웃한 두 코를 하나로 합치는 기법(A). 남은 코가 적을 때 모양을 오므릴 때 써요."},
+ {id:"mr",name:"매직링",aliases:"MR · magic ring",cat:"start",level:2,tip:"실을 둘러 고리를 만들어 고리 안에 첫 단을 뜨는 시작법. 꼬리를 당기면 구멍이 꽉 조여져요."},
+ {id:"slst",name:"빼뜨기",aliases:"sl st · ●",cat:"start",level:1,tip:"바늘에 걸린 고리까지 한 번에 빠져나오는 아주 낮은 코. 단을 이어 연결하거나 옮길 때 씁니다."},
+ {id:"blo",name:"이랑뜨기",aliases:"BLO · back loop only",cat:"deco",level:2,tip:"코 윗면 V의 뒷고리(먼 가닥)에만 바늘을 넣는 기법. 바닥에서 벽으로 꺾을 때 쓰면 각이 살아나요."},
+ {id:"flo",name:"앞고리뜨기",aliases:"FLO · front loop only",cat:"deco",level:2,tip:"코 윗면 V의 앞고리(가까운 가닥)에만 바늘을 넣는 기법. 이랑뜨기(BLO)의 짝꿍으로, 옆으로 도드라진 줄이 생겨요."},
+ {id:"fpdc",name:"앞걸어 한길긴뜨기",aliases:"FPdc · front post dc",cat:"deco",level:3,tip:"한길긴뜨기 바늘을 코 사이가 아니라 앞 단 기둥의 앞쪽으로 감아 넣는 기법. 고무단(리브)을 뜨면 볼록한 줄이 올라와요."},
+ {id:"bpdc",name:"뒤걸어 한길긴뜨기",aliases:"BPdc · back post dc",cat:"deco",level:3,tip:"한길긴뜨기 바늘을 앞 단 기둥의 뒤쪽으로 감아 넣는 기법. 고무단(리브)을 뜨면 오목하게 들어간 줄이 보여요."},
+ {id:"puff",name:"구슬뜨기 · 팝콘뜨기",aliases:"puff · popcorn",cat:"deco",level:3,tip:"한 코에 긴 고리를 여러 개 물려 한 번에 빼는 입체 기법. 작은 방울이 도톰하게 솟아 꽃·소품 포인트가 돼요."},
+ {id:"picot",name:"피코뜨기",aliases:"picot",cat:"deco",level:3,tip:"사슬 3코를 뜨고 첫 사슬에 빼뜨기로 고정해 작은 뾰족 고리를 만드는 기법. 코스터·가장자리 레이스 장식에 좋아요."}
 ];
 // 사전 카드 위 작은 기호 SVG (48x48)
 function dictSymbolSVG(id){
@@ -1435,7 +1534,13 @@ function dictSymbolSVG(id){
   dec:`<path d="M11,13 L24,40 L37,13" stroke="#b94c4c" stroke-width="4" stroke-linecap="round" fill="none"/>`,
   slst:`<circle cx="24" cy="24" r="7.5" fill="#3a3631"/>`,
   mr:`<circle cx="22" cy="23" r="13" fill="none" stroke="#bd741c" stroke-width="3.4"/><path d="M35,28 q8,5 2,13" fill="none" stroke="#bd741c" stroke-width="3" stroke-linecap="round"/>`,
-  blo:`<path d="M13,26 L24,37 L35,26" fill="none" stroke="#27836c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13,16 L24,7 M35,16 L24,7" fill="none" stroke="#7a5a35" stroke-width="3" stroke-linecap="round"/>`
+  blo:`<path d="M13,26 L24,37 L35,26" fill="none" stroke="#27836c" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M13,16 L24,7 M35,16 L24,7" fill="none" stroke="#7a5a35" stroke-width="3" stroke-linecap="round"/>`,
+  tr:`<path d="M10,15 L38,15 M24,15 L24,42 M14,30 L34,24 M14,37 L34,31" stroke="#1f7f8f" stroke-width="3.4" stroke-linecap="round" fill="none"/>`,
+  fpdc:`<path d="M11,15 L37,15 M24,15 L24,40 M16,28 L32,22" stroke="#3c5a99" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M8,42 Q24,30 40,42" fill="none" stroke="#c44f86" stroke-width="3.8" stroke-linecap="round"/>`,
+  bpdc:`<path d="M11,15 L37,15 M24,15 L24,40 M16,28 L32,22" stroke="#3c5a99" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M8,33 Q24,45 40,33" fill="none" stroke="#7d6aa8" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="4 3"/>`,
+  flo:`<path d="M13,26 L24,37 L35,26" fill="none" stroke="#bd741c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13,16 L24,7 M35,16 L24,7" fill="none" stroke="#c9b79c" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 3"/>`,
+  puff:`<path d="M13,31 C10,22 17,17 22,19 C26,10 38,13 37,23 C44,27 40,38 31,36 C25,42 15,39 13,31 Z" fill="none" stroke="#c9742c" stroke-width="3.2" stroke-linejoin="round"/><path d="M17,31 Q24,24 31,31" fill="none" stroke="#c9742c" stroke-width="2.6" stroke-linecap="round"/>`,
+  picot:`<path d="M6,35 Q24,30 42,35" fill="none" stroke="#27836c" stroke-width="3.4" stroke-linecap="round"/><path d="M17,33 Q24,7 31,33" fill="none" stroke="#bd741c" stroke-width="3.2" stroke-linecap="round"/>`
  };
  return `<svg viewBox="0 0 48 48" role="img">${m[id]||m.sc}</svg>`;
 }
@@ -1489,6 +1594,36 @@ function dictSteps(id){
    {lines:["앞고리는 건너뛰고","뒷고리에만 넣어요"],inner:`<path d="M24,46 L52,62 L80,46" fill="none" stroke="#27836c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>`+`<path d="M24,64 L52,80 L80,64" fill="none" stroke="#d8c7ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>`+dictHook(52,62,-90,38,1)+arrow("M92,26 Q70,32 58,44")},
    {lines:["뒷고리만 떠서 완성!","밑동에 이랑이 생겨요"],inner:`<path d="M18,72 Q52,98 86,72" fill="none" stroke="#d8c7ae" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 3"/>`+`<path d="M22,60 Q52,84 82,60" fill="none" stroke="#27836c" stroke-width="4" stroke-linecap="round"/>`+`<path d="M45,26 L63,44 M63,26 L45,44" stroke="#7a5a35" stroke-width="3.6" stroke-linecap="round" fill="none"/>`}
   ];
+  case "tr":return [
+   {lines:["실을 두 번 감고","코에 바늘을 넣어요"],inner:dictV(50,66,1.1,"#9b7a52")+dictHook(48,58,-90,44,2)+arrow("M94,30 Q72,36 58,46")+`<text x="82" y="82" text-anchor="middle" font-size="8" font-weight="700" fill="#1f7f8f">실 감기 2번</text>`},
+   {lines:["실을 걸어 뽑으면","바늘에 고리가 4개"],inner:dictV(32,66,1.0,"#9b7a52")+dictHook(30,58,-90,44,4)+arrow("M96,26 Q74,30 60,42")+`<text x="76" y="88" text-anchor="middle" font-size="8" font-weight="700" fill="#1f7f8f">고리 4개</text>`},
+   {lines:["두 고리씩 세 번 빼면","완성! (두길긴뜨기 E)"],inner:dictHook(24,66,-90,36,1)+arrow("M48,30 Q60,44 60,54")+`<path d="M64,30 L98,30 M81,30 L81,58 M71,46 L91,39 M71,54 L91,47" stroke="#1f7f8f" stroke-width="3" stroke-linecap="round" fill="none"/>`+`<text x="80" y="80" text-anchor="middle" font-size="8" font-weight="700" fill="#1f7f8f">두길긴뜨기 E</text>`}
+  ];
+  case "fpdc":return [
+   {lines:["앞 단 기둥 앞으로","바늘을 넣어요"],inner:dictV(46,34,1.0,"#9b7a52")+`<line x1="46" y1="46" x2="46" y2="98" stroke="#c9852d" stroke-width="5" stroke-linecap="round"/>`+dictHook(96,62,90,44,0)+arrow("M96,22 Q70,20 52,32")+`<text x="24" y="78" font-size="7.2" font-weight="700" fill="#805018">기둥</text>`},
+   {lines:["실을 걸어 뽑으면","바늘에 고리가 3개"],inner:dictV(40,34,0.95,"#9b7a52")+`<line x1="40" y1="46" x2="40" y2="98" stroke="#c9852d" stroke-width="5" stroke-linecap="round"/>`+dictHook(88,60,90,44,3)+arrow("M94,20 Q68,20 46,30")+`<text x="78" y="100" text-anchor="middle" font-size="8" font-weight="700" fill="#3c5a99">고리 3개</text>`},
+   {lines:["앞으로 볼록한 줄!","고무단 (앞걸어 FPdc)"],inner:[0,1,2,3].map(k=>`<path d="M20,${32+k*17} Q57,${18+k*17} 94,${32+k*17}" fill="none" stroke="#c44f86" stroke-width="5" stroke-linecap="round"/>`).join("")+`<text x="57" y="108" text-anchor="middle" font-size="8" font-weight="700" fill="#c44f86">볼록 볼록</text>`}
+  ];
+  case "bpdc":return [
+   {lines:["앞 단 기둥 뒤로","바늘을 넣어요"],inner:dictHook(96,62,90,44,0)+dictV(46,34,1.0,"#9b7a52")+`<line x1="46" y1="46" x2="46" y2="98" stroke="#c9852d" stroke-width="5" stroke-linecap="round"/>`+arrow("M96,22 Q70,20 52,32")+`<text x="24" y="78" font-size="7.2" font-weight="700" fill="#805018">기둥</text>`},
+   {lines:["실을 걸어 뽑으면","바늘에 고리가 3개"],inner:dictHook(88,60,90,44,3)+dictV(40,34,0.95,"#9b7a52")+`<line x1="40" y1="46" x2="40" y2="98" stroke="#c9852d" stroke-width="5" stroke-linecap="round"/>`+arrow("M94,20 Q68,20 46,30")+`<text x="78" y="100" text-anchor="middle" font-size="8" font-weight="700" fill="#3c5a99">고리 3개</text>`},
+   {lines:["뒤로 오목하게 들어가요","고무단 (뒤걸어 BPdc)"],inner:[0,1,2,3].map(k=>`<path d="M20,${30+k*17} Q57,${44+k*17} 94,${30+k*17}" fill="none" stroke="#7d6aa8" stroke-width="4.4" stroke-linecap="round" stroke-dasharray="6 4"/>`).join("")+`<text x="57" y="108" text-anchor="middle" font-size="8" font-weight="700" fill="#7d6aa8">오목 오목</text>`}
+  ];
+  case "flo":return [
+   {lines:["코 윗면 V엔 앞고리와","뒷고리 두 가닥!"],inner:`<path d="M24,46 L52,62 L80,46" fill="none" stroke="#c9b79c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>`+`<path d="M24,66 L52,82 L80,66" fill="none" stroke="#bd741c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`+`<text x="82" y="42" font-size="7.2" font-weight="700" fill="#9a8b76">뒷고리</text>`+`<text x="82" y="96" font-size="7.2" font-weight="700" fill="#bd741c">앞고리</text>`},
+   {lines:["뒷고리는 건너뛰고","앞고리에만 넣어요"],inner:`<path d="M24,46 L52,62 L80,46" fill="none" stroke="#d8c7ae" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>`+`<path d="M24,66 L52,82 L80,66" fill="none" stroke="#bd741c" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>`+dictHook(54,64,-90,38,1)+arrow("M94,24 Q72,30 60,44")},
+   {lines:["앞고리만 떠서 완성!","표면에 가로 줄이 보여요"],inner:`<path d="M18,74 Q52,100 86,74" fill="none" stroke="#d8c7ae" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 3"/>`+`<path d="M22,58 Q52,82 82,58" fill="none" stroke="#bd741c" stroke-width="4" stroke-linecap="round"/>`+`<path d="M45,26 L63,44 M63,26 L45,44" stroke="#7a5a35" stroke-width="3.6" stroke-linecap="round" fill="none"/>`}
+  ];
+  case "puff":return [
+   {lines:["실을 감아 고리를 길게","뽑기를 3~5번 반복"],inner:dictV(56,70,1.1,"#9b7a52")+dictHook(54,62,-90,40,3)+arrow("M94,28 Q74,34 60,44")+`<text x="82" y="86" text-anchor="middle" font-size="8" font-weight="700" fill="#c9742c">길게 3번</text>`},
+   {lines:["바늘에 고리가 쌓이면","한 번에 빼요"],inner:dictV(34,72,1.0,"#9b7a52")+dictHook(32,64,-90,44,5)+arrow("M96,26 Q74,30 60,42")+`<text x="76" y="88" text-anchor="middle" font-size="8" font-weight="700" fill="#c9742c">고리 5개</text>`},
+   {lines:["도톰한 방울 완성!","구슬뜨기 · 팝콘뜨기"],inner:`<ellipse cx="56" cy="62" rx="24" ry="18" fill="#fdf3df" stroke="#c9742c" stroke-width="3.2"/>`+`<path d="M38,56 Q56,44 74,56" fill="none" stroke="#c9742c" stroke-width="2.6" stroke-linecap="round"/>`+`<path d="M40,68 Q56,76 72,68" fill="none" stroke="#c9742c" stroke-width="2.6" stroke-linecap="round"/>`+arrow("M92,30 Q80,42 72,50")}
+  ];
+  case "picot":return [
+   {lines:["사슬 3코를 떠요","작은 고리를 만들 준비"],inner:dictHook(20,46,-90,34,1)+`<ellipse cx="66" cy="46" rx="9" ry="5" transform="rotate(-18 66 46)" fill="none" stroke="#bd741c" stroke-width="3"/><ellipse cx="82" cy="40" rx="9" ry="5" transform="rotate(-18 82 40)" fill="none" stroke="#bd741c" stroke-width="3"/><ellipse cx="98" cy="34" rx="9" ry="5" transform="rotate(-18 98 34)" fill="none" stroke="#bd741c" stroke-width="3"/>`+arrow("M28,84 Q56,94 84,76")},
+   {lines:["첫 사슬에 바늘을 넣고","빼뜨기로 고정해요"],inner:`<path d="M18,86 Q56,74 96,86" fill="none" stroke="#27836c" stroke-width="3.4" stroke-linecap="round"/>`+`<path d="M40,80 Q56,22 72,80" fill="none" stroke="#bd741c" stroke-width="3"/>`+dictHook(78,28,135,34,1)+`<circle cx="58" cy="80" r="4.5" fill="#3a3631"/>`+arrow("M100,48 Q88,60 76,72")},
+   {lines:["뾰족한 고리 장식 완성!","피코뜨기"],inner:`<path d="M14,86 Q56,76 100,86" fill="none" stroke="#27836c" stroke-width="3.6" stroke-linecap="round"/>`+[34,57,80].map(x=>`<path d="M${x-9},82 Q${x},48 ${x+9},82" fill="none" stroke="#bd741c" stroke-width="3.2" stroke-linecap="round"/>`).join("")+`<text x="57" y="106" text-anchor="middle" font-size="8" font-weight="700" fill="#bd741c">피코 피코</text>`}
+  ];
  }
  return [];
 }
@@ -1507,21 +1642,48 @@ function stepSVG(id,label,panels){
  }).join("");
  return `<svg viewBox="0 0 356 150" role="img" aria-label="${escHtml(label)} 기법 3단계 그림">${defs}${body}</svg>`;
 }
+// 기호 사전 화면 상태: 검색어와 분류 칩
+const dictUI={q:"",cat:"all"};
+function dictCatLabel(id){const c=DICT_CATS.find(x=>x.id===id);return c?c.label:""}
+function syncDictCats(){
+ const box=$("dictCats");if(!box)return;
+ box.innerHTML=DICT_CATS.map(c=>`<button type="button" class="cat-chip ${dictUI.cat===c.id?"active":""}" data-cat="${c.id}" role="tab" aria-selected="${dictUI.cat===c.id}">${escHtml(c.label)}</button>`).join("");
+}
+// 검색어(여러 낱말이면 모두 포함)와 분류 칩으로 카드를 걸러 냅니다.
+function dictMatches(e){
+ if(dictUI.cat!=="all"&&e.cat!==dictUI.cat)return false;
+ const q=dictUI.q.trim().toLowerCase();
+ if(!q)return true;
+ const hay=[e.name,e.aliases,e.tip,e.id,dictCatLabel(e.cat),DICT_LEVELS[e.level]].join(" ").toLowerCase();
+ return q.split(/\s+/).every(k=>hay.includes(k));
+}
 function buildDictGrid(){
- const grid=$("dictGrid");if(!grid||grid.dataset.built==="1")return;
- grid.innerHTML=STITCH_DICT.map(e=>`<article class="dict-card" data-dict="${e.id}">
+ const grid=$("dictGrid"),empty=$("dictEmpty"),count=$("dictCount");
+ if(!grid)return;
+ const list=STITCH_DICT.filter(dictMatches);
+ grid.innerHTML=list.map(e=>`<article class="dict-card" data-dict="${e.id}" data-cat="${e.cat}">
   <div class="dict-head"><div class="dict-symbol">${dictSymbolSVG(e.id)}</div>
-   <div><div class="dict-name">${escHtml(e.name)}<span class="dict-alias">${escHtml(e.aliases)}</span></div><p class="dict-tip">${escHtml(e.tip)}</p></div></div>
+   <div><div class="dict-name">${escHtml(e.name)}<span class="dict-alias">${escHtml(e.aliases)}</span></div>
+    <div class="dict-badges"><span class="dict-level lv${e.level}">${DICT_LEVELS[e.level]}</span><span class="dict-cat-tag">${escHtml(dictCatLabel(e.cat))}</span></div>
+    <p class="dict-tip">${escHtml(e.tip)}</p></div></div>
   <div class="dict-steps">${stepSVG(e.id,e.name,dictSteps(e.id))}</div>
  </article>`).join("");
- grid.dataset.built="1";
+ grid.classList.toggle("hidden",list.length===0);
+ if(empty)empty.classList.toggle("hidden",list.length>0);
+ if(count)count.textContent=list.length?`${list.length}개 기호 보이는 중 (전체 ${STITCH_DICT.length}개)`:"검색 결과가 없어요.";
 }
-function openDictModal(){buildDictGrid();$("dictModal").classList.remove("hidden");document.body.style.overflow="hidden"}
+function openDictModal(){
+ dictUI.q="";dictUI.cat="all";
+ const s=$("dictSearch");if(s)s.value="";
+ syncDictCats();buildDictGrid();
+ $("dictModal").classList.remove("hidden");document.body.style.overflow="hidden";
+}
 function closeDictModal(){$("dictModal").classList.add("hidden");document.body.style.overflow=""}
 
 // ---------- 📐 도형 도안 생성기 UI ----------
 const shapeUI={
  shape:"circle",
+ stitch:"sc", // 원형·타원·직사각이 함께 쓰는 뜨기 기법 — 도형 탭을 옮겨도 그대로 유지됩니다
  circle:{start:6,rounds:6,stagger:true,cyl:"flat",height:5,sphere:false},
  oval:{chain:13,rounds:4},
  granny:{rounds:4},
@@ -1543,14 +1705,36 @@ function syncPreviewBtns(){
 }
 // 조건이 바뀔 때마다 "생성 도안 차트"로 돌아오면서 미리보기를 새로 그립니다.
 function onShapeParamChange(){shapeUI.preview="gen";syncPreviewBtns();updateShapePreview()}
+// 뜨기 기법 선택 컨트롤 HTML (원형·타원·직사각 공용)
+function techControlHTML(kind){
+ const cur=shapeUI.stitch,t=techOf(cur);
+ const hint=kind==="circle"
+  ? `💡 원형은 짧은뜨기 6코 · 긴뜨기 8코 · 한길긴뜨기 12코 · 두길긴뜨기 16코로 시작하면 평평해요. 지금 ${t.name} 추천 시작 코수는 ${t.rec}코이고, 기법을 바꾸면 자동으로 맞춰 드려요.`
+  : kind==="oval"
+  ? `💡 ${t.name}는 사슬에 기둥코 ${t.post}코를 더해 시작하고, 매 단 기둥코 ${t.post}코로 시작해요.`
+  : `💡 ${t.name}는 첫 단 사슬에 기둥코 ${t.post}코를 더해 시작하고, 뒤집어서 뜨는 다음 단부터 기둥코 ${t.post}코를 세워요.`;
+ return `<div class="setting"><label>뜨기 기법</label>
+  <div class="seg-btns tech-btns" id="spStitchSeg">${SHAPE_TECH_IDS.map(id=>{const x=SHAPE_TECHS[id];return `<button type="button" class="seg-btn ${cur===id?"active":""}" data-val="${id}" aria-pressed="${cur===id}">${escHtml(x.label)}<span class="seg-sub">${escHtml(x.sub)}</span></button>`}).join("")}</div>
+  <p class="hint tech-hint" id="spStitchHint">${escHtml(hint)}</p></div>`;
+}
+function bindTechControl(p){
+ const seg=p.querySelector("#spStitchSeg");if(!seg)return;
+ seg.addEventListener("click",e=>{
+  const b=e.target.closest("[data-val]");if(!b)return;
+  const id=b.dataset.val;if(!SHAPE_TECHS[id]||shapeUI.stitch===id)return;
+  shapeUI.stitch=id;
+  // 원형은 도형 탭이 어디에 있든 기법에 맞는 추천 시작 코수로 맞춰 둡니다 (짧은 6 · 긴 8 · 한길 12 · 두길 16)
+  shapeUI.circle.start=SHAPE_TECHS[id].rec;
+  renderShapeParams();onShapeParamChange();
+ });
+}
 function renderShapeParams(){
  const p=$("shapeParams"),s=shapeUI.shape;
  if(s==="circle"){
   const o=shapeUI.circle;
-  p.innerHTML=`
+  p.innerHTML=techControlHTML("circle")+`
    <div class="setting"><label>시작 코수</label><div class="seg-btns" id="spCircleStart">
-    <button type="button" class="seg-btn ${o.start===6?"active":""}" data-val="6">6코 (매직링)</button>
-    <button type="button" class="seg-btn ${o.start===8?"active":""}" data-val="8">8코</button></div></div>
+    ${[6,8,12,16].map(n=>`<button type="button" class="seg-btn ${o.start===n?"active":""}" data-val="${n}">${n}코${n===6?" (매직링)":""}</button>`).join("")}</div></div>
    <div class="setting"><label for="spCircleRounds">늘림 단수: <b id="spCircleRoundsV">${o.rounds}</b>단 · 최대 <b id="spCircleMaxV">${o.start*o.rounds}</b>코</label><input id="spCircleRounds" type="range" min="2" max="15" value="${o.rounds}"></div>
    <label class="toggle-line"><div><strong style="font-size:13px">짝수 단 각짐 방지 분산</strong><div class="hint">짝수 단의 늘림 위치를 반으로 나눠 모서리가 생기지 않게 해요. (예: X, V, (2X, V)×5, X)</div></div><input class="switch" type="checkbox" id="spStagger" ${o.stagger?"checked":""}></label>
    <div class="setting"><label for="spCyl">원통 기둥 전환</label><select id="spCyl" class="field">
@@ -1566,9 +1750,10 @@ function renderShapeParams(){
   p.querySelector("#spCyl").addEventListener("change",e=>{o.cyl=e.target.value;renderShapeParams();onShapeParamChange()});
   const hh=p.querySelector("#spHeight");if(hh)hh.addEventListener("input",()=>{o.height=+hh.value;p.querySelector("#spHeightV").textContent=o.height;onShapeParamChange()});
   const sp=p.querySelector("#spSphere");if(sp)sp.addEventListener("change",e=>{o.sphere=e.target.checked;onShapeParamChange()});
+  bindTechControl(p);
  }else if(s==="oval"){
   const o=shapeUI.oval;
-  p.innerHTML=`
+  p.innerHTML=techControlHTML("oval")+`
    <div class="param-grid">
     <div class="setting"><label for="spOvalChain">시작 사슬 수: <b id="spOvalChainV">${o.chain}</b>코</label><input id="spOvalChain" type="range" min="4" max="30" value="${o.chain}"></div>
     <div class="setting"><label for="spOvalRounds">늘림 단수: <b id="spOvalRoundsV">${o.rounds}</b>단</label><input id="spOvalRounds" type="range" min="1" max="12" value="${o.rounds}"></div>
@@ -1576,15 +1761,16 @@ function renderShapeParams(){
    <div class="hint">사슬 둘레를 따라 양쪽에서 뜨고, 양 끝에서 한 단에 3코씩(총 6코) 늘려요. 가방 바닥·러그에 좋아요.</div>`;
   const c=p.querySelector("#spOvalChain");c.addEventListener("input",()=>{o.chain=+c.value;p.querySelector("#spOvalChainV").textContent=o.chain;onShapeParamChange()});
   const r=p.querySelector("#spOvalRounds");r.addEventListener("input",()=>{o.rounds=+r.value;p.querySelector("#spOvalRoundsV").textContent=o.rounds;onShapeParamChange()});
+  bindTechControl(p);
  }else if(s==="granny"){
   const o=shapeUI.granny;
   p.innerHTML=`
    <div class="setting"><label for="spGrannyRounds">그래니 스퀘어 단수: <b id="spGrannyRoundsV">${o.rounds}</b>단</label><input id="spGrannyRounds" type="range" min="2" max="10" value="${o.rounds}"></div>
-   <div class="hint">모서리마다 한길긴뜨기 3코 묶음을 두 번씩 넣어 사각형을 키워요. 마지막 단은 ${12*o.rounds}코가 돼요.</div>`;
+   <div class="hint">모서리마다 한길긴뜨기 3코 묶음을 두 번씩 넣어 사각형을 키워요. 마지막 단은 ${12*o.rounds}코가 돼요. 그래니 스퀘어는 한길긴뜨기(F) 3코 묶음 구조라 뜨기 기법 선택 없이 한길긴뜨기로 고정돼 있어요.</div>`;
   const r=p.querySelector("#spGrannyRounds");r.addEventListener("input",()=>{o.rounds=+r.value;p.querySelector("#spGrannyRoundsV").textContent=o.rounds;onShapeParamChange()});
  }else if(s==="rect"){
   const o=shapeUI.rect;
-  p.innerHTML=`
+  p.innerHTML=techControlHTML("rect")+`
    <div class="param-grid">
     <div class="setting"><label for="spRectW">가로 코수: <b id="spRectWV">${o.w}</b>코</label><input id="spRectW" type="range" min="5" max="60" value="${o.w}"></div>
     <div class="setting"><label for="spRectH">세로 단수: <b id="spRectHV">${o.h}</b>단</label><input id="spRectH" type="range" min="1" max="50" value="${o.h}"></div>
@@ -1592,6 +1778,7 @@ function renderShapeParams(){
    <div class="hint">한 단씩 뜨고 뒤집어서 되돌아오는 평면 편물이에요. 가로=세로면 정사각 수세미·매트가 돼요.</div>`;
   const w=p.querySelector("#spRectW");w.addEventListener("input",()=>{o.w=+w.value;p.querySelector("#spRectWV").textContent=o.w;onShapeParamChange()});
   const h=p.querySelector("#spRectH");h.addEventListener("input",()=>{o.h=+h.value;p.querySelector("#spRectHV").textContent=o.h;onShapeParamChange()});
+  bindTechControl(p);
  }else if(s==="flower"){
   const o=shapeUI.flower;
   p.innerHTML=`
@@ -1600,7 +1787,7 @@ function renderShapeParams(){
    <div class="setting"><label for="spFlowerCenter">중심 고리</label><select id="spFlowerCenter" class="field">
     <option value="magic" ${o.center==="magic"?"selected":""}>매직링 (꼬리로 조임)</option>
     <option value="chain" ${o.center==="chain"?"selected":""}>사슬 5코 고리</option></select></div>
-   <div class="hint">중심 고리에 꽃잎 수만큼 짧은뜨기를 뜨고, 코마다 꽃잎 하나를 한길긴뜨기로 만들어요.</div>`;
+   <div class="hint">중심 고리에 꽃잎 수만큼 짧은뜨기를 뜨고, 코마다 꽃잎 하나를 한길긴뜨기로 만들어요. 기본 꽃은 이 구조로 고정돼 있고, 뜨기 기법 선택은 원형·타원·직사각에서 고를 수 있어요.</div>`;
   p.querySelector("#spFlowerPetals").addEventListener("click",e=>{const b=e.target.closest("[data-val]");if(!b)return;o.petals=+b.dataset.val;p.querySelectorAll("#spFlowerPetals .seg-btn").forEach(x=>x.classList.toggle("active",x===b));onShapeParamChange()});
   p.querySelector("#spFlowerCenter").addEventListener("change",e=>{o.center=e.target.value;onShapeParamChange()});
  }
@@ -1614,10 +1801,17 @@ function updateShapePreview(){
   list.innerHTML=`<div class="chart-msg" style="padding:8px">${escHtml(res.message||"도안 탭의 단별 글을 차트로 미리 그려 봤어요.")}</div>`;
   return;
  }
- const gen=generateShape(shapeUI.shape,shapeUI[shapeUI.shape]);
+ const gen=generateShape(shapeUI.shape,Object.assign({},shapeUI[shapeUI.shape],{stitch:shapeUI.stitch}));
  lastGen=gen;
  box.innerHTML=buildShapeChart(gen);
- legend.innerHTML=gen.rows.map((r,i)=>`<span class="gen-chip">${i+1}단 ${r.total}코</span>`).join("");
+ // 범례: 선택한 기법 기호와 늘림·줄임 기호를 그림으로 먼저 보여 주고, 단별 코수 칩을 붙입니다
+ const t=SHAPE_TECHS[gen.meta&&gen.meta.stitch];
+ let chips="";
+ if(t)chips+=`<span class="gen-chip legend-tech"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">${symbolMarkup(t.sym,10,10,17,0)}</svg>${escHtml(t.name)} (${t.sym})</span>`;
+ const used=new Set();gen.rows.forEach(r=>{if(r.tokens)r.tokens.forEach(s=>used.add(s))});
+ if(used.has("V"))chips+=`<span class="gen-chip legend-tech"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">${symbolMarkup("V",10,10,17,0)}</svg>코늘림 (V)</span>`;
+ if(used.has("A"))chips+=`<span class="gen-chip legend-tech"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">${symbolMarkup("A",10,10,17,0)}</svg>코줄임 (A)</span>`;
+ legend.innerHTML=chips+gen.rows.map((r,i)=>`<span class="gen-chip">${i+1}단 ${r.total}코</span>`).join("");
  list.innerHTML=gen.rows.map((r,i)=>`<div class="gen-row"><span class="gen-num">${i+1}단</span><span>${escHtml(r.text)}</span><span class="gen-total">${r.total}코</span></div>`).join("");
 }
 async function applyGenerated(append){
@@ -1671,6 +1865,8 @@ $("shapeApplyAppend").onclick=()=>applyGenerated(true);
 $("dictBtn").onclick=openDictModal;
 $("dictClose").onclick=closeDictModal;
 $("dictModal").addEventListener("click",e=>{if(e.target===$("dictModal"))closeDictModal()});
+$("dictSearch").addEventListener("input",e=>{dictUI.q=e.target.value;buildDictGrid()});
+$("dictCats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;dictUI.cat=b.dataset.cat;syncDictCats();buildDictGrid()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeShapeModal();closeDictModal()}});
 $("workMemo").oninput=e=>{state.memo=e.target.value;save()};
 $("repeatInterval").onchange=e=>{state.repeatInterval=Math.min(999,num(e.target.value));e.target.value=state.repeatInterval;save()};
@@ -1762,8 +1958,9 @@ setInterval(timerShow,500);refresh();
 // 실제 화면 동작에는 쓰이지 않습니다.
 window.CrochetMate={
  patternStitches,parseStitchRow,generateShape,genCircle,genOval,genGranny,genRect,genFlower,
+ SHAPE_TECHS,SHAPE_TECH_IDS,techOf,
  buildShapeChart,patternToChart,symbolMarkup,ringChartSVG,gridChartSVG,
- STITCH_DICT,dictSteps,stepSVG,dictSymbolSVG,buildDictGrid,colorLabel,YARN_PALETTE,
+ STITCH_DICT,DICT_CATS,DICT_LEVELS,dictUI,dictSteps,stepSVG,dictSymbolSVG,buildDictGrid,syncDictCats,colorLabel,YARN_PALETTE,
  getStore:()=>store,getState:()=>state,activeProject,loadStore,normalizeProject,normalizePattern,
  createProject,switchProject,duplicateProject,removeProject,backupPayload,restoreBackupData,
  save,refresh,drawPatterns,curPattern,applyRowColor,
