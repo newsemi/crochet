@@ -206,6 +206,8 @@ header{flex-wrap:wrap}
 .tex-pick-btn.active .tex-pick-sym{background:var(--green);color:#fff}
 .tex-pick-btn:active{transform:scale(.98)}
 .tex-colors{margin-top:6px}
+/* 실 색 팔레트 안의 직접 색 고르기: .setting input{width:100%}에 밀리지 않게 36px 원래 크기로 고정 */
+.setting .tex-colors .swatch-custom{width:36px;height:30px;min-height:30px;flex:none;padding:0;border:0;background:none;border-radius:8px}
 .tex-color-label{display:inline-flex;align-items:center;gap:6px}
 .tex-color-chip{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #b9a98f;display:inline-block}
 .tex-note{font-size:11px;color:var(--muted);line-height:1.55;margin:0}
