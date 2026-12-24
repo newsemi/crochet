@@ -178,11 +178,64 @@ header{flex-wrap:wrap}
 .gen-chip svg{vertical-align:-2px;margin-right:2px}
 .legend-tech{background:#f1edfb;color:#4a3a78}
 .modal .box input{margin-bottom:14px}
+/* ============================================================
+   새 기능 스타일 (2026-12-24)
+   1) 🧶 기법별 편물 질감 미리보기 비교(스와치 카드 · 고르기 토글 · 실 색)
+   2) 📏 코 수·게이지 기반 길이/단수 계산기
+   기존 크림/앰버/그린 색감(--paper, --line, --amber, --green...)을 그대로 씁니다.
+   ============================================================ */
+.tex-pane{display:grid;gap:12px}
+/* 비교 카드들: 한 줄에 2~3개씩 나란히, 1개만 골라도 너무 커지지 않게 최대 180px */
+.tex-compare{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:stretch}
+.tex-card{flex:1 1 98px;min-width:98px;max-width:180px;background:#fffdf9;border:1px solid var(--line);border-radius:14px;padding:7px;display:flex;flex-direction:column;gap:6px}
+.tex-svg{display:block;line-height:0}
+.tex-svg svg{width:100%;height:auto;display:block;border-radius:10px}
+.tex-title{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.25}
+.tex-title b{font-size:11.5px;color:var(--ink)}
+.tex-title span{font-size:10px;color:var(--amber-dark);font-weight:750}
+.tex-feel{font-size:10.5px;color:#5f564a;line-height:1.45;margin:0;text-align:center;word-break:keep-all}
+.tex-props{display:grid;gap:3px;margin:0;padding:0}
+.tex-props div{display:flex;justify-content:space-between;align-items:baseline;gap:3px;font-size:10px;line-height:1.3;background:#f8f5ef;border-radius:6px;padding:3px 5px}
+.tex-props dt{color:var(--muted);font-weight:750;white-space:nowrap;flex:none}
+.tex-props dd{margin:0;color:var(--ink);font-weight:800;text-align:right;word-break:keep-all}
+/* 비교할 기법 고르기(토글) 버튼들 */
+.tex-pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:6px;margin-top:7px}
+.tex-pick-btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:7px 8px;min-height:42px;font-size:12px;font-weight:800;color:#6f6253;display:flex;align-items:center;gap:6px;text-align:left;line-height:1.25}
+.tex-pick-sym{width:24px;height:24px;border-radius:8px;background:#f8f2e7;display:grid;place-items:center;font-size:11px;color:var(--amber-dark);flex:none;font-weight:900}
+.tex-pick-btn.active{background:var(--green-soft);border-color:var(--green);color:#1f6b58}
+.tex-pick-btn.active .tex-pick-sym{background:var(--green);color:#fff}
+.tex-pick-btn:active{transform:scale(.98)}
+.tex-colors{margin-top:6px}
+.tex-color-label{display:inline-flex;align-items:center;gap:6px}
+.tex-color-chip{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #b9a98f;display:inline-block}
+.tex-note{font-size:11px;color:var(--muted);line-height:1.55;margin:0}
+/* --- 길이·단수 계산기 --- */
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.calc-grid .setting{min-width:0}
+.calc-grid .field{min-height:44px;margin-top:0}
+.tex-tech-btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:6px}
+.tex-tech-btns .seg-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;padding:6px 4px}
+.tex-tech-btns .seg-sub{font-size:10px;font-weight:700;opacity:.72}
+.calc-result{background:#fffdf9;border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:9px}
+.calc-summary{font-size:12px;color:#5f564a;margin:0;line-height:1.55;font-weight:700}
+.calc-summary b{color:var(--amber-dark)}
+.calc-big{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.calc-stat{background:#f8f5ef;border-radius:12px;padding:9px 10px;min-width:0}
+.calc-stat span{display:block;font-size:10.5px;color:var(--muted);font-weight:800}
+.calc-stat strong{font-size:19px;color:var(--amber-dark);font-variant-numeric:tabular-nums;line-height:1.35;word-break:keep-all}
+.calc-stat.green strong{color:var(--green)}
+.calc-line{font-size:12px;color:#5f564a;line-height:1.55;font-weight:700;margin:0}
+.calc-line b{color:var(--ink)}
+.calc-warn{font-size:12px;color:var(--red);font-weight:800;margin:0;line-height:1.55}
+.calc-result .progress-wrap{margin-top:0}
+.calc-pull-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.calc-pull-row .mini-btn{flex:1}
+@media(max-width:360px){.calc-grid{grid-template-columns:1fr}}
 </style></head>
 <body><div class="app">
 <header>
  <div class="brand"><div class="logo">🧶</div><div><h1>코바늘 메이트 Pro</h1><div class="sub">뜨개질에 집중하세요. 기록은 제가 할게요.</div></div></div>
- <div class="header-actions"><button class="pill" id="voiceBtn" type="button">🎙️ 음성 OFF</button><button class="pill" id="wakeBtn" type="button">☀️ 화면유지</button><button class="pill" id="dictBtn" type="button">📖 기호 사전</button></div>
+ <div class="header-actions"><button class="pill" id="voiceBtn" type="button">🎙️ 음성 OFF</button><button class="pill" id="wakeBtn" type="button">☀️ 화면유지</button><button class="pill" id="dictBtn" type="button">📖 기호 사전</button><button class="pill" id="texBtn" type="button">🧶 질감·계산</button></div>
 </header>
 <nav class="tabs">
  <button class="tab active" id="counterTabBtn" type="button">🔢 카운터</button>
@@ -333,6 +386,65 @@ header{flex-wrap:wrap}
   <p class="dict-count" id="dictCount"></p>
   <div class="dict-grid" id="dictGrid"></div>
   <div class="chart-msg hidden" id="dictEmpty">검색하거나 고른 분류에 맞는 기호가 없어요.<br>다른 낱말이나 <b>전체</b> 분류로 찾아보세요.</div>
+ </div>
+</div>
+<!-- 🧶 편물 질감 비교 · 📏 길이/단수 계산 모달 (2026-12-24 추가) -->
+<div class="modal sheet-modal hidden" id="texModal" role="dialog" aria-modal="true" aria-label="편물 질감 비교와 길이 계산기">
+ <div class="sheet">
+  <div class="sheet-head"><strong>🧶 질감 비교 · 길이 계산</strong><button class="icon-btn" id="texClose" type="button" aria-label="닫기">✕</button></div>
+  <!-- 모드 전환: 질감 비교 / 길이·단수 계산 -->
+  <div class="seg-btns" id="texModeBtns">
+   <button type="button" class="seg-btn active" id="texModeCompare" data-mode="compare">🧶 질감 비교</button>
+   <button type="button" class="seg-btn" id="texModeCalc" data-mode="calc">📏 길이·단수 계산</button>
+  </div>
+  <!-- ===== 1) 질감 미리보기 비교 ===== -->
+  <section id="texComparePane" class="tex-pane">
+   <div class="setting"><label>스와치 모양</label>
+    <div class="seg-btns" id="texShapeBtns">
+     <button type="button" class="seg-btn active" data-shape="rect">▭ 직사각</button>
+     <button type="button" class="seg-btn" data-shape="circle">⭕ 원형</button>
+    </div>
+   </div>
+   <div class="setting"><label>실 색깔 <span class="tex-color-label"><i class="tex-color-chip" id="texColorChip"></i><span id="texColorName">밀크커피</span></span></label>
+    <div class="color-palette tex-colors" id="texColors"></div>
+   </div>
+   <p class="hint" style="margin:0">아래 <b>비교 카드</b>에 고른 기법이 나란히 놓여요. 기법 버튼을 눌러 2~3개 이상 골라 결(코 높이·V자/기둥·요철·구슬)을 직접 비교해 보세요.</p>
+   <div class="tex-compare" id="texCompare"></div>
+   <div>
+    <div class="row-between"><strong class="section-title">비교에 넣을 기법</strong><span class="hint" id="texPickCount"></span></div>
+    <div class="tex-pick" id="texPick"></div>
+   </div>
+   <p class="tex-note">💡 카드의 <b>실 소모 %</b>는 같은 완성 크기(너비·길이) 기준으로 <b>긴뜨기=100%</b>와 비교한 상대값이에요. <b>이랑뜨기/고무단</b> 스와치의 ↔ 표시는 가로로 잘 늘어난다는 힌트예요.</p>
+  </section>
+  <!-- ===== 2) 코 수·게이지 기반 길이/단수 계산기 ===== -->
+  <section id="texCalcPane" class="tex-pane hidden">
+   <div class="setting"><label>뜨기 기법 — 고르면 기본 게이지가 자동으로 들어가요</label>
+    <div class="seg-btns tech-btns tex-tech-btns" id="texTechBtns"></div>
+    <p class="hint tech-hint" id="texGaugeHint" style="margin-top:7px"></p>
+   </div>
+   <div class="calc-grid">
+    <div class="setting"><label for="texStitches">코 수 (가로)</label><input id="texStitches" class="field" type="number" inputmode="numeric" min="1" step="1" value="33"><div class="hint">예: 지금 뜨는 목도리 33코</div></div>
+    <div class="setting"><label for="texTarget">목표 길이 (cm)</label><input id="texTarget" class="field" type="number" inputmode="decimal" min="1" step="1" value="180"><div class="hint">내 키보다 길게: 180cm</div></div>
+    <div class="setting"><label for="texSp10">가로 게이지 (코 / 10cm)</label><input id="texSp10" class="field" type="number" inputmode="decimal" min="0.1" step="0.1" value="12"></div>
+    <div class="setting"><label for="texRp10">세로 게이지 (단 / 10cm)</label><input id="texRp10" class="field" type="number" inputmode="decimal" min="0.1" step="0.1" value="10"></div>
+    <div class="setting"><label for="texCurRows">현재 단 수 (지금까지 뜬 단)</label><input id="texCurRows" class="field" type="number" inputmode="numeric" min="0" step="1" value="1"></div>
+    <div class="setting"><label>현재 카운터 값</label><button class="mini-btn" id="texPullBtn" type="button" style="width:100%">🔄 현재 작업 값 넣기</button></div>
+   </div>
+   <div class="row-between"><span class="hint">게이지가 다르면 숫자를 직접 고쳐 보세요.</span><button class="swatch-none" id="texGaugeReset" type="button">기본 게이지로</button></div>
+   <div class="calc-result" id="texCalcResult">
+    <p class="calc-summary" id="calcSummary"></p>
+    <div class="calc-big">
+     <div class="calc-stat"><span>예상 너비 (코 수 기준)</span><strong id="calcWidth">–</strong></div>
+     <div class="calc-stat"><span>목표까지 필요한 단 수</span><strong id="calcRows">–</strong></div>
+     <div class="calc-stat green"><span>현재 진행률</span><strong id="calcPct">–</strong></div>
+     <div class="calc-stat green"><span>현재 단의 예상 길이</span><strong id="calcCurLen">–</strong></div>
+    </div>
+    <div class="progress-wrap"><div class="progress" id="calcBar"></div></div>
+    <p class="calc-line" id="calcRemain"></p>
+    <p class="calc-warn hidden" id="calcWarn"></p>
+   </div>
+   <p class="hint">⚠️ <b>정직한 안내</b> — 기본 게이지는 중간 굵기 실·5.0mm 바늘 기준의 <b>참고값</b>이에요. 실제 완성 크기와 단 수는 <b>실 굵기·코바늘 호수·손땀 세기(장력)·무늬 반복</b>에 따라 꽤 달라져요. 10cm쯤 뜬 뒤 자로 재서 <b>가로 코 수 / 세로 단 수</b>를 바꿔 넣으면 내 손 기준으로 정확해져요.</p>
+  </section>
  </div>
 </div>
 <script>
@@ -534,8 +646,8 @@ function curPattern(){updateTarget();
 const STITCH_TOKEN_DEFS=[
  {sym:"X",val:1,names:["짧은뜨기","single crochet","short crochet","sc","X"]},
  // 코늘림·코줄임: "긴뜨기 코늘림"처럼 기법 이름이 붙어도 한 덩어리(V/A)로 읽도록 긴 이름을 함께 넣습니다
- {sym:"V",val:2,names:["짧은뜨기 코늘림","긴뜨기 코늘림","한길긴뜨기 코늘림","두길긴뜨기 코늘림","코늘림","늘림","increase","inc","V"]},
- {sym:"A",val:1,names:["짧은뜨기 코줄임","긴뜨기 코줄임","한길긴뜨기 코줄임","두길긴뜨기 코줄임","코줄임","줄임","decrease","sc2tog","dec","A"]},
+ {sym:"V",val:2,names:["짧은뜨기 코늘림","긴뜨기 코늘림","한길긴뜨기 코늘림","두길긴뜨기 코늘림","짧은뜨기코늘림","긴뜨기코늘림","한길긴뜨기코늘림","두길긴뜨기코늘림","코늘림","늘림","increase","inc","V"]},
+ {sym:"A",val:1,names:["짧은뜨기 코줄임","긴뜨기 코줄임","한길긴뜨기 코줄임","두길긴뜨기 코줄임","짧은뜨기코줄임","긴뜨기코줄임","한길긴뜨기코줄임","두길긴뜨기코줄임","코줄임","줄임","decrease","sc2tog","dec","A"]},
  {sym:"T",val:1,names:["긴뜨기","half double crochet","hdc","T"]},
  {sym:"F",val:1,names:["한길긴뜨기","double crochet","dc","F"]},
  {sym:"E",val:1,names:["두길긴뜨기","treble crochet","treble","tr","E"]},
@@ -559,8 +671,13 @@ function matchStitchTokenAt(s,i){
   const ok=item.single?part===item.name:(item.ascii?part.toLowerCase()===item.name.toLowerCase():part===item.name);
   if(!ok)continue;
   if(item.ascii){
-   const before=i>0?s[i-1]:"",after=s[i+L]||"";
-   if(/[A-Za-z]/.test(before)||/[A-Za-z]/.test(after))continue; // 영문 단어 중간에서 잘못 잡지 않기
+   // 2026-12-24 수정: 한 글자 기호(F·T·E·V·X·A…)는 붙여 쓴 기호끼리 바로 이어질 수 있으므로
+   // (예: "FV", "3EV" = 늘림 기호) 영문 단어 경계 검사를 건너뜁니다. 단, 소문자 영문 단어
+   // (sc·hdc·tr·inc…)는 예전처럼 앞뒤가 영문자가 아니어야 단어 중간에서 잘못 잡지 않습니다.
+   if(!item.single){
+    const before=i>0?s[i-1]:"",after=s[i+L]||"";
+    if(/[A-Za-z]/.test(before)||/[A-Za-z]/.test(after))continue; // 영문 단어 중간에서 잘못 잡지 않기
+   }
   }
   return item;
  }
@@ -577,9 +694,25 @@ function repeatTokenList(tokens,n){
 function parseStitchRow(text){
  if(!text||typeof text!=="string")return {count:null,tokens:null};
  // [총 N코] 같은 대괄호 메모는 빼고, 곱하기 기호를 *로 통일
- let s=text.replace(/\[[^\]]*\]/g," ").replace(/×/g,"*");
+ let s=text.replace(/×/g,"*");
+ // 2026-12-24 수정: 전각 괄호·쉼표도 일반 괄호와 같게 읽습니다. "（2X, V）×6", "X，V"
+ s=s.replace(/（/g,"(").replace(/）/g,")").replace(/，/g,",").replace(/；/g,";").replace(/：/g,":");
+ // 2026-12-24 수정: 대괄호 구분 — "[총 12코]"·"[12코]"·"[12]" 같은 합계 메모만 떼어 내고,
+ //  "[X, V] × 6"처럼 반복 묶음으로 쓴 대괄호는 소괄호로 바꿔 계산합니다.
+ //  (예전에는 대괄호 안을 통째로 지워 버려 반복 묶음이 있는 2단부터 null → 차트가 1단에서 멈췄습니다.)
+ s=s.replace(/\[([^\]]*)\]/g,(m,inner)=>{
+  if(/^\s*(?:총|합계|total)?\s*\d+\s*코\s*(?:완성|됨|입니다)?\s*$/i.test(inner))return " ";
+  if(/^\s*\d+\s*$/.test(inner))return " ";
+  return "("+inner+")";
+ });
  s=s.replace(/\)\s*x\s*(?=\d)/gi,")*");   // "(2X, V) x 6"의 소문자 x
  s=s.replace(/회\s*x\s*(?=\d)/g,"회*");
+ // 2026-12-24 추가: 끝에 붙은 합계 메모는 '셈에 더하는 코'가 아니므로 먼저 떼어 냅니다.
+ //  예) "(짧은뜨기 1코, 코늘림 1코) × 6회 (18코)" / "... = 18코" / "... → 18코" / "... (총 18코)"
+ //  이 메모를 모르고 더해 버리면 36코처럼 두 배로 계산되곤 했습니다.
+ s=s.replace(/[\(（]\s*(?:총|합계|total)?\s*\d+\s*코\s*(?:완성|됨|입니다)?\s*[\)）]\s*$/i," ");
+ s=s.replace(/[\(（]\s*\d+\s*[\)）]\s*$/," "); // "... × 6회 (18)" 같은 꼬리 합계
+ s=s.replace(/(?:=|→|⇒|->|=>)\s*\d+\s*코?\s*$/," ");
  const items=[];let i=0;
  const push=it=>items.push(it);
  const skipWs=()=>{while(i<s.length&&/\s/.test(s[i]))i++};
@@ -610,29 +743,60 @@ function parseStitchRow(text){
    const asciiStart=/^[A-Za-z]/.test(mm);
    if(!asciiStart||! /[A-Za-z]/.test(after)){
     i+=mm.length;skipWs();
+    // 2026-12-24 수정: 매직링은 사슬 길이가 아니라 '둥근 고리'라서 뒤의 숫자를 먹지 않습니다.
+    //  "매직링 12코" → 12코를 세는 코로 읽습니다(예전에는 12를 지워 버려 null이 됐음).
+    const isRing=/^(?:매직링|magic\s*ring|MR)/i.test(mm);
     // "사슬 13코"는 사슬 길이(0)로 보지만, "사슬에 3코 몰아넣기"의 3코는 세는 코라서 먹지 않습니다
-    if(!/에$/.test(mm)&&readDigits()!=null)eatUnit();
-    skipWs();skipParenNote();
+    if(!isRing&&!/에$/.test(mm)&&readDigits()!=null)eatUnit();
+    skipWs();
+    // 2026-12-24 추가: "기둥코 3코(첫 한길긴뜨기)"처럼 괄호에 '첫 코'라고 적힌 기둥코는
+    //  기둥코가 첫 한 코(1코) 역할을 하므로 1코로 셉니다. (그래니 스퀘어 1단=12코, 예전에는 11코로 셈)
+    if(/^기둥코/.test(mm)){
+     const mFirst=s.slice(i).match(/^\(\s*첫[^\)]*\)/);
+     if(mFirst){
+      let found=null;
+      for(let k=0;k<mFirst[0].length;k++){const f=matchStitchTokenAt(mFirst[0],k);if(f&&f.def.val>0){found=f;break}}
+      if(found){i+=mFirst[0].length;push({type:"SYM",sym:found.def.sym,val:found.def.val,count:1});continue}
+     }
+    }
+    skipParenNote();
     push({type:"SKIP"});continue;
    }
   }
   // 코 기호/이름이 먼저면: "짧은뜨기 2코", "X", "V 6회"
   const tk=matchStitchTokenAt(s,i);
   if(tk){
-   i+=tk.name.length;skipWs();
+   // 2026-12-24 수정: 바로 붙어 있는 한 글자 기호들을 한 묶음으로 읽습니다.
+   //  "FV"(한길긴뜨기 늘림) = F 1 + V 1 = 3코, "FV×6" = 3코×6 = 18코, "TV" = T 1 + V 1 = 3코
+   const group=[tk];
+   i+=tk.name.length;
+   if(tk.name.length===1){
+    while(group.length<4&&i<s.length){const nx=matchStitchTokenAt(s,i);if(!nx||nx.name.length!==1)break;group.push(nx);i+=nx.name.length}
+   }
+   skipWs();
    let n=1;
    const mark=i;
    if(s[i]==="*"){i++;skipWs()}
    const d=readDigits();
    if(d!=null){n=d;eatUnit()}else i=mark;
-   push({type:"SYM",sym:tk.def.sym,val:tk.def.val,count:n});
+   for(const g of group)push({type:"SYM",sym:g.def.sym,val:g.def.val,count:n});
    continue;
   }
-  // 숫자로 시작: "2X", "6V", "10코", "6회"
+  // 숫자로 시작: "2X", "6V", "10코", "6회", "3FV"(F·V 세 번)
   if(/\d/.test(ch)){
    const n=readDigits();skipWs();
    const tk2=matchStitchTokenAt(s,i);
-   if(tk2){i+=tk2.name.length;eatUnit();push({type:"SYM",sym:tk2.def.sym,val:tk2.def.val,count:n});continue}
+   if(tk2){
+    // 숫자 뒤에 붙은 한 글자 기호 묶음도 같은 횟수만큼 셉니다: "3FV" = F 3 + V 3 = 9코
+    const group=[tk2];
+    i+=tk2.name.length;
+    if(tk2.name.length===1){
+     while(group.length<4&&i<s.length){const nx=matchStitchTokenAt(s,i);if(!nx||nx.name.length!==1)break;group.push(nx);i+=nx.name.length}
+    }
+    eatUnit();
+    for(const g of group)push({type:"SYM",sym:g.def.sym,val:g.def.val,count:n});
+    continue;
+   }
    const before=lastSig();
    if(before&&before.type==="RP"){ // "(그룹) 6회"도 반복으로 봅니다
     eatUnit();push({type:"MUL",count:n});continue;
@@ -682,13 +846,17 @@ function parseStitchRow(text){
 }
 function patternStitches(text){
  if(!text||typeof text!=="string")return null;
- // 1) 명시적 합계가 있으면 그것이 최우선
+ // 1) 명시적 합계가 있으면 그것이 최우선 — "[총 12코]" 뿐 아니라 "(총 12코)", "(12코)", "= 12코", "→ 12코"도
  const m=text.match(/총\s*(\d+)\s*코/);if(m)return +m[1];
+ const mP=text.match(/[\(（]\s*(?:합계|total)?\s*(\d+)\s*코\s*[\)）]\s*$/i);if(mP)return +mP[1];
+ const mE=text.match(/(?:=|→|⇒|->|=>)\s*(\d+)\s*코?\s*$/);if(mE)return +mE[1];
  // 2) 도트 도안(A3 B5 ...)
  if(/^\s*([A-L]\d+\s*)+$/.test(text))return [...text.matchAll(/[A-L](\d+)/g)].reduce((a,b)=>a+ +b[1],0);
  // 3) 애매한 범위·반복 표현은 거르기 (엉뚱한 목표를 만들지 않기 위해)
  if(/(\d+\s*[~～\-–]\s*\d+|\d+\s*[~～]\s*\d+)\s*(단|줄|코)/.test(text))return null;
- if(/반복/.test(text))return null;
+ // 2026-12-24 수정: "반복"이라는 말이 있어도 "×6"·"6회"처럼 몇 번인지 숫자가 있으면 계산합니다.
+ //  예) "(X, V) × 6회 반복" → 18코 OK / "(2코, 줄임 1코) 반복 후 오므리기" → 횟수가 없어 null
+ if(/반복/.test(text)&&!/(?:×|\*|x)\s*\d+|\d+\s*(?:회|번)/i.test(text))return null;
  // 4) 반복식 계산
  const res=parseStitchRow(text);
  return res.count!=null?res.count:null;
@@ -1469,7 +1637,14 @@ function patternToChart(patterns){
   rows.push({total,tokens,num:i+1});
  }
  if(!rows.length)return {svg:"",message:"이 도안 글에서는 코수를 읽을 수 없어 차트로 그리지 못했어요."};
- const message=stoppedAt?`${stoppedAt}단부터는 코수를 읽을 수 없어 ${rows.length}단까지만 그렸어요.`:"";
+ // 2026-12-24: 못 읽은 단이 있으면 '몇 단의 어떤 글'이 문제인지 짧게 보여 줍니다.
+ //  예) "2단부터는 코수를 읽을 수 없어 1단까지만 그렸어요. (2단 '...' 표기를 읽지 못했어요 — ...)"
+ let message="";
+ if(stoppedAt){
+  const bad=String(arr[stoppedAt-1].text||"").replace(/\s+/g," ").trim();
+  const short=bad.length>24?bad.slice(0,24)+"…":bad;
+  message=`${stoppedAt}단부터는 코수를 읽을 수 없어 ${rows.length}단까지만 그렸어요. (${stoppedAt}단 '${short}' 표기를 읽지 못했어요 — '짧은뜨기 2코, 코늘림 1코'처럼 코 이름과 수를 적거나 끝에 '(총 12코)'를 붙여 보세요.)`;
+ }
  if(rows.length>60)return {svg:"",message:"단수가 너무 많아 차트로 그리기 어려워요.",count:rows.length};
  const hasIncDec=rows.some(r=>r.tokens&&r.tokens.some(t=>t==="V"||t==="A"||t==="W"||t==="M"));
  const allSame=rows.length>1&&rows.every(r=>r.total===rows[0].total);
@@ -1831,6 +2006,518 @@ async function applyGenerated(append){
  closeShapeModal();tab("pattern");
 }
 
+// ============================================================
+// 🧶 편물 질감 미리보기 비교 & 📏 코 수·게이지 길이/단수 계산기 (2026-12-24 추가)
+// ------------------------------------------------------------
+// 이 부분은 크게 네 덩어리입니다.
+//   1) TEXTURE_TECHS/TEXTURE_IDS : 기법 6가지 데이터(이름·기호·기본 게이지·특징·용도)
+//   2) 텍스처 SVG 그리기         : 기법마다 실제 편물 결을 SVG로 흉내 내는 함수들
+//        (짧은뜨기 V결 / 긴뜨기·한길·두길 기둥 / 이랑·고무단 세로 골 / 구슬 팝콘)
+//   3) gaugeCalc()               : 순수 계산 함수 — 코 수·게이지로 너비·필요 단 수·진행률
+//   4) texUI + render 함수들     : 모달 화면(비교 카드·토글·계산 결과)을 그리고 갱신
+// 버튼 클릭 같은 이벤트 연결은 아래 '// ---------- 이벤트 ----------' 절에 모아 두었습니다.
+// ============================================================
+
+// ---------- 1) 기법 6가지 데이터 ----------
+// g.sp10: 가로 게이지(10cm에 몇 코) — 중간 굵기 실 + 모사용 5.0mm 바늘 기준 '참고값'
+// g.rp10: 세로 게이지(10cm에 몇 단)
+// thick/stretch/use: 카드에 한눈에 보여 줄 짧은 특성 (두께감·신축성·추천 용도)
+// yarnPct: 같은 완성 크기를 뜰 때 드는 실 양의 상대값 (긴뜨기=100% 기준)
+// feel: 결을 말로 짧게 설명한 문장
+const TEXTURE_TECHS={
+ sc:{id:"sc",name:"짧은뜨기",sym:"X",sub:"X · sc",g:{sp10:14,rp10:16},
+  feel:"낮고 촘촘한 V결, 탱탱해요",thick:"촘촘·얇음",stretch:"보통",yarnPct:115,use:"수세미·인형"},
+ hdc:{id:"hdc",name:"긴뜨기",sym:"T",sub:"T · hdc",g:{sp10:12,rp10:10},
+  feel:"V결 위로 기둥이 반쯤 올라와요",thick:"중간",stretch:"보통",yarnPct:100,use:"목도리·모자"},
+ dc:{id:"dc",name:"한길긴뜨기",sym:"F",sub:"F · dc",g:{sp10:11,rp10:8},
+  feel:"키 큰 기둥에 사선 감기 결",thick:"가벼움",stretch:"좋음",yarnPct:90,use:"목도리·담요"},
+ tr:{id:"tr",name:"두길긴뜨기",sym:"E",sub:"E · tr",g:{sp10:9,rp10:6},
+  feel:"가장 길고 성근 기둥, 사이가 비어 보여요",thick:"얇음·성김",stretch:"좋음",yarnPct:80,use:"목도리·숄"},
+ rib:{id:"rib",name:"이랑뜨기/고무단",sym:"≋",sub:"BLO 리브 · 고무단",g:{sp10:12,rp10:12},
+  feel:"세로 골이 도드라지고 가로로 쫙 늘어나요",thick:"도톰",stretch:"아주 좋음",yarnPct:110,use:"목도리·고무단",
+  gaugeNote:"이랑뜨기는 잡아당기면 폭이 훨씬 넓어져요. 느슨하게 뜬 폭 기준으로 넣어 보세요."},
+ bobble:{id:"bobble",name:"구슬무늬",sym:"●",sub:"bobble · popcorn",g:{sp10:12,rp10:11},
+  feel:"촘촘한 바탕 위 동그란 방울이 솟아요",thick:"도톰·입체",stretch:"적음",yarnPct:125,use:"가방·쿠션"}
+};
+// 화면에 보여 줄 순서(비교 카드·선택 버튼·계산기 기법 버튼 모두 이 순서를 씁니다)
+const TEXTURE_IDS=["sc","hdc","dc","tr","rib","bobble"];
+function textureOf(id){return TEXTURE_TECHS[id]||null}
+
+// ---------- 2) 실 색 도우미 ----------
+// 고른 실 색 하나로 '기본색·밝은 부분·그늘·바탕 골'을 만들어 입체감 있는 편물을 그립니다.
+function hexToRgb(hex){
+ const h=String(hex||"").replace("#","");
+ const s=h.length===3?h.split("").map(c=>c+c).join(""):h;
+ if(!/^[0-9a-fA-F]{6}$/.test(s))return null;
+ return [parseInt(s.slice(0,2),16),parseInt(s.slice(2,4),16),parseInt(s.slice(4,6),16)];
+}
+function rgbToHex(r,g,b){const f=v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0");return "#"+f(r)+f(g)+f(b)}
+// a색에서 b색 쪽으로 t(0~1) 비율만큼 섞은 색. (t가 작으면 a 그대로, 1이면 b)
+function mixYarn(a,b,t){
+ const A=hexToRgb(a)||[201,164,124],B=hexToRgb(b)||[255,255,255];
+ return rgbToHex(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,A[2]+(B[2]-A[2])*t);
+}
+// 실 색 → 그리기용 색 묶음(tones). 어두운 쪽은 검정이 아니라 짙은 갈색(#2a1b10)으로 섞어
+// 크림빛 배경 위에서도 실처럼 따뜻하게 보이게 합니다.
+function yarnTones(color){
+ const base=hexToRgb(color)?String(color).toLowerCase():"#c9a47c";
+ return {
+  base,                                     // 실 기본색
+  light:mixYarn(base,"#fff8ec",0.42),       // 실 윗면의 밝은 부분
+  dark:mixYarn(base,"#2a1b10",0.34),        // 실 그늘·윤곽선
+  deep:mixYarn(base,"#24170e",0.62),        // 코 사이 바탕(어두운 골)
+  edge:mixYarn(base,"#2a1b10",0.25)         // 스와치 테두리
+ };
+}
+// 색 묶음(tones)을 받아 '한 가닥 실'처럼 그리는 layers(경로 문자열 배열)를
+// 한 번에 묶어 그립니다. layer 하나마다 path를 3겹(어두운 윤곽 → 기본색 → 밝은 중심선)으로
+// 그리는데, 경로를 하나하나 따로 만들지 않고 한 <path>에 모아 넣어 SVG가 가볍고 빠릅니다.
+//   spec 예: [{key:"main", w:4.4}] → layers.main 배열을 굵기 4.4px 실로 그립니다.
+function texStroke(d,col,w,op){
+ return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${op!=null?` opacity="${op}"`:""}/>`;
+}
+function texPack(layers,t,spec){
+ return spec.map(s=>{
+  const arr=layers[s.key];if(!arr||!arr.length)return "";
+  const d=arr.join(" ");
+  let g=texStroke(d,t.dark,(s.w+2.2).toFixed(2))+texStroke(d,t.base,s.w.toFixed(2));
+  if(s.hi!==false)g+=texStroke(d,t.light,Math.max(0.9,s.w*0.3).toFixed(2),0.8);
+  return g;
+ }).join("");
+}
+// 원/타원 하나를 path 문자열로 만듭니다(여러 개를 한 <path>에 모아 그리려고).
+// 호(arc) 명령 a rx,ry 0 1,0 지름,0 을 두 번 이어 붙이면 온전한 원이 됩니다.
+function texCircleD(cx,cy,r){
+ return `M${(cx-r).toFixed(1)},${cy.toFixed(1)} a${r.toFixed(1)},${r.toFixed(1)} 0 1,0 ${(2*r).toFixed(1)},0 a${r.toFixed(1)},${r.toFixed(1)} 0 1,0 ${(-2*r).toFixed(1)},0 Z`;
+}
+function texEllipseD(cx,cy,rx,ry){
+ return `M${(cx-rx).toFixed(1)},${cy.toFixed(1)} a${rx.toFixed(1)},${ry.toFixed(1)} 0 1,0 ${(2*rx).toFixed(1)},0 a${rx.toFixed(1)},${ry.toFixed(1)} 0 1,0 ${(-2*rx).toFixed(1)},0 Z`;
+}
+
+// ---------- 2-1) 기법별 결 그리기 (모두 좌표 0~W, 0~H 안에 채웁니다) ----------
+
+// ① 짧은뜨기(sc): 낮고 촘촘한 V자 코. 한 줄 높이 15px로 가장 낮고,
+//    윗줄이 아랫줄 사이에 반 코씩 엇갈려 끼어드는 실제 짧은뜨기 배열을 흉내 냅니다.
+function texScBody(W,H,t){
+ const L={main:[]};const w=14,h=15,sw=4.2;
+ const rows=Math.ceil((H+12)/h);
+ for(let r=-1;r<=rows;r++){            // 아래 줄 → 윗줄 순서로 그려서 윗줄이 아랫줄을 살짝 덮음
+  const yTop=H+4-(r+1)*h;             // 이 줄 V자 윗부분의 y좌표
+  const off=(r%2===0)?0:w/2;          // 짝수 줄/홀수 줄을 반 코씩 엇갈리게
+  const yb=yTop+h*0.72;               // V자 밑바닥(코 밑) y
+  for(let c=-1;c<=Math.ceil(W/w)+1;c++){
+   const cx=c*w+off+w*0.5;            // 이 코의 가운데 x
+   // V자 두 팔: (왼위→밑) 과 (오른위→밑)
+   L.main.push(`M${(cx-w*0.36).toFixed(1)},${(yTop+1.5).toFixed(1)} L${cx.toFixed(1)},${yb.toFixed(1)} M${(cx+w*0.36).toFixed(1)},${(yTop+1.5).toFixed(1)} L${cx.toFixed(1)},${yb.toFixed(1)}`);
+   // 각 단 윗면의 둥근 가로 고리: 이웃 코끼리 이어져 한 줄로 지그재그 땋은 머리처럼 보입니다
+   L.main.push(`M${(cx-w*0.48).toFixed(1)},${(yTop+1.2).toFixed(1)} Q${cx.toFixed(1)},${(yTop-1.6).toFixed(1)} ${(cx+w*0.48).toFixed(1)},${(yTop+1.2).toFixed(1)}`);
+  }
+ }
+ return texPack(L,t,[{key:"main",w:sw}]);
+}
+
+// ② 긴뜨기(hdc): 짧은뜨기보다 높은(20px) 기둥 하나 + 기둥을 한 번 감은 사선 이랑,
+//    맨 위에는 살짝 둥근 가로 고리(윗면)가 얹힌 모양.
+function texHdcBody(W,H,t){
+ const L={main:[],thin:[]};const w=15,h=20,sw=4.1;
+ const rows=Math.ceil((H+14)/h);
+ for(let r=-1;r<=rows;r++){
+  const yTop=H+4-(r+1)*h;
+  const off=(r%2===0)?0:w/2;
+  for(let c=-1;c<=Math.ceil(W/w)+1;c++){
+   const cx=c*w+off+w*0.5;
+   // 기둥(살짝 오른쪽으로 기움)
+   L.main.push(`M${cx.toFixed(1)},${(yTop+1).toFixed(1)} L${(cx+1.2).toFixed(1)},${(yTop+h*0.86).toFixed(1)}`);
+   // 기둥을 한 번 감고 올라간 사선 이랑(가느다란 실이라 하이라이트 생략)
+   L.thin.push(`M${(cx-3).toFixed(1)},${(yTop+h*0.30).toFixed(1)} L${(cx+3.6).toFixed(1)},${(yTop+h*0.42).toFixed(1)}`);
+   // 맨 위 가로 고리(윗면이 둥글게 보이는 부분)
+   L.main.push(`M${(cx-w*0.42).toFixed(1)},${(yTop+2).toFixed(1)} Q${cx.toFixed(1)},${(yTop-2.5).toFixed(1)} ${(cx+w*0.42).toFixed(1)},${(yTop+2).toFixed(1)}`);
+  }
+ }
+ return texPack(L,t,[{key:"main",w:sw},{key:"thin",w:2.6,hi:false}]);
+}
+
+// ③ 한길긴뜨기(dc): 한 줄 높이 27px의 키 큰 기둥. 기둥을 감고 도는 사선 이랑이 두 줄,
+//    가로 코 간격(14.5px)은 좁아서 위아래로 길쭉한 결이 살아납니다.
+function texDcBody(W,H,t){
+ const L={main:[],thin:[]};const w=14.5,h=27,sw=4.0;
+ const rows=Math.ceil((H+18)/h);
+ for(let r=-1;r<=rows;r++){
+  const yTop=H+5-(r+1)*h;
+  const off=(r%2===0)?0:w/2;
+  for(let c=-1;c<=Math.ceil(W/w)+1;c++){
+   const cx=c*w+off+w*0.5;
+   L.main.push(`M${cx.toFixed(1)},${(yTop+1).toFixed(1)} L${(cx+1.4).toFixed(1)},${(yTop+h*0.9).toFixed(1)}`);
+   // 사선 이랑 두 줄 (기둥을 감고 올라가는 결)
+   L.thin.push(`M${(cx-4).toFixed(1)},${(yTop+h*0.30).toFixed(1)} L${(cx+4).toFixed(1)},${(yTop+h*0.43).toFixed(1)} M${(cx-4).toFixed(1)},${(yTop+h*0.60).toFixed(1)} L${(cx+4).toFixed(1)},${(yTop+h*0.73).toFixed(1)}`);
+   L.main.push(`M${(cx-w*0.42).toFixed(1)},${(yTop+2).toFixed(1)} Q${cx.toFixed(1)},${(yTop-2.5).toFixed(1)} ${(cx+w*0.42).toFixed(1)},${(yTop+2).toFixed(1)}`);
+  }
+ }
+ return texPack(L,t,[{key:"main",w:sw},{key:"thin",w:2.7,hi:false}]);
+}
+
+// ④ 두길긴뜨기(tr): 한 줄 높이 36px로 가장 길고, 코 간격도 18px로 넓으며 실도 조금
+//    가늘게(3.8px) 그려 기둥 사이 바탕(어두운 골)이 보이는 '성근' 결을 표현합니다.
+function texTrBody(W,H,t){
+ const L={main:[],thin:[]};const w=18,h=36,sw=3.8;
+ const rows=Math.ceil((H+20)/h);
+ for(let r=-1;r<=rows;r++){
+  const yTop=H+6-(r+1)*h;
+  const off=(r%2===0)?0:w/2;
+  for(let c=-1;c<=Math.ceil(W/w)+1;c++){
+   const cx=c*w+off+w*0.5;
+   L.main.push(`M${cx.toFixed(1)},${(yTop+1).toFixed(1)} L${(cx+1.6).toFixed(1)},${(yTop+h*0.9).toFixed(1)}`);
+   // 실을 두 번 감아 생기는 사선 이랑 세 줄
+   L.thin.push(`M${(cx-4.2).toFixed(1)},${(yTop+h*0.22).toFixed(1)} L${(cx+4.4).toFixed(1)},${(yTop+h*0.32).toFixed(1)} M${(cx-4.2).toFixed(1)},${(yTop+h*0.46).toFixed(1)} L${(cx+4.4).toFixed(1)},${(yTop+h*0.56).toFixed(1)} M${(cx-4.2).toFixed(1)},${(yTop+h*0.70).toFixed(1)} L${(cx+4.4).toFixed(1)},${(yTop+h*0.80).toFixed(1)}`);
+   L.main.push(`M${(cx-w*0.4).toFixed(1)},${(yTop+2).toFixed(1)} Q${cx.toFixed(1)},${(yTop-2).toFixed(1)} ${(cx+w*0.4).toFixed(1)},${(yTop+2).toFixed(1)}`);
+  }
+ }
+ return texPack(L,t,[{key:"main",w:sw},{key:"thin",w:2.4,hi:false}]);
+}
+
+// ⑤ 이랑뜨기/고무단(rib): 가로 코가 세로로 쌓여 만든 '볼록한 이랑(짝수 칸)'과
+//    그 사이로 들어간 '오목한 골(홀수 칸)'이 번갈아 서는 세로 골 결.
+function texRibBody(W,H,t){
+ const bg=[],sh=[],L={main:[],thin:[]};
+ const w=22,segH=10.5; // 이랑 하나 폭 22px, 가로 코 하나 높이 10.5px
+ const cols=Math.ceil(W/w)+1;
+ for(let c=-1;c<=cols;c++){
+  const cx=c*w+w*0.5;
+  const raised=(c%2===0); // 짝수 칸 = 볼록 이랑, 홀수 칸 = 오목 골
+  // 모든 칸 뒤에 어두운 세로 바탕을 깔아 골을 깊게 보이게 함
+  bg.push(`M${cx},${H+4} L${cx},-4`);
+  for(let y=H+3;y>=-13;y-=segH){
+   if(raised){
+    // 볼록 이랑: 아래쪽 그늘을 먼저 깔고, 그 위에 도톰한 가로 캡슐을 겹쳐 쌓음
+    sh.push(`M${(cx-w*0.36).toFixed(1)},${(y+3.2).toFixed(1)} Q${cx},${(y-1.6).toFixed(1)} ${(cx+w*0.36).toFixed(1)},${(y+3.2).toFixed(1)}`);
+    L.main.push(`M${(cx-w*0.36).toFixed(1)},${(y+1).toFixed(1)} Q${cx},${(y-4.4).toFixed(1)} ${(cx+w*0.36).toFixed(1)},${(y+1).toFixed(1)}`);
+   }else{
+    // 오목한 골: 좁고 살짝 움푹 들어간 어두운 한 가닥
+    L.thin.push(`M${(cx-1.8).toFixed(1)},${(y+1).toFixed(1)} Q${cx},${(y-1.5).toFixed(1)} ${(cx+1.8).toFixed(1)},${(y+1).toFixed(1)}`);
+   }
+  }
+ }
+ return texStroke(bg.join(" "),t.deep,7,0.5)
+  +texStroke(sh.join(" "),t.dark,8.2,0.6)
+  +texPack(L,t,[{key:"thin",w:3.4},{key:"main",w:7.2}]);
+}
+// 이랑뜨기 스와치 안에 그리는 '가로로 늘어남' 힌트 배지(↔ 늘어남).
+// 신축성이 가장 좋은 기법이라 결 그림만으로는 전달이 약해서 글자 배지를 겹쳐 넣습니다.
+function texStretchHint(shape,cx,H){
+ const y=shape==="circle"?H-22:H-14;
+ const w=shape==="circle"?64:80;
+ return `<g class="tex-stretch-hint">`+
+  `<rect x="${(cx-w/2).toFixed(1)}" y="${(y-8).toFixed(1)}" width="${w}" height="16" rx="8" fill="rgba(32,22,12,.66)"/>`+
+  `<text x="${cx}" y="${(y+0.5).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="9" font-weight="800" fill="#fff8ec" font-family="-apple-system,Apple SD Gothic Neo,sans-serif">↔ 늘어남</text>`+
+  `</g>`;
+}
+
+// ⑥ 구슬무늬(bobble): 바탕은 가느다란 짧은뜨기 V결(조금 어둡게), 그 위에 둥근 알갱이
+//    4개가 뭉친 팝콘 방울이 두 줄마다 엇갈려 솟아 있는 입체 결.
+function texBobbleBody(W,H,t){
+ const back={ // 바탕 V결은 deep 쪽으로 28% 섞어 한 단 어둡게 → 앞에 솟은 구슬이 도드라짐
+  base:mixYarn(t.base,t.deep,0.28),light:mixYarn(t.light,t.deep,0.36),
+  dark:mixYarn(t.dark,t.deep,0.22),deep:t.deep,edge:t.edge
+ };
+ // ① 바탕 V결
+ const L={main:[]};const w=13,h=13;
+ const rows=Math.ceil((H+10)/h);
+ for(let r=-1;r<=rows;r++){
+  const yTop=H+4-(r+1)*h;
+  const off=(r%2===0)?0:w/2;
+  const yb=yTop+h*0.78;
+  for(let c=-1;c<=Math.ceil(W/w)+1;c++){
+   const cx=c*w+off+w*0.5;
+   L.main.push(`M${(cx-w*0.4).toFixed(1)},${yTop.toFixed(1)} L${cx.toFixed(1)},${yb.toFixed(1)} M${(cx+w*0.4).toFixed(1)},${yTop.toFixed(1)} L${cx.toFixed(1)},${yb.toFixed(1)}`);
+  }
+ }
+ const bg=texPack(L,back,[{key:"main",w:3.2}]);
+ // ② 구슬 방울: 부품(그림자·윤곽·기본·하이라이트·골)별로 한 path에 모두 모아 그립니다.
+ const shadow=[],dark=[],base=[],light=[],creases=[];
+ const cols=Math.ceil(W/28)+1;
+ for(let br=-1;br<=Math.ceil(H/36)+1;br++){
+  const y=H+4-(br+0.55)*36;
+  const off=(br%2===0)?0:14; // 한 줄 걸러 반 칸(14px) 엇갈림
+  for(let bc=-1;bc<=cols;bc++){
+   const cx=bc*28+off+8,cy=y;
+   shadow.push(texEllipseD(cx,cy+5.2,10.8,5.2)); // 방울 아래 그림자
+   // 알갱이 4개의 위치: [dx, dy, 반지름] (왼·오른·위·아래)
+   const lobes=[[-4.4,-2.6,6.5],[4.4,-2.6,6.5],[0,-6.0,6.3],[0,2.6,6.9]];
+   for(const [dx,dy,r] of lobes){
+    dark.push(texCircleD(cx+dx,cy+dy,r+1.4));      // 어두운 윤곽
+    base.push(texCircleD(cx+dx,cy+dy,r));          // 실 기본색
+    light.push(texEllipseD(cx+dx-1.2,cy+dy-1.8,r*0.44,r*0.3)); // 왼쪽 위 밝은 타원
+   }
+   creases.push(`M${(cx-5).toFixed(1)},${(cy-1).toFixed(1)} Q${cx.toFixed(1)},${(cy+1.6).toFixed(1)} ${(cx+5).toFixed(1)},${(cy-1).toFixed(1)}`);
+  }
+ }
+ return bg+
+  `<path d="${shadow.join(" ")}" fill="${t.deep}" opacity=".72"/>`+
+  `<path d="${dark.join(" ")}" fill="${t.dark}"/>`+
+  `<path d="${base.join(" ")}" fill="${t.base}"/>`+
+  `<path d="${light.join(" ")}" fill="${t.light}" opacity=".85"/>`+
+  texStroke(creases.join(" "),t.dark,1.5,0.5);
+}
+
+// ---------- 2-2) 스와치 SVG 완성 ----------
+// svg 안의 clipPath·gradient id는 문서 전체에서 겹치면 안 되므로 부를 때마다 번호를 붙입니다.
+let texSvgSeq=0;
+// textureSwatchSVG(기법id, {shape:"rect"|"circle", color:"#rrggbb"}) → 완성된 <svg> 문자열
+function textureSwatchSVG(id,opts){
+ const o=opts||{};
+ const t=TEXTURE_TECHS[id]||TEXTURE_TECHS.sc; // 모르는 id면 짧은뜨기로 안전하게
+ const shape=o.shape==="circle"?"circle":"rect";
+ const color=hexToRgb(o.color)?String(o.color).toLowerCase():"#c9a47c";
+ const tones=yarnTones(color);
+ const W=shape==="circle"?124:120, H=shape==="circle"?124:140;
+ const cx=W/2, cy=shape==="circle"?62:H/2;
+ const uid="tx"+((texSvgSeq=(texSvgSeq+1)%1000000).toString(36));
+ let body="";
+ if(t.id==="sc")body=texScBody(W,H,tones);
+ else if(t.id==="hdc")body=texHdcBody(W,H,tones);
+ else if(t.id==="dc")body=texDcBody(W,H,tones);
+ else if(t.id==="tr")body=texTrBody(W,H,tones);
+ else if(t.id==="rib")body=texRibBody(W,H,tones)+texStretchHint(shape,cx,H);
+ else if(t.id==="bobble")body=texBobbleBody(W,H,tones);
+ // 모양별 잘라 내는 영역: 직사각은 둥근 모서리 사각형, 원형은 반지름 58px 원
+ const clip=shape==="circle"
+  ? `<circle cx="${cx}" cy="${cy}" r="58"/>`
+  : `<rect x="2" y="2" width="${W-4}" height="${H-4}" rx="12"/>`;
+ // 테두리(윤곽)와 안쪽 얇은 밝은 선
+ const border=shape==="circle"
+  ? `<circle cx="${cx}" cy="${cy}" r="58" fill="none" stroke="${tones.edge}" stroke-width="3.5"/><circle cx="${cx}" cy="${cy}" r="55.2" fill="none" stroke="${tones.light}" stroke-width="1" opacity=".45"/>`
+  : `<rect x="2" y="2" width="${W-4}" height="${H-4}" rx="12" fill="none" stroke="${tones.edge}" stroke-width="3.5"/><rect x="4.2" y="4.2" width="${W-8.4}" height="${H-8.4}" rx="10" fill="none" stroke="${tones.light}" stroke-width="1" opacity=".4"/>`;
+ return `<svg class="tex-swatch-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escHtml(t.name)} 편물 질감 예시" data-tech="${t.id}" data-shape="${shape}" data-color="${color}" xmlns="http://www.w3.org/2000/svg">`+
+  `<defs><clipPath id="${uid}-clip">${clip}</clipPath>`+
+  `<linearGradient id="${uid}-sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient></defs>`+
+  `<g clip-path="url(#${uid}-clip)"><rect width="${W}" height="${H}" fill="${tones.deep}"/>${body}<rect width="${W}" height="${H}" fill="url(#${uid}-sheen)"/></g>`+
+  border+`</svg>`;
+}
+
+// ---------- 3) 길이·단수 계산 (순수 계산 함수) ----------
+// 숫자 도우미: 0보다 큰 유한한 숫자만 통과, 빈값/0/음수/글자는 null.
+function texPosNum(v){
+ if(v===null||v===undefined)return null;
+ if(typeof v==="string"&&v.trim()==="")return null;
+ const n=Number(v);
+ return isFinite(n)&&n>0?n:null;
+}
+// 현재 단 수처럼 '0도 맞는' 입력: 빈값·음수·글자는 0으로, 소수는 버림.
+function texNonNegInt(v){
+ if(v===null||v===undefined)return 0;
+ if(typeof v==="string"&&v.trim()==="")return 0;
+ const n=Number(v);
+ if(!isFinite(n)||n<=0)return 0;
+ return Math.floor(n);
+}
+const texRound1=v=>Math.round(v*10)/10;
+function defaultGauge(techId){
+ const t=TEXTURE_TECHS[techId]||TEXTURE_TECHS.hdc;
+ return {sp10:t.g.sp10,rp10:t.g.rp10};
+}
+// gaugeCalc({tech, stitches, sp10, rp10, targetCm, curRows}) → 계산 결과
+//   - stitches: 코 수, sp10: 가로 게이지(코/10cm), rp10: 세로 게이지(단/10cm)
+//   - targetCm: 목표 길이(cm), curRows: 지금까지 뜬 단 수
+//   - sp10/rp10을 아예 넘기지 않으면(undefined) 그 기법의 기본 게이지를 씁니다.
+//     (""나 0을 넘기면 '잘못 입력'으로 보고 오류를 돌려줍니다 — 빈칸 방어)
+// 계산 공식:
+//   예상 너비(cm)  = 코 수 ÷ (10cm당 코 수) × 10
+//   필요한 단 수   = 올림( 목표 길이 ÷ 10 × 10cm당 단 수 )
+//   현재 길이(cm)  = 현재 단 수 ÷ (10cm당 단 수) × 10
+//   진행률(%)     = 현재 단 수 ÷ 필요한 단 수 × 100
+function gaugeCalc(inp){
+ const src=(inp&&typeof inp==="object")?inp:{};
+ const techId=TEXTURE_TECHS[src.tech]?src.tech:"hdc"; // 모르는 기법이면 기본 긴뜨기
+ const t=TEXTURE_TECHS[techId];
+ const has=k=>Object.prototype.hasOwnProperty.call(src,k)&&src[k]!==undefined;
+ const sp10=has("sp10")?texPosNum(src.sp10):t.g.sp10;
+ const rp10=has("rp10")?texPosNum(src.rp10):t.g.rp10;
+ const stitches=texPosNum(src.stitches);
+ const targetCm=texPosNum(src.targetCm);
+ const curRows=texNonNegInt(src.curRows);
+ const errors=[];
+ if(stitches==null)errors.push("코 수를 1 이상의 숫자로 넣어 주세요.");
+ if(sp10==null)errors.push("가로 게이지(10cm당 코 수)를 0보다 크게 넣어 주세요.");
+ if(rp10==null)errors.push("세로 게이지(10cm당 단 수)를 0보다 크게 넣어 주세요.");
+ if(targetCm==null)errors.push("목표 길이(cm)를 0보다 크게 넣어 주세요.");
+ const base={tech:techId,techName:t.name,stitches,targetCm,sp10,rp10,curRows};
+ if(errors.length){
+  return Object.assign(base,{ok:false,errors,message:errors.join(" "),
+   widthCm:null,widthRaw:null,rowsNeeded:null,rowsRaw:null,curLengthCm:null,curLengthRaw:null,
+   progressPct:null,progressRaw:null,remainingRows:null,remainingCm:null,overCm:null,over:false});
+ }
+ const widthRaw=stitches/sp10*10;                          // 예상 너비(cm)
+ const rowsRaw=targetCm*rp10/10;                           // 필요한 단 수(소수)
+ const rowsNeeded=Math.ceil(rowsRaw-1e-9);                 // 아주 작은 오차(1e-9)를 빼고 올림 → 144.0000001 같은 값 방어
+ const curLengthRaw=curRows/rp10*10;                       // 현재 단 수만큼 뜬 길이(cm)
+ const progressRaw=rowsNeeded>0?curRows/rowsNeeded*100:0;  // 진행률(%)
+ const remainingRows=Math.max(0,rowsNeeded-curRows);       // 목표까지 남은 단
+ const remainingCmRaw=Math.max(0,targetCm-curLengthRaw);   // 목표까지 남은 길이(cm)
+ const overCmRaw=Math.max(0,curLengthRaw-targetCm);        // 목표를 넘긴 길이(cm)
+ return Object.assign(base,{ok:true,errors:[],message:"",
+  widthCm:texRound1(widthRaw),widthRaw,
+  rowsNeeded,rowsRaw:texRound1(rowsRaw),
+  curLengthCm:texRound1(curLengthRaw),curLengthRaw,
+  progressPct:texRound1(progressRaw),progressRaw,
+  remainingRows,remainingCm:texRound1(remainingCmRaw),overCm:texRound1(overCmRaw),
+  over:progressRaw>100});
+}
+const texFmt1=v=>Number(v).toFixed(1);        // 소수 첫째 자리까지 ("30.0")
+const texFmtNum=v=>String(Math.round(Number(v)*10)/10); // 자연스럽게 ("33", "27.5")
+
+// ---------- 4) 모달 화면 상태와 그리기 ----------
+// 실 색 팔레트: 기존 YARN_PALETTE 12색 앞에 목도리 실에서 많이 쓰는 색 4가지를 더합니다.
+const TEX_DEFAULT_COLOR="#c9a47c"; // 밀크커피(처음 열었을 때 기본 실 색)
+const TEX_COLORS=[
+ {name:"밀크커피",hex:"#c9a47c"},{name:"크림",hex:"#efe4cf"},{name:"겨자",hex:"#d9a12b"},{name:"청록",hex:"#2f8f8a"},
+ ...YARN_PALETTE
+];
+const texUI={
+ mode:"compare",                           // "compare"(질감 비교) | "calc"(길이 계산)
+ shape:"rect",                             // "rect" 직사각 | "circle" 원형
+ color:TEX_DEFAULT_COLOR,                  // 스와치에 입힐 실 색
+ selected:["sc","hdc","dc"],               // 비교 카드에 나란히 놓을 기법 3개(토글 가능)
+ calc:{                                    // 계산기 입력값(입력칸 글자를 그대로 문자열로 보관)
+  tech:"hdc",stitches:"33",
+  sp10:String(TEXTURE_TECHS.hdc.g.sp10),rp10:String(TEXTURE_TECHS.hdc.g.rp10),
+  targetCm:"180",curRows:"1"
+ }
+};
+// 계산기 입력칸 id 표
+const TEX_INPUT_IDS={stitches:"texStitches",sp10:"texSp10",rp10:"texRp10",targetCm:"texTarget",curRows:"texCurRows"};
+function texColorName(hex){
+ const f=TEX_COLORS.find(c=>c.hex.toLowerCase()===String(hex||"").toLowerCase());
+ return f?f.name:String(hex||"");
+}
+// 실 색 팔레트 버튼들 + 직접 고르는 색상 선택기
+function renderTexColors(){
+ const box=$("texColors");if(!box)return;
+ box.innerHTML=TEX_COLORS.map(c=>`<button type="button" class="swatch ${texUI.color===c.hex?"active":""}" data-color="${c.hex}" style="background:${c.hex}" aria-label="${escHtml(c.name)} 실 색" title="${escHtml(c.name)}"></button>`).join("")
+  +`<input type="color" class="swatch-custom" id="texColorCustom" value="${texUI.color}" aria-label="직접 색 고르기" title="직접 색 고르기">`;
+ const chip=$("texColorChip");if(chip)chip.style.background=texUI.color;
+ const nm=$("texColorName");if(nm)nm.textContent=texColorName(texUI.color);
+}
+// 비교 카드와 '비교에 넣을 기법' 토글 버튼을 다시 그립니다.
+function buildTexCompare(){
+ const box=$("texCompare"),pick=$("texPick");if(!box||!pick)return;
+ // TEXTURE_IDS 순서대로 걸러 카드 순서를 항상 같게 유지합니다.
+ const list=TEXTURE_IDS.filter(id=>texUI.selected.includes(id));
+ box.innerHTML=list.map(id=>{
+  const t=TEXTURE_TECHS[id];
+  return `<article class="tex-card" data-tech="${id}">
+   <div class="tex-svg">${textureSwatchSVG(id,{shape:texUI.shape,color:texUI.color})}</div>
+   <div class="tex-title"><b>${escHtml(t.name)}</b><span>${escHtml(t.sub)}</span></div>
+   <p class="tex-feel">${escHtml(t.feel)}</p>
+   <dl class="tex-props">
+    <div><dt>두께감</dt><dd>${escHtml(t.thick)}</dd></div>
+    <div><dt>신축성</dt><dd>${escHtml(t.stretch)}</dd></div>
+    <div><dt>실 소모</dt><dd>${t.yarnPct}%</dd></div>
+    <div><dt>추천</dt><dd>${escHtml(t.use)}</dd></div>
+   </dl>
+  </article>`;
+ }).join("");
+ pick.innerHTML=TEXTURE_IDS.map(id=>{
+  const t=TEXTURE_TECHS[id],on=texUI.selected.includes(id);
+  return `<button type="button" class="tex-pick-btn ${on?"active":""}" data-tech="${id}" aria-pressed="${on}"><span class="tex-pick-sym">${escHtml(t.sym)}</span>${escHtml(t.name)}</button>`;
+ }).join("");
+ const cnt=$("texPickCount");if(cnt)cnt.textContent=`${list.length}개 비교 중 · 전체 6개`;
+}
+// 비교할 기법 켜기/끄기. 최소 1개는 남깁니다(전부 끄면 빈 화면이 되므로).
+function toggleTexSelected(id){
+ if(!TEXTURE_TECHS[id])return;
+ const i=texUI.selected.indexOf(id);
+ if(i>=0){
+  if(texUI.selected.length<=1){toast("최소 1개 기법은 비교에 남겨 주세요.");return}
+  texUI.selected.splice(i,1);
+ }else texUI.selected.push(id);
+ // 항상 TEXTURE_IDS 순서로 정렬
+ texUI.selected=TEXTURE_IDS.filter(x=>texUI.selected.includes(x));
+ buildTexCompare();
+}
+// 스와치 모양(직사각/원형) 바꾸기
+function setTexShape(shape){
+ texUI.shape=shape==="circle"?"circle":"rect";
+ document.querySelectorAll("#texShapeBtns .seg-btn").forEach(b=>b.classList.toggle("active",b.dataset.shape===texUI.shape));
+ buildTexCompare();
+}
+// 모드(질감 비교 ↔ 길이 계산) 전환: 두 패널 중 하나만 보여 줍니다.
+function syncTexMode(){
+ const cmp=texUI.mode!=="calc";
+ $("texComparePane").classList.toggle("hidden",!cmp);
+ $("texCalcPane").classList.toggle("hidden",cmp);
+ $("texModeCompare").classList.toggle("active",cmp);
+ $("texModeCalc").classList.toggle("active",!cmp);
+}
+// 계산기 기법 버튼 6개 그리기
+function renderTexTechBtns(){
+ const box=$("texTechBtns");if(!box)return;
+ box.innerHTML=TEXTURE_IDS.map(id=>{
+  const t=TEXTURE_TECHS[id],on=texUI.calc.tech===id;
+  return `<button type="button" class="seg-btn ${on?"active":""}" data-textech="${id}" aria-pressed="${on}">${escHtml(t.name)}<span class="seg-sub">${escHtml(t.sym)} · ${t.g.sp10}×${t.g.rp10}</span></button>`;
+ }).join("");
+}
+// texUI.calc 값 → 화면 입력칸으로 채우기
+function syncTexCalcInputs(){
+ for(const k in TEX_INPUT_IDS){const el=$(TEX_INPUT_IDS[k]);if(el)el.value=texUI.calc[k];}
+}
+// 화면 입력칸 → texUI.calc 값으로 읽기 (입력할 때마다 호출)
+function syncTexCalcFromInputs(){
+ for(const k in TEX_INPUT_IDS){const el=$(TEX_INPUT_IDS[k]);if(el)texUI.calc[k]=el.value;}
+}
+// 계산 결과를 화면에 반영합니다. 잘못된 입력이면 숫자 대신 '–'와 경고 문구.
+function updateTexCalc(){
+ const res=gaugeCalc(texUI.calc);
+ const t=TEXTURE_TECHS[res.tech]||TEXTURE_TECHS.hdc;
+ document.querySelectorAll("#texTechBtns .seg-btn").forEach(b=>{const on=b.dataset.textech===res.tech;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on?"true":"false")});
+ const gh=$("texGaugeHint");
+ if(gh)gh.textContent=`${t.name} 기본 게이지: 10cm에 ${t.g.sp10}코 · ${t.g.rp10}단 (중간 굵기 실·5.0mm 참고값)${t.gaugeNote?" · "+t.gaugeNote:""}`;
+ const warn=$("calcWarn"),sum=$("calcSummary"),rem=$("calcRemain"),bar=$("calcBar");
+ if(!res.ok){
+  ["calcWidth","calcRows","calcPct","calcCurLen"].forEach(id=>{const el=$(id);if(el)el.textContent="–"});
+  if(sum)sum.textContent="입력값을 확인해 주세요.";
+  if(rem)rem.textContent="";
+  if(bar)bar.style.width="0%";
+  if(warn){warn.textContent="⚠️ "+res.message;warn.classList.remove("hidden")}
+  return;
+ }
+ if(warn){warn.textContent="";warn.classList.add("hidden")}
+ $("calcWidth").textContent=`${texFmt1(res.widthCm)} cm`;
+ $("calcRows").textContent=`${res.rowsNeeded}단`;
+ $("calcPct").textContent=`${texFmt1(res.progressPct)}%`;
+ $("calcCurLen").textContent=`${texFmt1(res.curLengthCm)} cm`;
+ if(sum)sum.innerHTML=`<b>${escHtml(texFmtNum(res.stitches))}코 × ${escHtml(t.name)}</b> → 폭 약 <b>${texFmt1(res.widthCm)}cm</b>, 목표 <b>${texFmt1(res.targetCm)}cm</b>까지 <b>${res.rowsNeeded}단</b>`;
+ if(bar)bar.style.width=`${Math.max(0,Math.min(100,res.progressPct))}%`;
+ if(rem){
+  const gauge=`내 게이지: 가로 10cm에 ${texFmtNum(res.sp10)}코 · 세로 10cm에 ${texFmtNum(res.rp10)}단`;
+  if(res.remainingRows>0)rem.innerHTML=`남은 분량: <b>${res.remainingRows}단</b> · 약 <b>${texFmt1(res.remainingCm)}cm</b> 더 뜨면 목표 길이예요.<br><span class="hint">${gauge}</span>`;
+  else rem.innerHTML=`🎉 목표 길이를 채웠어요! 목표보다 <b>${texFmt1(res.overCm)}cm</b> 더 긴 상태예요.<br><span class="hint">${gauge}</span>`;
+ }
+}
+// '🔄 현재 작업 값 넣기': 카운터의 현재 단 도안에서 목표 코수를, 지금 단 수를 가져옵니다.
+// 도안에 코수가 없으면 지금 센 콧수를, 그것도 0이면 예시 33코를 넣습니다.
+function texPullCurrent(){
+ let st=null;
+ const cur=targetOf(state.row-1);
+ if(cur!=null&&cur>0)st=cur;
+ else if(state.stitch>0)st=state.stitch;
+ else{for(let i=state.patterns.length-1;i>=0;i--){const x=targetOf(i);if(x!=null&&x>0){st=x;break}}}
+ texUI.calc.stitches=String(st||33);
+ texUI.calc.curRows=String(Math.max(0,state.row));
+ syncTexCalcInputs();updateTexCalc();
+ toast(`현재 작업 값 넣음: ${texUI.calc.stitches}코 · ${texUI.calc.curRows}단`);
+}
+// 모달 열기/닫기
+function openTexModal(mode){
+ texUI.mode=mode==="calc"?"calc":"compare";
+ // 지금 카운터의 단 수를 '현재 단 수'에 자동으로 채워 열자마자 바로 쓸 수 있게 합니다.
+ texUI.calc.curRows=String(Math.max(0,state.row));
+ texUI.calc.tech=TEXTURE_TECHS[texUI.calc.tech]?texUI.calc.tech:"hdc";
+ syncTexCalcInputs();
+ renderTexColors();renderTexTechBtns();buildTexCompare();syncTexMode();updateTexCalc();
+ $("texModal").classList.remove("hidden");document.body.style.overflow="hidden";
+}
+function closeTexModal(){$("texModal").classList.add("hidden");document.body.style.overflow=""}
+
 // ---------- 이벤트 ----------
 $("counterTabBtn").onclick=()=>tab("counter");$("patternTabBtn").onclick=()=>tab("pattern");$("dotTabBtn").onclick=()=>tab("dot");
 $("rowMinus").onclick=()=>rowChange(-1);$("rowPlus").onclick=()=>rowChange(1);$("quickRow").onclick=()=>rowChange(1);
@@ -1867,7 +2554,26 @@ $("dictClose").onclick=closeDictModal;
 $("dictModal").addEventListener("click",e=>{if(e.target===$("dictModal"))closeDictModal()});
 $("dictSearch").addEventListener("input",e=>{dictUI.q=e.target.value;buildDictGrid()});
 $("dictCats").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(!b)return;dictUI.cat=b.dataset.cat;syncDictCats();buildDictGrid()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeShapeModal();closeDictModal()}});
+// 🧶 질감 비교 · 📏 길이 계산 모달 (2026-12-24)
+$("texBtn").onclick=()=>openTexModal("compare");
+$("texClose").onclick=closeTexModal;
+$("texModal").addEventListener("click",e=>{if(e.target===$("texModal"))closeTexModal()});
+$("texModeBtns").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(!b)return;texUI.mode=b.dataset.mode==="calc"?"calc":"compare";syncTexMode()});
+$("texShapeBtns").addEventListener("click",e=>{const b=e.target.closest("[data-shape]");if(!b)return;setTexShape(b.dataset.shape)});
+// 실 색 팔레트(동그란 색 점) 클릭 → 색 바꿔 다시 그리기
+$("texColors").addEventListener("click",e=>{const b=e.target.closest(".swatch");if(!b||!b.dataset.color)return;texUI.color=b.dataset.color;renderTexColors();buildTexCompare()});
+// 직접 색 고르기(input type=color)를 움직이는 동안 실시간 반영
+$("texColors").addEventListener("input",e=>{if(e.target&&e.target.id==="texColorCustom"){const v=String(e.target.value||"").toLowerCase();if(hexToRgb(v)){texUI.color=v;const chip=$("texColorChip");if(chip)chip.style.background=v;const nm=$("texColorName");if(nm)nm.textContent=texColorName(v);buildTexCompare()}}});
+// 비교에 넣을 기법 토글
+$("texPick").addEventListener("click",e=>{const b=e.target.closest("[data-tech]");if(!b)return;toggleTexSelected(b.dataset.tech)});
+// 계산기: 기법 버튼을 고르면 그 기법 기본 게이지를 자동으로 채움
+$("texTechBtns").addEventListener("click",e=>{const b=e.target.closest("[data-textech]");if(!b)return;const id=b.dataset.textech;if(!TEXTURE_TECHS[id])return;texUI.calc.tech=id;const d=defaultGauge(id);texUI.calc.sp10=String(d.sp10);texUI.calc.rp10=String(d.rp10);syncTexCalcInputs();updateTexCalc()});
+// 계산기 입력칸을 고칠 때마다 바로 다시 계산
+$("texCalcPane").addEventListener("input",e=>{if(e.target&&e.target.matches&&e.target.matches("input")){syncTexCalcFromInputs();updateTexCalc()}});
+// '기본 게이지로' 되돌리기
+$("texGaugeReset").onclick=()=>{const d=defaultGauge(texUI.calc.tech);texUI.calc.sp10=String(d.sp10);texUI.calc.rp10=String(d.rp10);syncTexCalcInputs();updateTexCalc();toast("기본 게이지로 되돌렸어요.")};
+$("texPullBtn").onclick=texPullCurrent;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeShapeModal();closeDictModal();closeTexModal()}});
 $("workMemo").oninput=e=>{state.memo=e.target.value;save()};
 $("repeatInterval").onchange=e=>{state.repeatInterval=Math.min(999,num(e.target.value));e.target.value=state.repeatInterval;save()};
 $("autoAdvance").onchange=e=>{state.autoAdvance=e.target.checked;save()};
@@ -1961,6 +2667,10 @@ window.CrochetMate={
  SHAPE_TECHS,SHAPE_TECH_IDS,techOf,
  buildShapeChart,patternToChart,symbolMarkup,ringChartSVG,gridChartSVG,
  STITCH_DICT,DICT_CATS,DICT_LEVELS,dictUI,dictSteps,stepSVG,dictSymbolSVG,buildDictGrid,syncDictCats,colorLabel,YARN_PALETTE,
+ // 2026-12-24 추가: 질감 비교 스와치 · 길이/단수 계산기
+ TEXTURE_TECHS,TEXTURE_IDS,textureOf,textureSwatchSVG,gaugeCalc,defaultGauge,yarnTones,
+ TEX_COLORS,TEX_DEFAULT_COLOR,texUI,openTexModal,closeTexModal,syncTexMode,setTexShape,toggleTexSelected,
+ buildTexCompare,renderTexColors,renderTexTechBtns,updateTexCalc,syncTexCalcFromInputs,texPullCurrent,
  getStore:()=>store,getState:()=>state,activeProject,loadStore,normalizeProject,normalizePattern,
  createProject,switchProject,duplicateProject,removeProject,backupPayload,restoreBackupData,
  save,refresh,drawPatterns,curPattern,applyRowColor,
